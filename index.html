@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ExcelLab: Learn Excel</title>
+<title>ExcelLab: Learn Excel with Sri</title>
 <meta name="author" content="Sriyansh Srivastava">
 <meta name="claude:search" content="ExcelLab is an interactive Excel practice site with a working spreadsheet in the browser. Learners follow a roadmap from basic cell entry to advanced formulas, with a practice sheet and a real-world practical sheet for each of 44 functions, plus mixed-formula projects. Tasks are checked instantly and progress is saved in the browser. Created by Sriyansh Srivastava. It is like an Excel tutorial, spreadsheet trainer or formula workbook.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,6 +31,27 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 </head>
 <body>
+<style>
+#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#0b1f4b;color:#fff;transition:opacity .55s ease,visibility .55s;animation:spOut .5s 4.2s forwards}
+#splash.gone{opacity:0;visibility:hidden}
+@keyframes spOut{to{opacity:0;visibility:hidden}}
+.sp-in{display:grid;justify-items:center;gap:18px;padding:24px;text-align:center}
+.sp-grid{display:grid;grid-template-columns:repeat(3,38px);grid-template-rows:repeat(3,38px);gap:5px}
+.sp-grid i{border-radius:7px;background:rgba(255,255,255,.14);transform:scale(0);animation:spCell .45s cubic-bezier(.3,1.6,.5,1) forwards}
+.sp-grid i.m{background:#e0115f;position:relative}.sp-grid i.m::after{content:"";position:absolute;inset:0;background:linear-gradient(45deg,transparent 44%,#fff 44%,#fff 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,#fff 44%,#fff 56%,transparent 56%);transform:scale(.55);border-radius:3px}
+.sp-grid i:nth-child(1){animation-delay:.05s}.sp-grid i:nth-child(2){animation-delay:.12s}.sp-grid i:nth-child(3){animation-delay:.19s}.sp-grid i:nth-child(4){animation-delay:.26s}.sp-grid i:nth-child(5){animation-delay:.55s}.sp-grid i:nth-child(6){animation-delay:.33s}.sp-grid i:nth-child(7){animation-delay:.4s}.sp-grid i:nth-child(8){animation-delay:.47s}.sp-grid i:nth-child(9){animation-delay:.54s}
+@keyframes spCell{to{transform:scale(1)}}
+.sp-t{font:800 clamp(32px,7vw,58px)/1.05 "Red Hat Display",system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+.sp-t span{display:inline-block;opacity:0;transform:translateY(18px);animation:spWord .5s cubic-bezier(.2,.7,.2,1) forwards}
+.sp-t span:nth-child(1){animation-delay:.6s}.sp-t span:nth-child(2){animation-delay:.75s}.sp-t span:nth-child(3){animation-delay:.9s}.sp-t span:nth-child(4){animation-delay:1.1s;color:#ff4d8d}
+@keyframes spWord{to{opacity:1;transform:none}}
+.sp-sub{margin:0;color:#c9d3ee;font:500 16px "Red Hat Text",system-ui,sans-serif;opacity:0;animation:spWord .5s 1.3s forwards}
+.sp-bar{width:min(260px,70vw);height:6px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden}.sp-bar i{display:block;height:100%;width:0;background:#e0115f;border-radius:9px;animation:spBar 2.3s .3s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes spBar{to{width:100%}}
+@media (prefers-reduced-motion:reduce){#splash{animation:spOut .3s .6s forwards!important}#splash *{animation:none!important;opacity:1!important;transform:none!important}.sp-bar i{width:100%}}
+</style>
+<div id="splash" aria-hidden="true"><div class="sp-in"><div class="sp-grid"><i></i><i></i><i></i><i></i><i class="m"></i><i></i><i></i><i></i><i></i></div><h2 class="sp-t"><span>Learn</span> <span>Excel</span> <span>with</span> <span>Sri</span></h2><p class="sp-sub">ExcelLab · practise from A to Z</p><div class="sp-bar"><i></i></div></div></div>
+<script>(function(){var s=document.getElementById('splash');var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(function(){s.classList.add('gone');setTimeout(function(){s.remove();},700);},rm?700:2900);})();</script>
 <style>
 .top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;height:58px;padding:0 max(2vw,12px);background:var(--navy);color:#fff}
 .top .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 21px "Red Hat Display",sans-serif}
@@ -68,6 +89,7 @@ main{min-width:0}
 <header class="top">
  <button id="menuBtn" aria-label="Open lesson list"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
  <a href="#home" class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#fff"/><path d="M1 11h30M1 21h30M11 1v30M21 1v30" stroke="#0b1f4b" stroke-opacity=".25" stroke-width="1.5"/><rect x="11" y="11" width="10" height="10" fill="#e0115f"/><path d="M14 14l4 4M18 14l-4 4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>ExcelLab</a>
+ <button id="tsBtn" class="tsb" aria-label="Change text size" title="Text size">A<span>A</span></button>
  <div class="prog"><span id="progTxt">Loading…</span><div class="bar" role="progressbar" aria-label="Overall progress"><i id="progBar"></i></div></div>
 </header>
 <div class="shell">
@@ -212,6 +234,23 @@ table.mini{border-collapse:collapse;font-size:14.5px;margin:6px 0}table.mini td{
 .chip,.sl,.cellchip{transition:background .15s,border-color .15s,color .15s}
 .tasks li,.learn,.story{animation:rise .4s both}
 .tasks li:nth-child(2){animation-delay:.04s}.tasks li:nth-child(3){animation-delay:.08s}.tasks li:nth-child(4){animation-delay:.12s}.tasks li:nth-child(5){animation-delay:.16s}.tasks li:nth-child(n+6){animation-delay:.2s}
+.tsb{margin-left:auto;height:40px;min-width:48px;border:0;border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font:700 15px "Red Hat Display",sans-serif}.tsb span{font-size:20px}.tsb:hover{background:rgba(255,255,255,.2)}
+.top .tsb+.prog{margin-left:12px}
+:root[data-ts="1"] main,:root[data-ts="1"] #side{zoom:1.12}:root[data-ts="2"] main,:root[data-ts="2"] #side{zoom:1.25}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);max-width:min(560px,92vw);background:#0b1f4b;color:#fff;padding:12px 18px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.3);font-size:15px;opacity:0;pointer-events:none;transition:.3s;z-index:90}.toast.on{opacity:1;transform:translate(-50%,0)}
+.pj{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0 0;padding:12px 14px;border-radius:10px;background:var(--soft);font-size:15px}.pj dt{color:var(--mut)}.pj dd{margin:0;font-weight:600}
+.dlv{margin:14px 0 0;font-size:15px}.dlv ul{margin:6px 0 12px;padding-left:20px}.dlv li{margin:3px 0}
+.sk{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.sk span{font-size:12.5px;padding:3px 9px;border-radius:99px;background:var(--soft);border:1px solid var(--line)}
+.pf{margin:16px 0 0;padding:14px;border-radius:12px;border:1.5px dashed var(--mag);background:var(--panel)}.pf>b{font:700 17px "Red Hat Display",sans-serif}.pf p{margin:6px 0;font-size:14.5px}.pf .acts{margin:10px 0 6px}.fine2{color:var(--mut);font-size:13.5px!important}
+.tasks li.part{border:0;background:none;padding:12px 2px 2px;justify-content:space-between;align-items:baseline}.tasks li.part b{font:700 15.5px "Red Hat Display",sans-serif;color:var(--navy2)}:root .tasks li.part b{color:light-dark(#0b1f4b,#9ab6ff)}.tasks li.part span{font-size:13px;color:var(--mut);font-weight:600}.tasks li.part.pdone span{color:var(--ok)}
+.tools button.xl{color:light-dark(#15803d,#4ade80);font-weight:600}
+.badge.project{background:linear-gradient(90deg,#e0115f,#0b1f4b);color:#fff;border:0}
+.pfb{padding-bottom:0}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}@media(max-width:1180px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.pc{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:14px;background:var(--navy2);color:#fff;text-decoration:none;position:relative;overflow:hidden;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .2s}
+.pc::before{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;background:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:20px 20px;border-radius:50%}
+.pc.in:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(11,31,75,.3)}
+.pc .pn2{font-size:13px;color:#ff8fb6;font-weight:600}.pc h3{font-size:21px;color:#fff}.pc p{margin:0;color:#c9d3ee;font-size:14.5px}.pc .sk span{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18);color:#fff}.pc .go{margin-top:auto;padding-top:8px;font-weight:700;color:#fff}.pc.dn .go{color:#7dffa8}
 .foot{background:var(--navy);color:#c9d3ee;padding:26px max(4vw,16px);font-size:15px}
 .foot-in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
 .foot b{color:#fff;font-family:"Red Hat Display",sans-serif}
@@ -221,6 +260,7 @@ table.mini{border-collapse:collapse;font-size:14.5px;margin:6px 0}table.mini td{
 <main id="main"><section class="hero"><div class="hero-in"><div class="hero-txt"><h1>Learn Excel by doing it, from A to Z</h1><p>Loading your practice workbook…</p></div></div></section></main>
 </div>
 <div id="ac" class="ac" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>const Engine=(()=>{
 const ERR=e=>({err:e});
 const isErr=v=>v!==null&&typeof v==='object'&&'err' in v;
@@ -1365,53 +1405,276 @@ tk('H2:H13','<b>H2</b>: revenue = Units × Price. Fill down.','=E2*F2'),
 tk('K2:K4','<b>K2</b>: total revenue for the month in J2 with SUMIF. Fill down.','=SUMIF($G$2:$G$13,J2,$H$2:$H$13)','SUMIF',null,'$'),
 tk('K6','<b>K6</b>: which month number had the most revenue? Use INDEX, MATCH and MAX.','=INDEX(J2:J4,MATCH(MAX(K2:K4),K2:K4,0))',['INDEX','MATCH','MAX'])]});
 
-mix({id:'mix-practical-1',kind:'practical',title:'Project 1: monthly payroll',
-story:'You run payroll for 8 employees. HRA is 40% of basic, PF is 12% of basic, and IT staff get a ₹5,000 bonus. The settings are in column K, so they can change later.',
-data:[['ID','Name','Dept','Basic','HRA','Bonus','Gross','PF','Net pay','HRA %',0.4],['E101','Priya Sharma','Sales',42000,'','','','','','PF %',0.12],['E102','Rahul Verma','IT',65000,'','','','','','IT bonus',5000],['E103','Anjali Nair','HR',38000],['E104','Suresh Iyer','IT',72000,'','','','','','Total net payroll'],['E105','Neha Gupta','Finance',55000,'','','','','','Highest net pay'],['E106','Arjun Reddy','Sales',47000,'','','','','','Top earner'],['E107','Kavya Joshi','Finance',51000,'','','','','','IT net payroll'],['E108','Imran Khan','IT',80000]],
-fmt:{D:'inr',E:'inr',F:'inr',G:'inr',H:'inr',I:'inr'},cfmt:{K1:'pct',K2:'pct',K3:'inr',K5:'inr',K6:'inr',K8:'inr'},
-tasks:[tk('E2:E9','<b>E2</b>: HRA = Basic × HRA % (lock K1). Fill down.','=D2*$K$1',null,null,'$'),
-tk('F2:F9','<b>F2</b>: bonus = K3 if Dept is "IT", otherwise 0. Fill down.','=IF(C2="IT",$K$3,0)','IF',null,'$'),
-tk('G2:G9','<b>G2</b>: gross = Basic + HRA + Bonus. Fill down.','=D2+E2+F2'),
-tk('H2:H9','<b>H2</b>: PF = Basic × PF %, rounded to whole rupees. Fill down.','=ROUND(D2*$K$2,0)','ROUND',null,'$'),
-tk('I2:I9','<b>I2</b>: net pay = Gross − PF. Fill down.','=G2-H2'),
-tk('K5','<b>K5</b>: total net payroll.','=SUM(I2:I9)','SUM'),
-tk('K6','<b>K6</b>: highest net pay.','=MAX(I2:I9)','MAX'),
-tk('K7','<b>K7</b>: name of the top earner (INDEX + MATCH on K6).','=INDEX(B2:B9,MATCH(K6,I2:I9,0))',['INDEX','MATCH']),
-tk('K8','<b>K8</b>: total net pay of IT staff.','=SUMIF(C2:C9,"IT",I2:I9)','SUMIF')]});
-mix({id:'mix-practical-2',kind:'practical',title:'Project 2: quarterly sales report',
-story:'Your manager wants a Q1 report: revenue by region with each region\'s share, the best region, Laptop units, and the average order value.',
-data:add(pk(D.SALES,[0,1,2,3,4,5],['Revenue']),0,{I1:'Region',J1:'Revenue',K1:'Share',I2:'North',I3:'South',I4:'East',I5:'West',I7:'Best region',I8:'Laptop units',I9:'Avg order value'}),
-fmt:{F:'inr',G:'inr',J:'inr',K:'pct'},cfmt:{J8:'gen',J9:'inr'},
-tasks:[tk('G2:G13','<b>G2</b>: revenue = Units × Price. Fill down.','=E2*F2'),
-tk('J2:J5','<b>J2</b>: revenue for the region in I2 with SUMIF. Fill down.','=SUMIF($C$2:$C$13,I2,$G$2:$G$13)','SUMIF',null,'$'),
-tk('K2:K5','<b>K2</b>: share = region revenue ÷ total of J2:J5 (lock it). Fill down.','=J2/SUM($J$2:$J$5)','SUM',null,'$'),
-tk('J7','<b>J7</b>: name of the region with the most revenue.','=INDEX(I2:I5,MATCH(MAX(J2:J5),J2:J5,0))',['INDEX','MATCH','MAX']),
-tk('J8','<b>J8</b>: total Laptop units.','=SUMIF(D2:D13,"Laptop",E2:E13)','SUMIF'),
-tk('J9','<b>J9</b>: average revenue per order, rounded to whole rupees.','=ROUND(AVERAGE(G2:G13),0)',['ROUND','AVERAGE'])]});
-mix({id:'mix-practical-3',kind:'practical',title:'Project 3: inventory & reorder',
-story:'You manage an office store room. Flag items to reorder, plan order quantities (top up to twice the reorder level), value the stock, and build a quick item finder.',
-data:add(pk(D.INV,[0,1,2,3,4],['Value','Status','Order qty']),0,{J2:'Items to reorder',J3:'Total stock value',J4:'Office stock value',J6:'Find item',K6:'Chair',J7:'Stock',J8:'Status'}),
-fmt:{E:'inr',F:'inr'},cfmt:{K3:'inr',K4:'inr'},
-tasks:[tk('F2:F9','<b>F2</b>: value = Stock × Cost. Fill down.','=C2*E2'),
-tk('G2:G9','<b>G2</b>: "Reorder" if Stock ≤ Reorder level, otherwise "OK". Fill down.','=IF(C2<=D2,"Reorder","OK")','IF'),
-tk('H2:H9','<b>H2</b>: if Reorder, order (Reorder × 2) − Stock, otherwise 0. Fill down.','=IF(G2="Reorder",D2*2-C2,0)','IF'),
-tk('K2','<b>K2</b>: count items to reorder.','=COUNTIF(G2:G9,"Reorder")','COUNTIF'),
-tk('K3','<b>K3</b>: total stock value.','=SUM(F2:F9)','SUM'),
-tk('K4','<b>K4</b>: value of Office items.','=SUMIF(B2:B9,"Office",F2:F9)','SUMIF'),
-tk('K7','<b>K7</b>: stock of the item in K6 with XLOOKUP ("Not found" if missing).','=XLOOKUP(K6,A2:A9,C2:C9,"Not found")','XLOOKUP'),
-tk('K8','<b>K8</b>: status of that item with XLOOKUP.','=XLOOKUP(K6,A2:A9,G2:G9,"-")','XLOOKUP')]});
-mix({id:'mix-practical-4',kind:'practical',title:'Project 4: class report card',
-story:'Produce the term report card: totals, percentages, grades from the grade table (K:L), ranks, remarks and class statistics.',
-data:add(pk(D.STU,[0,1,2,3],['Total','Percent','Grade','Rank','Remarks']),0,{K1:'From',L1:'Grade',K2:'0%',L2:'F',K3:'40%',L3:'D',K4:'55%',L4:'C',K5:'70%',L5:'B',K6:'85%',L6:'A',A11:'Class topper',A12:'Students passed (not F)',A13:'Class average %'}),
-fmt:{F:'pct',K:'pct'},cfmt:{B13:'pct'},
-tasks:[tk('E2:E9','<b>E2</b>: total marks. Fill down.','=SUM(B2:D2)','SUM'),
-tk('F2:F9','<b>F2</b>: percent = Total ÷ 300. Fill down.','=E2/300'),
-tk('G2:G9','<b>G2</b>: grade with an approximate VLOOKUP on $K$2:$L$6. Fill down.','=VLOOKUP(F2,$K$2:$L$6,2,TRUE)','VLOOKUP',null,'$'),
-tk('H2:H9','<b>H2</b>: rank by total (highest = 1). Fill down.','=RANK(E2,$E$2:$E$9)','RANK',null,'$'),
-tk('I2:I9','<b>I2</b>: "Top 3" if rank ≤ 3; else "Needs support" if grade is "F"; else "Good". Fill down.','=IF(H2<=3,"Top 3",IF(G2="F","Needs support","Good"))','IF'),
-tk('B11','<b>B11</b>: name of the student with the highest total.','=INDEX(A2:A9,MATCH(MAX(E2:E9),E2:E9,0))',['INDEX','MATCH']),
-tk('B12','<b>B12</b>: count grades that are not "F".','=COUNTIF(G2:G9,"<>F")','COUNTIF'),
-tk('B13','<b>B13</b>: class average percent.','=AVERAGE(F2:F9)','AVERAGE')]});
+
+/* ================= PORTFOLIO PROJECTS ================= */
+const part=(p,list)=>list.map(t=>Object.assign(t,{p}));
+const proj=o=>{o.kind='project';L8.items.push({type:'mixed',sheet:o});};
+const lab=(rows,cells)=>add(rows,0,cells);
+
+/* ---------- Project 1: Payroll ---------- */
+{
+const emp=[['E101','Priya Sharma','Sales','Mumbai',24000,26,4],['E102','Rahul Verma','IT','Pune',38000,25,10],['E103','Anjali Nair','HR','Kochi',22000,26,0],['E104','Suresh Iyer','IT','Chennai',45000,24,6],['E105','Neha Gupta','Finance','Delhi',32000,26,2],['E106','Arjun Reddy','Sales','Hyderabad',26000,23,8],['E107','Kavya Joshi','Finance','Mumbai',30000,26,0],['E108','Imran Khan','IT','Bengaluru',52000,26,12],['E109','Pooja Mehta','Sales','Ahmedabad',21000,20,5],['E110','Vikram Singh','HR','Jaipur',25000,26,3],['E111','Sneha Patil','Finance','Pune',35000,25,0],['E112','Rohit Das','Sales','Kolkata',23000,26,9],['E113','Fatima Shaikh','IT','Mumbai',41000,22,7],['E114','Karan Malhotra','Sales','Delhi',27000,26,6],['E115','Divya Menon','HR','Bengaluru',28000,24,1]];
+const data=lab([['Emp ID','Name','Dept','City','Basic (₹)','Days present','OT hours','Earned basic','HRA','DA','OT pay','Gross pay','PF','Prof. tax','Net pay'],...emp],
+{Q1:'Payroll settings',Q2:'Working days',R2:26,Q3:'HRA %',R3:'40%',Q4:'DA %',R4:'10%',Q5:'PF %',R5:'12%',Q6:'OT rate per hour',R6:150,Q7:'Prof. tax applies above',R7:25000,Q8:'Prof. tax amount',R8:200,
+Q10:'Payroll summary',Q11:'Total gross pay',Q12:'Total net pay',Q13:'Average net pay',Q14:'Highest net pay',Q15:'Top earner',Q16:'Full attendance (count)',
+Q18:'Dept',R18:'Headcount',S18:'Net payroll',Q19:'Sales',Q20:'IT',Q21:'HR',Q22:'Finance',Q23:'Check total',
+Q25:'Payslip lookup',Q26:'Employee ID',R26:'E109',Q27:'Name',Q28:'Dept',Q29:'Gross pay',Q30:'Net pay'});
+proj({sheetName:'Payroll',id:'project-payroll',title:'Project 1: Monthly payroll',client:'Nimbus Retail Pvt. Ltd.',role:'Payroll analyst',period:'November 2026 payroll run',
+story:'You have joined the HR & Finance team at Nimbus Retail, a retail chain with 15 staff across India. The payroll manager has handed you the attendance sheet for November and the company\'s pay rules (in the Payroll settings box, column R). Your job: calculate every employee\'s salary, deductions and take-home pay, then prepare a summary for management and a payslip lookup that HR can use when staff ask questions. Settings are kept in cells so that next month only those cells need changing.',
+deliverables:['Salary sheet with earned basic, allowances, overtime, deductions and net pay for all 15 staff','Management summary: totals, average, top earner, attendance','Department-wise headcount and payroll cost','A payslip lookup that works for any employee ID'],
+skills:['ROUND','SUM','AVERAGE','MAX','IF','COUNTIF','SUMIF','INDEX','MATCH','XLOOKUP','Absolute references'],
+data,fmt:{E:'inr',H:'inr',I:'inr',J:'inr',K:'inr',L:'inr',M:'inr',N:'inr',O:'inr'},
+cfmt:{R3:'pct',R4:'pct',R5:'pct',R6:'inr',R7:'inr',R8:'inr',R11:'inr',R12:'inr',R13:'inr',R14:'inr',S19:'inr',S20:'inr',S21:'inr',S22:'inr',S23:'inr',R29:'inr',R30:'inr'},
+tasks:[
+...part('Part A · Earnings',[
+tk('H2:H16','<b>Earned basic</b>: pay only for days present. In <b>H2</b>: Basic × Days present ÷ Working days (R2), rounded to whole rupees. Fill down to H16.','=ROUND(E2*F2/$R$2,0)','ROUND',null,'$'),
+tk('I2:I16','<b>HRA</b>: Earned basic × HRA % (R3). Fill down.','=H2*$R$3',null,null,'$'),
+tk('J2:J16','<b>DA</b>: Earned basic × DA % (R4). Fill down.','=H2*$R$4',null,null,'$'),
+tk('K2:K16','<b>Overtime pay</b>: OT hours × OT rate (R6). Fill down.','=G2*$R$6',null,null,'$'),
+tk('L2:L16','<b>Gross pay</b>: Earned basic + HRA + DA + OT pay. Fill down.','=H2+I2+J2+K2')]),
+...part('Part B · Deductions & net pay',[
+tk('M2:M16','<b>PF</b>: Earned basic × PF % (R5), rounded to whole rupees. Fill down.','=ROUND(H2*$R$5,0)','ROUND',null,'$'),
+tk('N2:N16','<b>Professional tax</b>: if Gross pay is above R7, charge R8, otherwise 0. Fill down.','=IF(L2>$R$7,$R$8,0)','IF',null,'$'),
+tk('O2:O16','<b>Net pay</b>: Gross − PF − Professional tax. Fill down.','=L2-M2-N2')]),
+...part('Part C · Management summary',[
+tk('R11','Total gross pay for the month.','=SUM(L2:L16)','SUM'),
+tk('R12','Total net pay (the amount the bank will transfer).','=SUM(O2:O16)','SUM'),
+tk('R13','Average net pay, rounded to whole rupees.','=ROUND(AVERAGE(O2:O16),0)',['ROUND','AVERAGE']),
+tk('R14','Highest net pay.','=MAX(O2:O16)','MAX'),
+tk('R15','Name of the top earner: INDEX the names, MATCH the value in R14.','=INDEX(B2:B16,MATCH(R14,O2:O16,0))',['INDEX','MATCH']),
+tk('R16','How many employees had full attendance? Count Days present equal to R2.','=COUNTIF(F2:F16,R2)','COUNTIF'),
+tk('R19:R22','<b>Headcount</b> per department: COUNTIF the Dept column for Q19. Fill down.','=COUNTIF($C$2:$C$16,Q19)','COUNTIF',null,'$'),
+tk('S19:S22','<b>Net payroll</b> per department with SUMIF. Fill down.','=SUMIF($C$2:$C$16,Q19,$O$2:$O$16)','SUMIF',null,'$'),
+tk('S23','Check: total of S19:S22. It must equal R12.','=SUM(S19:S22)','SUM')]),
+...part('Part D · Payslip lookup',[
+tk('R27','Name for the ID in R26, with XLOOKUP ("Not found" if missing).','=XLOOKUP(R26,A2:A16,B2:B16,"Not found")','XLOOKUP'),
+tk('R28','Dept for that ID.','=XLOOKUP(R26,A2:A16,C2:C16,"Not found")','XLOOKUP'),
+tk('R29','Gross pay for that ID.','=XLOOKUP(R26,A2:A16,L2:L16,0)','XLOOKUP'),
+tk('R30','Net pay for that ID. Then try typing another ID in R26.','=XLOOKUP(R26,A2:A16,O2:O16,0)','XLOOKUP')])]});
+}
+
+/* ---------- Project 2: Sales review ---------- */
+{
+const P={Mixer:3200,Fan:2100,Iron:1200,Cooler:9800,Microwave:11500};
+const raw=[['2026-04-02','Anil','North','Cooler',12,'5%'],['2026-04-05','Bela','South','Mixer',25,'0%'],['2026-04-09','Chirag','East','Fan',40,'8%'],['2026-04-13','Divya','West','Microwave',6,'0%'],['2026-04-18','Esha','North','Iron',30,'5%'],['2026-04-22','Anil','North','Fan',35,'10%'],['2026-04-27','Bela','South','Cooler',9,'5%'],['2026-04-30','Chirag','East','Microwave',4,'0%'],
+['2026-05-03','Divya','West','Mixer',18,'5%'],['2026-05-07','Esha','South','Cooler',15,'12%'],['2026-05-11','Anil','North','Microwave',8,'5%'],['2026-05-15','Bela','South','Iron',45,'0%'],['2026-05-19','Chirag','East','Cooler',20,'10%'],['2026-05-22','Divya','West','Fan',28,'0%'],['2026-05-26','Esha','North','Mixer',14,'5%'],['2026-05-30','Anil','East','Iron',22,'0%'],
+['2026-06-02','Bela','South','Microwave',10,'8%'],['2026-06-06','Chirag','East','Mixer',16,'0%'],['2026-06-10','Divya','West','Cooler',11,'5%'],['2026-06-14','Esha','North','Fan',50,'10%'],['2026-06-18','Anil','North','Mixer',20,'5%'],['2026-06-21','Bela','West','Fan',26,'0%'],['2026-06-25','Chirag','East','Iron',38,'5%'],['2026-06-29','Divya','West','Microwave',7,'0%']];
+const rows=raw.map((r,i)=>['SO-'+(1001+i),r[0],r[1],r[2],r[3],r[4],P[r[3]],r[5]]);
+const data=lab([['Order ID','Date','Rep','Region','Product','Units','Unit price','Discount','Gross','Discount ₹','Net revenue','Month','Order size'],...rows],
+{O1:'Q1 KPIs',O2:'Total net revenue',O3:'Number of orders',O4:'Average order value',O5:'Big orders (≥ ₹1 lakh)',O6:'Average discount',
+O8:'Region',P8:'Revenue',Q8:'Share',O9:'North',O10:'South',O11:'East',O12:'West',O13:'Best region',
+O15:'Month',P15:'Revenue',Q15:'Orders',O16:'Apr',O17:'May',O18:'Jun',
+O20:'Sales rep',P20:'Revenue',Q20:'Rank',O21:'Anil',O22:'Bela',O23:'Chirag',O24:'Divya',O25:'Esha',O26:'Top rep',
+O28:'Product',P28:'Units',Q28:'Revenue',O29:'Mixer',O30:'Fan',O31:'Iron',O32:'Cooler',O33:'Microwave'});
+proj({sheetName:'Sales review',id:'project-sales',title:'Project 2: Quarterly sales review',client:'Kesar Home Appliances',role:'Sales analyst',period:'Q1 FY 2026-27 (April to June)',
+story:'Kesar Home Appliances sells mixers, fans, irons, coolers and microwaves through five sales reps in four regions. The Sales Head is presenting Q1 results to the directors next week and needs your analysis. You have the raw order log of 24 orders. Clean it into revenue figures, then build the KPI panel, region, month, rep and product summaries that will go into the presentation.',
+deliverables:['Order-level revenue after discounts, with month and order-size tags','KPI panel: revenue, orders, average order value, big orders, average discount','Region share of revenue and the best region','Month-by-month trend','Sales rep leaderboard with ranks','Product summary of units and revenue'],
+skills:['SUMIF','COUNTIF','COUNTA','AVERAGE','ROUND','TEXT','IF','RANK','INDEX','MATCH','MAX','Mixed references'],
+data,fmt:{G:'inr',H:'pct',I:'inr',J:'inr',K:'inr',P:'inr',Q:'gen'},
+cfmt:{P2:'inr',P3:'gen',P4:'inr',P5:'gen',P6:'pct',Q9:'pct',Q10:'pct',Q11:'pct',Q12:'pct',Q29:'inr',Q30:'inr',Q31:'inr',Q32:'inr',Q33:'inr',P29:'gen',P30:'gen',P31:'gen',P32:'gen',P33:'gen'},
+tasks:[
+...part('Part A · Prepare the order log',[
+tk('I2:I25','<b>Gross</b>: Units × Unit price. Fill down to I25.','=F2*G2'),
+tk('J2:J25','<b>Discount ₹</b>: Gross × Discount, rounded to whole rupees. Fill down.','=ROUND(I2*H2,0)','ROUND'),
+tk('K2:K25','<b>Net revenue</b>: Gross − Discount ₹. Fill down.','=I2-J2'),
+tk('L2:L25','<b>Month</b>: the short month name of the date: <code>=TEXT(B2,"mmm")</code>. Fill down.','=TEXT(B2,"mmm")','TEXT'),
+tk('M2:M25','<b>Order size</b>: "Big" if Net revenue ≥ 100000, otherwise "Regular". Fill down.','=IF(K2>=100000,"Big","Regular")','IF')]),
+...part('Part B · KPI panel',[
+tk('P2','Total net revenue.','=SUM(K2:K25)','SUM'),
+tk('P3','Number of orders (count the Order IDs).','=COUNTA(A2:A25)','COUNTA'),
+tk('P4','Average order value (net), rounded to whole rupees.','=ROUND(AVERAGE(K2:K25),0)',['ROUND','AVERAGE']),
+tk('P5','Number of Big orders.','=COUNTIF(M2:M25,"Big")','COUNTIF'),
+tk('P6','Average discount rate.','=AVERAGE(H2:H25)','AVERAGE')]),
+...part('Part C · Region & month analysis',[
+tk('P9:P12','<b>Revenue by region</b> with SUMIF on column D. Fill down.','=SUMIF($D$2:$D$25,O9,$K$2:$K$25)','SUMIF',null,'$'),
+tk('Q9:Q12','<b>Share</b>: region revenue ÷ total of P9:P12 (locked). Fill down.','=P9/SUM($P$9:$P$12)','SUM',null,'$'),
+tk('P13','<b>Best region</b>: INDEX + MATCH + MAX on the region table.','=INDEX(O9:O12,MATCH(MAX(P9:P12),P9:P12,0))',['INDEX','MATCH','MAX']),
+tk('P16:P18','<b>Revenue by month</b>: SUMIF on the Month column. Fill down.','=SUMIF($L$2:$L$25,O16,$K$2:$K$25)','SUMIF',null,'$'),
+tk('Q16:Q18','<b>Orders by month</b>: COUNTIF on the Month column. Fill down.','=COUNTIF($L$2:$L$25,O16)','COUNTIF',null,'$')]),
+...part('Part D · Rep leaderboard & products',[
+tk('P21:P25','<b>Revenue by rep</b> with SUMIF on column C. Fill down.','=SUMIF($C$2:$C$25,O21,$K$2:$K$25)','SUMIF',null,'$'),
+tk('Q21:Q25','<b>Rank</b> each rep (highest revenue = 1). Fill down.','=RANK(P21,$P$21:$P$25)','RANK',null,'$'),
+tk('P26','<b>Top rep</b>: INDEX the names where the rank MATCHes 1.','=INDEX(O21:O25,MATCH(1,Q21:Q25,0))',['INDEX','MATCH']),
+tk('P29:P33','<b>Units by product</b> with SUMIF. Fill down.','=SUMIF($E$2:$E$25,O29,$F$2:$F$25)','SUMIF',null,'$'),
+tk('Q29:Q33','<b>Revenue by product</b> with SUMIF. Fill down.','=SUMIF($E$2:$E$25,O29,$K$2:$K$25)','SUMIF',null,'$')])]});
+}
+
+/* ---------- Project 3: Inventory audit ---------- */
+{
+const items=[['ST-01','Ball pens (box)','Stationery','PaperPlus',140,100,180,60,120,3],['ST-02','A4 notebooks','Stationery','PaperPlus',85,0,70,40,45,3],['ST-03','Sticky notes','Stationery','PaperPlus',60,50,95,30,35,3],['ST-04','Markers (set)','Stationery','PaperPlus',40,20,52,25,180,3],['ST-05','A4 paper ream','Stationery','PaperPlus',120,200,250,80,280,2],
+['OF-01','Stapler','Office','OfficeHub',22,0,9,10,150,5],['OF-02','Calculator','Office','OfficeHub',15,10,25,8,450,5],['OF-03','File folders (pack)','Office','OfficeHub',70,30,45,40,90,5],['OF-04','Whiteboard','Office','OfficeHub',6,0,6,3,2200,7],['OF-05','Paper shredder','Office','OfficeHub',4,2,1,2,6500,10],
+['FU-01','Office chair','Furniture','WoodCraft',12,6,10,5,4800,14],['FU-02','Work desk','Furniture','WoodCraft',8,0,3,3,9500,14],['FU-03','Bookshelf','Furniture','WoodCraft',5,0,0,2,7200,14],['FU-04','Visitor chair','Furniture','WoodCraft',18,0,15,6,2600,14],
+['EL-01','Printer cartridge','Electronics','TechMart',30,20,46,15,1350,4],['EL-02','USB keyboard','Electronics','TechMart',14,10,9,8,650,4],['EL-03','Wireless mouse','Electronics','TechMart',20,0,20,10,520,4],['EL-04','Extension board','Electronics','TechMart',25,10,18,10,480,4]];
+const data=lab([['SKU','Item','Category','Supplier','Opening stock','Received','Issued','Reorder level','Unit cost','Lead time (days)','Closing stock','Stock value','Status','Order qty','Order cost','Days of cover','Expected delivery'],...items],
+{S1:'Audit summary',S2:'Total stock value',S3:'Items to reorder',S4:'Items out of stock',S5:'Total order cost',S6:'Most valuable stock line',
+S8:'Category',T8:'Items',U8:'Stock value',S9:'Stationery',S10:'Office',S11:'Furniture',S12:'Electronics',
+S14:'Supplier',T14:'Order cost',S15:'PaperPlus',S16:'OfficeHub',S17:'WoodCraft',S18:'TechMart',
+S20:'Item finder',S21:'SKU',T21:'ST-02',S22:'Item',S23:'Closing stock',S24:'Status',S25:'Expected delivery'});
+proj({sheetName:'Stock audit',id:'project-inventory',title:'Project 3: Stock audit & reorder plan',client:'BrightMart Office Supplies',role:'Inventory analyst',period:'Monthly stock audit, November 2026',
+story:'BrightMart supplies offices with stationery, office equipment, furniture and electronics. The store manager has just finished the month-end count: opening stock, what came in and what went out for 18 products. You need to work out closing stock and its value, flag what must be reordered (or is completely out), plan how much to order and when it will arrive, and give purchasing a summary by category and supplier. Rule: when an item needs ordering, order enough to reach twice the reorder level.',
+deliverables:['Closing stock and stock value for all 18 SKUs','Status flags: OK / Reorder / Out of stock','Reorder quantities, order cost and expected delivery dates','Days of stock cover, with safe handling of zero usage','Category and supplier summaries for purchasing','An item finder for the store team'],
+skills:['Nested IF','IFERROR','ROUND','TODAY','SUM','COUNTIF','SUMIF','INDEX','MATCH','MAX','XLOOKUP'],
+data,fmt:{I:'inr',L:'inr',O:'inr',U:'inr',T:'gen'},
+cfmt:{T2:'inr',T5:'inr',T15:'inr',T16:'inr',T17:'inr',T18:'inr'},
+tasks:[
+...part('Part A · Stock position',[
+tk('K2:K19','<b>Closing stock</b>: Opening + Received − Issued. Fill down to K19.','=E2+F2-G2'),
+tk('L2:L19','<b>Stock value</b>: Closing stock × Unit cost. Fill down.','=K2*I2'),
+tk('M2:M19','<b>Status</b>: "Out of stock" if Closing is 0, else "Reorder" if Closing ≤ Reorder level, else "OK". Use a nested IF. Fill down.','=IF(K2=0,"Out of stock",IF(K2<=H2,"Reorder","OK"))','IF')]),
+...part('Part B · Reorder plan',[
+tk('N2:N19','<b>Order qty</b>: if Status is not "OK", order Reorder level × 2 − Closing stock, otherwise 0. Fill down.','=IF(M2<>"OK",H2*2-K2,0)','IF'),
+tk('O2:O19','<b>Order cost</b>: Order qty × Unit cost. Fill down.','=N2*I2'),
+tk('P2:P19','<b>Days of cover</b>: Closing ÷ (Issued ÷ 30), rounded. If Issued is 0 this errors, so wrap it to show "-": <code>=IFERROR(ROUND(K2/(G2/30),0),"-")</code>. Fill down.','=IFERROR(ROUND(K2/(G2/30),0),"-")',['IFERROR','ROUND']),
+tk('Q2:Q19','<b>Expected delivery</b>: if Order qty > 0, TODAY() + Lead time, otherwise "-". Fill down.','=IF(N2>0,TODAY()+J2,"-")',['IF','TODAY'])]),
+...part('Part C · Audit summary',[
+tk('T2','Total stock value.','=SUM(L2:L19)','SUM'),
+tk('T3','Count of items with Status "Reorder".','=COUNTIF(M2:M19,"Reorder")','COUNTIF'),
+tk('T4','Count of items "Out of stock".','=COUNTIF(M2:M19,"Out of stock")','COUNTIF'),
+tk('T5','Total order cost of the reorder plan.','=SUM(O2:O19)','SUM'),
+tk('T6','Item name with the highest stock value (INDEX + MATCH + MAX).','=INDEX(B2:B19,MATCH(MAX(L2:L19),L2:L19,0))',['INDEX','MATCH','MAX']),
+tk('T9:T12','<b>Items per category</b> with COUNTIF. Fill down.','=COUNTIF($C$2:$C$19,S9)','COUNTIF',null,'$'),
+tk('U9:U12','<b>Stock value per category</b> with SUMIF. Fill down.','=SUMIF($C$2:$C$19,S9,$L$2:$L$19)','SUMIF',null,'$'),
+tk('T15:T18','<b>Order cost per supplier</b> with SUMIF. Fill down.','=SUMIF($D$2:$D$19,S15,$O$2:$O$19)','SUMIF',null,'$')]),
+...part('Part D · Item finder',[
+tk('T22','Item name for the SKU in T21 (XLOOKUP, "Not found" if missing).','=XLOOKUP(T21,A2:A19,B2:B19,"Not found")','XLOOKUP'),
+tk('T23','Closing stock for that SKU.','=XLOOKUP(T21,A2:A19,K2:K19,"-")','XLOOKUP'),
+tk('T24','Status for that SKU.','=XLOOKUP(T21,A2:A19,M2:M19,"-")','XLOOKUP'),
+tk('T25','Expected delivery for that SKU.','=XLOOKUP(T21,A2:A19,Q2:Q19,"-")','XLOOKUP')])]});
+}
+
+/* ---------- Project 4: Class result ---------- */
+{
+const st=[[1001,'Aarav Mehta',78,82,91,88,74,'96%'],[1002,'Diya Kapoor',92,95,98,94,90,'98%'],[1003,'Kabir Singh',45,52,31,48,55,'82%'],[1004,'Meera Nair',66,74,70,72,80,'91%'],[1005,'Rohan Das',88,59,84,79,72,'88%'],[1006,'Sana Qureshi',34,48,40,29,52,'76%'],[1007,'Vikram Rao',71,80,95,90,64,'94%'],[1008,'Zoya Ali',95,91,93,97,89,'97%'],[1009,'Aditya Jain',58,63,49,55,61,'85%'],[1010,'Bhavna Iyer',82,88,76,81,85,'92%'],
+[1011,'Chirag Patel',39,44,35,41,47,'79%'],[1012,'Esha Reddy',87,90,89,92,86,'95%'],[1013,'Farhan Sheikh',62,58,71,66,59,'87%'],[1014,'Gauri Kulkarni',74,79,68,73,77,'90%'],[1015,'Harsh Vardhan',51,47,62,58,44,'81%'],[1016,'Isha Bose',90,86,94,88,91,'89%'],[1017,'Jai Malhotra',28,41,36,39,45,'72%'],[1018,'Kriti Saxena',69,72,81,77,70,'93%'],[1019,'Laksh Arora',80,76,88,85,79,'91%'],[1020,'Mitali Ghosh',55,60,58,62,57,'86%']];
+const data=lab([['Roll no','Student','English','Hindi','Maths','Science','Social Sci.','Attendance','Total','Percent','Grade','Result','Rank','Award?','Remarks'],...st,[],['','Subject average'],['','Highest marks'],['','Subject topper']],
+{Q1:'From %',R1:'Grade',Q2:'0%',R2:'E',Q3:'33%',R3:'D',Q4:'41%',R4:'C2',Q5:'51%',R5:'C1',Q6:'61%',R6:'B2',Q7:'71%',R7:'B1',Q8:'81%',R8:'A2',Q9:'91%',R9:'A1',
+Q11:'Class average %',Q12:'Class topper',Q13:'Students passed',Q14:'Compartment',Q15:'Award winners',
+Q17:'Grade',R17:'Students',Q18:'A1',Q19:'A2',Q20:'B1',Q21:'B2',Q22:'C1',Q23:'C2',Q24:'D',Q25:'E',
+Q27:'Student lookup',Q28:'Roll no',R28:1012,Q29:'Name',Q30:'Percent',Q31:'Grade',Q32:'Rank'});
+proj({sheetName:'Class result',id:'project-results',title:'Project 4: Class result & report card',client:'BrightPath Public School',role:'Academic coordinator',period:'Class 10-A, Term 1 2026',
+story:'You are the academic coordinator at BrightPath Public School. The marks for Class 10-A (20 students, 5 subjects out of 100) and attendance have come in. The principal wants the result sheet ready for the parent-teacher meeting: totals, percentages, grades from the school\'s grade table (column Q:R), pass/compartment status (pass needs at least 33 in every subject), ranks, awards (85%+ marks and 90%+ attendance), subject analysis and a quick lookup for teachers.',
+deliverables:['Total, percent, grade and result for all 20 students','Class ranks and award eligibility','Personalised remarks','Subject averages, highest marks and subject toppers','Class statistics and grade distribution','A student lookup by roll number'],
+skills:['SUM','AVERAGE','MIN','MAX','VLOOKUP (approximate)','IF','AND','RANK','COUNTIF','INDEX','MATCH','XLOOKUP'],
+data,fmt:{H:'pct',J:'pct',Q:'pct'},
+cfmt:{R11:'pct',R30:'pct',C23:'gen',D23:'gen',E23:'gen',F23:'gen',G23:'gen'},
+tasks:[
+...part('Part A · Results',[
+tk('I2:I21','<b>Total</b> of the five subjects (C:G). Fill down to I21.','=SUM(C2:G2)','SUM'),
+tk('J2:J21','<b>Percent</b>: Total ÷ 500. Fill down.','=I2/500'),
+tk('K2:K21','<b>Grade</b>: approximate VLOOKUP of Percent in the grade table $Q$2:$R$9. Fill down.','=VLOOKUP(J2,$Q$2:$R$9,2,TRUE)','VLOOKUP',null,'$'),
+tk('L2:L21','<b>Result</b>: "Pass" if the lowest subject mark (MIN) is at least 33, otherwise "Compartment". Fill down.','=IF(MIN(C2:G2)>=33,"Pass","Compartment")',['IF','MIN'])]),
+...part('Part B · Ranks, awards & remarks',[
+tk('M2:M21','<b>Rank</b> by Total (highest = 1). Fill down.','=RANK(I2,$I$2:$I$21)','RANK',null,'$'),
+tk('N2:N21','<b>Award?</b> TRUE if Percent ≥ 85% AND Attendance ≥ 90%. Fill down.','=AND(J2>=85%,H2>=90%)','AND'),
+tk('O2:O21','<b>Remarks</b>: "Class topper" for rank ≤ 3; else "Needs support" if Result is "Compartment"; else "Excellent" if Percent ≥ 75%; else "Good". Fill down.','=IF(M2<=3,"Class topper",IF(L2="Compartment","Needs support",IF(J2>=75%,"Excellent","Good")))','IF')]),
+...part('Part C · Subject analysis',[
+tk('C23:G23','<b>Subject average</b>, rounded to 1 decimal. In C23, then fill right to G23.','=ROUND(AVERAGE(C2:C21),1)',['ROUND','AVERAGE']),
+tk('C24:G24','<b>Highest marks</b> in each subject. Fill right.','=MAX(C2:C21)','MAX'),
+tk('C25:G25','<b>Subject topper</b>: INDEX the names ($B$2:$B$21) where the marks MATCH the highest. Fill right.','=INDEX($B$2:$B$21,MATCH(C24,C2:C21,0))',['INDEX','MATCH'],null,'$')]),
+...part('Part D · Class statistics & lookup',[
+tk('R11','Class average percent.','=AVERAGE(J2:J21)','AVERAGE'),
+tk('R12','Name of the student with the highest total.','=INDEX(B2:B21,MATCH(MAX(I2:I21),I2:I21,0))',['INDEX','MATCH','MAX']),
+tk('R13','Number of students who passed.','=COUNTIF(L2:L21,"Pass")','COUNTIF'),
+tk('R14','Number with Compartment.','=COUNTIF(L2:L21,"Compartment")','COUNTIF'),
+tk('R15','Number of award winners (count TRUE in column N).','=COUNTIF(N2:N21,TRUE)','COUNTIF'),
+tk('R18:R25','<b>Grade distribution</b>: COUNTIF the Grade column for Q18. Fill down.','=COUNTIF($K$2:$K$21,Q18)','COUNTIF',null,'$'),
+tk('R29','Name for the roll number in R28 (XLOOKUP).','=XLOOKUP(R28,A2:A21,B2:B21,"Not found")','XLOOKUP'),
+tk('R30','Percent for that roll number.','=XLOOKUP(R28,A2:A21,J2:J21,0)','XLOOKUP'),
+tk('R31','Grade for that roll number.','=XLOOKUP(R28,A2:A21,K2:K21,"-")','XLOOKUP'),
+tk('R32','Rank for that roll number.','=XLOOKUP(R28,A2:A21,M2:M21,"-")','XLOOKUP')])]});
+}
+</script>
+<script>const XLSX=(()=>{
+const E=Engine;
+const T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+const crc=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0;};
+const enc=new TextEncoder();
+function zip(files){
+  const parts=[],cd=[];let off=0;
+  for(const f of files){const nm=enc.encode(f.name),d=enc.encode(f.data),c=crc(d);
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);
+    parts.push(new Uint8Array(h.buffer),nm,d);
+    const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(14,0x21,true);ch.setUint32(16,c,true);ch.setUint32(20,d.length,true);ch.setUint32(24,d.length,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+    cd.push(new Uint8Array(ch.buffer),nm);off+=30+nm.length+d.length;}
+  const size=cd.reduce((a,b)=>a+b.length,0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,size,true);e.setUint32(16,off,true);
+  return[...parts,...cd,new Uint8Array(e.buffer)];
+}
+const X=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'');
+const XLFN=['XLOOKUP','IFS','MAXIFS','MINIFS','TEXTJOIN','CONCAT','SWITCH','IFNA','DAYS','RANK.EQ'];
+const reF=new RegExp('(^|[^A-Za-z0-9_.])('+XLFN.map(n=>n.replace('.','\\.')).join('|')+')\\s*\\(','gi');
+const fx=raw=>raw.slice(1).split('"').map((p,i)=>i%2?p:p.replace(reF,(m,a,n)=>a+'_xlfn.'+n.toUpperCase()+'(')).join('"');
+const NUMF={inr:164,inr2:165,pct:166,date:167,dt:168};
+function styles(){
+  const list=[];const idx={};
+  const id=k=>{if(!(k in idx)){idx[k]=list.length;list.push(k);}return idx[k];};
+  id('||||');
+  return{id,xml(){
+    const xf=list.map(k=>{const[f,b,fill,wrap,title]=k.split('|');const nf=f?NUMF[f]:0;const font=title?2:b?1:0;const fl=fill==='h'?2:fill==='t'?3:0;
+      return`<xf numFmtId="${nf}" fontId="${font}" fillId="${fl}" borderId="${fl?1:0}" xfId="0"${nf?' applyNumberFormat="1"':''}${font?' applyFont="1"':''}${fl?' applyFill="1" applyBorder="1"':''}${wrap?' applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>':'/>'}`;}).join('');
+    return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="5"><numFmt numFmtId="164" formatCode="&quot;₹&quot;#,##0"/><numFmt numFmtId="165" formatCode="&quot;₹&quot;#,##0.00"/><numFmt numFmtId="166" formatCode="0.0%"/><numFmt numFmtId="167" formatCode="dd\\-mmm\\-yyyy"/><numFmt numFmtId="168" formatCode="dd\\-mmm\\-yyyy hh:mm"/></numFmts>
+<fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="16"/><color rgb="FF0B1F4B"/><name val="Calibri"/></font></fonts>
+<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDDE4F5"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFF4CC"/><bgColor indexed="64"/></patternFill></fill></fills>
+<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFC9D1E3"/></left><right style="thin"><color rgb="FFC9D1E3"/></right><top style="thin"><color rgb="FFC9D1E3"/></top><bottom style="thin"><color rgb="FFC9D1E3"/></bottom><diagonal/></border></borders>
+<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${list.length}">${xf}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;}};
+}
+function cellXml(ref,raw,v,fmt,s){
+  const sa=s?` s="${s}"`:'';
+  if(typeof raw==='string'&&raw[0]==='='&&raw.length>1){
+    let t='',val='';
+    if(E.isErr(v)){t=' t="e"';val=['#DIV/0!','#N/A','#NAME?','#NUM!','#REF!','#VALUE!'].includes(v.err)?v.err:'#VALUE!';}
+    else if(typeof v==='number')val=String(v);else if(typeof v==='boolean'){t=' t="b"';val=v?'1':'0';}else if(v==null)val='0';else{t=' t="str"';val=X(v);}
+    return`<c r="${ref}"${sa}${t}><f>${X(fx(raw))}</f><v>${val}</v></c>`;
+  }
+  if(typeof v==='number')return`<c r="${ref}"${sa}><v>${v}</v></c>`;
+  if(typeof v==='boolean')return`<c r="${ref}"${sa} t="b"><v>${v?1:0}</v></c>`;
+  if(v==null||v==='')return s?`<c r="${ref}"${sa}/>`:'';
+  return`<c r="${ref}"${sa} t="inlineStr"><is><t xml:space="preserve">${X(v)}</t></is></c>`;
+}
+function gridSheet(sh,st,o){
+  let maxR=0,maxC=0;for(const k of Object.keys(sh.cells)){const a=E.parseAddr(k);if(a){maxR=Math.max(maxR,a.r);maxC=Math.max(maxC,a.c);}}
+  for(const k of Object.keys(o.tasks||{})){const a=E.parseAddr(k);maxR=Math.max(maxR,a.r);maxC=Math.max(maxC,a.c);}
+  sh.cache={};let rows='';
+  for(let r=0;r<=maxR;r++){let cs='';for(let c=0;c<=maxC;c++){const k=E.addr(r,c),raw=sh.cells[k];const isT=o.tasks&&k in o.tasks;
+      let v=raw==null?null:sh.get(r,c);if(raw!=null&&raw[0]==="'")v=raw.slice(1);
+      let f=raw==null?(isT?(o.tfmt[k]||''):''):(sh.fmtOf(r,c)||'');if(f==='gen')f='';if(f==='inr'&&typeof v==='number'&&!Number.isInteger(+v.toFixed(6)))f='inr2';
+      const head=r===0&&typeof v==='string';
+      const key=[f,head?'b':'',head?'h':isT?'t':'',''].join('|')+'|';
+      const s=key==='||||'?0:st.id(key);
+      if(raw==null&&!s)continue;
+      cs+=cellXml(k,raw,v,f,s);}
+    if(cs)rows+=`<row r="${r+1}">${cs}</row>`;}
+  const cols=o.widths.slice(0,maxC+1).map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${Math.max(9,Math.round(w/7*10)/10)}" customWidth="1"/>`).join('');
+  return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetViews><sheetView workbookViewId="0" tabSelected="1"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>${cols?'<cols>'+cols+'</cols>':''}<sheetData>${rows}</sheetData></worksheet>`;
+}
+function textSheet(lines,st){
+  let rows='';lines.forEach((l,i)=>{if(l==null)return;const[t,kind]=Array.isArray(l)?l:[l,''];const key=kind==='title'?'||||t':kind==='b'?'|b|||':kind==='h'?'|b|h||':'|||w|';
+    rows+=`<row r="${i+1}">${cellXml('A'+(i+1),t,t,'',st.id(key))}</row>`;});
+  return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"/></sheetViews><cols><col min="1" max="1" width="110" customWidth="1"/></cols><sheetData>${rows}</sheetData></worksheet>`;
+}
+function build(sheets){
+  const st=styles();
+  const xmls=sheets.map(s=>s.kind==='grid'?gridSheet(s.sh,st,s):textSheet(s.lines,st));
+  const files=[
+    {name:'[Content_Types].xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`},
+    {name:'_rels/.rels',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`},
+    {name:'docProps/core.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${X(sheets.title||'ExcelLab workbook')}</dc:title><dc:creator>ExcelLab · Learn Excel with Sri</dc:creator></cp:coreProperties>`},
+    {name:'xl/workbook.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${sheets.map((s,i)=>`<sheet name="${X(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`},
+    {name:'xl/_rels/workbook.xml.rels',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`},
+    {name:'xl/styles.xml',data:st.xml()},
+    ...xmls.map((x,i)=>({name:`xl/worksheets/sheet${i+1}.xml`,data:x}))];
+  return zip(files);
+}
+return{build,fx};
+})();
+
 </script>
 <script>{
 const E=Engine;
@@ -1431,7 +1694,7 @@ const SANDBOX={id:'sandbox',kind:'sandbox',title:'Sandbox',intro:'<p>A blank she
 SHEETS.sandbox=SANDBOX;
 const FNAMES=E.INFO.map(f=>f.n);
 const INFO={};E.INFO.forEach(f=>INFO[f.n]=f);
-const KIND={lesson:'Lesson',practice:'Practice',practical:'Practical',sandbox:'Sandbox'};
+const KIND={lesson:'Lesson',practice:'Practice',practical:'Practical',sandbox:'Sandbox',project:'Portfolio project'};
 const doneCount=()=>ORDER.filter(id=>store.done[id]).length;
 
 /* ---------- helpers ---------- */
@@ -1495,6 +1758,8 @@ function renderSide(curId){
 }
 function openSide(){document.body.classList.add('nav-open');}
 function closeSide(){document.body.classList.remove('nav-open');}
+const TS=['','1','2'];const applyTs=()=>{document.documentElement.dataset.ts=TS[store.ts||0];};applyTs();
+$('#tsBtn').addEventListener('click',()=>{store.ts=((store.ts||0)+1)%3;save();applyTs();toast(['Normal text size','Larger text','Largest text'][store.ts]);if(cur&&$('#wrap'))setTimeout(()=>paintSel(),50);});
 $('#menuBtn').addEventListener('click',()=>document.body.classList.toggle('nav-open'));
 $('#scrim').addEventListener('click',closeSide);
 
@@ -1515,6 +1780,8 @@ function renderHome(){
   <tr><th>3</th><td>Diya</td><td class="n">92</td><td class="n">88</td><td class="n">95</td><td class="n"></td></tr>
   <tr><th>4</th><td>Kabir</td><td class="n">45</td><td class="n">52</td><td class="n">61</td><td class="n"></td></tr></table>
   <div class="tick" id="demoT">✓ Task complete</div></div></div></section>
+  <section class="band pfb"><h2 class="sh">Portfolio projects</h2><p class="sub">Four real-world projects with a client brief, staged deliverables and realistic data. Finish one, download it as an Excel workbook and add it to your portfolio.</p>
+  <div class="pgrid">${ORDER.map(id=>SHEETS[id]).filter(s=>s.kind==='project').map((p,i)=>`<a class="pc${store.done[p.id]?' dn':''}" href="#${p.id}"><span class="pn2">Project ${i+1}</span><h3>${esc(p.title.replace(/^Project \d+: /,''))}</h3><p>${esc(p.client)} · ${esc(p.role)}</p><div class="sk">${p.skills.slice(0,6).map(x=>`<span>${esc(x)}</span>`).join('')}</div><span class="go">${store.done[p.id]?'Completed ✓ Download again':'Start project →'}</span></a>`).join('')}</div></section>
   <section class="band"><h2 class="sh">Your roadmap</h2><p class="sub">Work top to bottom, or jump to any formula. Each formula has a <b>Practice</b> sheet for the basics and a <b>Practical</b> sheet with a real-world problem.</p>
   <div class="levels">${LEVELS.map(lv=>{const[d,t]=lvCounts(lv);return`<article class="lv"><header><span class="ln">${lv.n}</span><div><h3>${esc(lv.name)}</h3><p>${esc(lv.blurb)}</p></div></header>
   <div class="meter"><i style="width:${100*d/t}%"></i></div><p class="mc">${d} of ${t} done</p>
@@ -1529,10 +1796,10 @@ function renderHome(){
   demo();reveal();countUp();
 }
 function reveal(){
-  const els=[...main.querySelectorAll('.lv,.how>div,.keys,.sh,.sub')];
+  const els=[...main.querySelectorAll('.lv,.pc,.how>div,.keys,.sh,.sub')];
   if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.08});
-  els.forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(el.classList.contains('lv')?(i%3)*0.08:0)+'s');io.observe(el);});
+  els.forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(el.classList.contains('lv')||el.classList.contains('pc')?(i%4)*0.08:0)+'s');io.observe(el);});
   main.querySelectorAll('.meter i').forEach(m=>{const w=m.style.width;m.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>m.style.width=w));});
 }
 function countUp(){
@@ -1577,15 +1844,18 @@ function renderSheetView(){
   const syn=d.syn?`<div class="syn"><code>${esc(d.syn)}</code></div>`:'';
   const args=d.args&&d.args.length?`<dl class="args">${d.args.map(([n,x])=>`<dt><code>${esc(n)}</code></dt><dd>${esc(x)}</dd>`).join('')}</dl>`:'';
   const exm=d.ex?/^((?:[^\s"]|"[^"]*")+)\s*(.*)$/.exec(d.ex):null;const ex=exm?`<p class="ex"><span>Example</span> <code>${esc(exm[1])}</code> ${esc(exm[2])}</p>`:'';
-  const story=d.story?`<div class="story"><b>The situation</b><p>${esc(d.story)}</p></div>`:'';
+  const story=d.story?`<div class="story"><b>${d.kind==='project'?'Client brief':'The situation'}</b><p>${esc(d.story)}</p></div>`:'';
+  const pf=`<div class="pf"><b>Portfolio pack</b><p>Download this sheet as a real Excel file. Your formulas, formatting and a brief tab are included, ready to open in Excel and add to your portfolio.</p><div class="acts"><button data-x="work" class="btn pri">Download my workbook (.xlsx)</button><button data-x="blank" class="btn">Blank template</button><button data-x="copy" class="btn">Copy for Excel</button></div><p class="fine2"><b>Copy for Excel:</b> open Excel or Google Sheets, click cell <b>A1</b>, press <kbd>Ctrl</kbd>+<kbd>V</kbd>. Formulas come across too. XLOOKUP and IFS need Excel 2021, Microsoft 365 or Google Sheets.</p></div>`;
+  const pj=d.kind==='project'?`<dl class="pj"><dt>Client</dt><dd>${esc(d.client)}</dd><dt>Your role</dt><dd>${esc(d.role)}</dd><dt>Period</dt><dd>${esc(d.period)}</dd></dl>`:'';
+  const dlv=d.kind==='project'?`<div class="dlv"><b>Deliverables</b><ul>${d.deliverables.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><b>Skills you'll show</b><div class="sk">${d.skills.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`:'';
   const learn=(d.about||d.intro)?`<details class="learn" ${mq.matches&&d.kind!=='lesson'?'':'open'}><summary>${d.kind==='lesson'?'Lesson':'How '+esc(d.topic||'it')+' works'}</summary>${d.about?'<p>'+d.about+'</p>':''}${d.intro||''}${syn}${args}${ex}</details>`:'';
   main.innerHTML=`<div class="sv view"><aside class="brief">
   <p class="crumb">${lv?'Level '+lv.n+' · '+esc(lv.name):'Free practice'}</p>
-  <h1>${esc(d.topic||d.title)} <span class="badge ${d.kind}">${KIND[d.kind]||'Sheet'}</span></h1>
-  ${story}${learn}
+  <h1>${esc(d.kind==='project'?d.title.replace(/^Project \d+: /,''):d.topic||d.title)} <span class="badge ${d.kind}">${KIND[d.kind]||'Sheet'}</span></h1>
+  ${pj}${story}${dlv}${learn}${d.kind==='project'?pf:''}
   ${d.tasks.length?`<div class="th"><h2>Tasks</h2><span id="score"></span></div><ol id="tasks" class="tasks"></ol>
   <div class="acts"><button id="checkBtn" class="btn pri">Check my work</button><button id="resetBtn" class="btn">Reset sheet</button></div>
-  <div id="done" class="done" hidden><b>Sheet complete!</b><p>Nice work. Every task is correct.</p>${next?`<a class="btn pri" href="#${next}">Next: ${esc(SHEETS[next].title)} →</a>`:'<a class="btn pri" href="#home">Back to roadmap</a>'}</div>`
+  <div id="done" class="done" hidden><b>${d.kind==='project'?'Project complete!':'Sheet complete!'}</b><p>${d.kind==='project'?'Every deliverable is correct. Download your workbook and add it to your portfolio.':'Nice work. Every task is correct.'}</p>${d.kind==='project'?'<p><button data-x="work" class="btn pri">Download my workbook (.xlsx)</button></p>':''}${next?`<a class="btn pri" href="#${next}">Next: ${esc(SHEETS[next].title)} →</a>`:'<a class="btn pri" href="#home">Back to roadmap</a>'}</div>`
   :`<div class="acts"><button id="resetBtn" class="btn">Clear sheet</button></div>`}
   <nav class="pn">${prev?`<a href="#${prev}">← ${esc(SHEETS[prev].title)}</a>`:'<span></span>'}${next?`<a href="#${next}">${esc(SHEETS[next].title)} →</a>`:''}</nav>
   </aside>
@@ -1593,7 +1863,8 @@ function renderSheetView(){
   <div class="tools" role="toolbar">
    <button data-a="undo" title="Undo (Ctrl+Z)">↶ Undo</button><button data-a="redo" title="Redo (Ctrl+Y)">↷ Redo</button><span class="sep"></span>
    <button data-a="copy" title="Copy (Ctrl+C)">Copy</button><button data-a="cut" title="Cut (Ctrl+X)">Cut</button><button data-a="paste" title="Paste (Ctrl+V)">Paste</button><span class="sep"></span>
-   <button data-a="down" title="Fill down (Ctrl+D)">Fill ↓</button><button data-a="right" title="Fill right (Ctrl+R)">Fill →</button><button data-a="clear" title="Clear (Delete)">Clear</button>
+   <button data-a="down" title="Fill down (Ctrl+D)">Fill ↓</button><button data-a="right" title="Fill right (Ctrl+R)">Fill →</button><button data-a="clear" title="Clear (Delete)">Clear</button><span class="sep"></span>
+   <button data-x="work" class="xl" title="Download as an Excel file">⬇ Excel</button><button data-x="copy" title="Copy the whole sheet to paste into Excel or Google Sheets">Copy for Excel</button>
   </div>
   <div class="fbar"><div id="nameBox" class="nb">A1</div><span class="fx">fx</span><input id="fb" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Formula bar" enterkeyhint="done"></div>
   <div id="sig" class="sig" aria-live="polite"></div>
@@ -1612,7 +1883,8 @@ function renderSheetView(){
   W.addEventListener('dblclick',e=>{const td=e.target.closest('td');if(!td||cur.editing)return;select(+td.dataset.r,+td.dataset.c,false);startEdit(null,'cell');});
   W.addEventListener('scroll',()=>{if(cur.editing)placeEditor();hideAC();});
   $('#fillH').addEventListener('pointerdown',fillDown0);
-  main.querySelector('.tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(cur.editing)commit();const a=b.dataset.a;
+  main.querySelector('.sv').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;if(cur.editing)commit();const x=b.dataset.x;if(x==='copy')copyExcel();else download(x);});
+  main.querySelector('.tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.a)return;if(cur.editing)commit();const a=b.dataset.a;
     ({undo,redo,copy:()=>copy(false),cut:()=>copy(true),paste:pasteBtn,down:()=>fillDir('down'),right:()=>fillDir('right'),clear:clearSel})[a]();});
   const cb=$('#checkBtn');if(cb)cb.addEventListener('click',()=>{if(cur.editing)commit();cur.checked=true;cur.sol.cache={};renderTasks(true);paint();});
   $('#resetBtn').addEventListener('click',resetSheet);
@@ -1682,10 +1954,12 @@ function select(r,c,extend){r=Math.max(0,Math.min(cur.sh.rows-1,r));c=Math.max(0
 function renderTasks(showMsgs){
   const ol=$('#tasks');if(!ol)return;
   const res=cur.results;const n=res.filter(r=>r.ok).length;const prevT=cur.okTasks;cur.okTasks=res.map(r=>r.ok);
-  ol.innerHTML=cur.def.tasks.map((t,i)=>{const r=res[i];const st=r.ok?'ok':(cur.checked&&!r.ok?'bad':'');
+  const T=cur.def.tasks;
+  ol.innerHTML=T.map((t,i)=>{const r=res[i];const st=r.ok?'ok':(cur.checked&&!r.ok?'bad':'');
+    let ph='';if(t.p&&(i===0||T[i-1].p!==t.p)){const idx=T.map((x,j)=>x.p===t.p?j:-1).filter(j=>j>=0);const dn=idx.filter(j=>res[j].ok).length;ph=`<li class="part${dn===idx.length?' pdone':''}" style="${prevT?'animation:none':''}"><b>${esc(t.p)}</b><span>${dn}/${idx.length}</span></li>`;}
     const ans=t.any?'Anything you like.':Array.isArray(t.s)?t.s.map(x=>esc(x)).join(', '):esc(t.s);
     const fill=cellsOf(t.c).length>1&&typeof t.s==='string'&&t.s[0]==='='?' <span class="mut">in '+t.c.split(':')[0]+', then fill to '+t.c.split(':')[1]+'</span>':'';
-    return`<li class="${st}${r.ok&&prevT&&!prevT[i]?' just':''}" style="${prevT?'animation:none':''}"><span class="st" aria-hidden="true">${r.ok?'✓':st==='bad'?'!':i+1}</span><div class="tx"><p>${t.t}</p>
+    return ph+`<li class="${st}${r.ok&&prevT&&!prevT[i]?' just':''}" style="${prevT?'animation:none':''}"><span class="st" aria-hidden="true">${r.ok?'✓':st==='bad'?'!':i+1}</span><div class="tx"><p>${t.t}</p>
     <div class="tb"><button class="cellchip" data-c="${t.c}">${t.c}</button>${t.h?`<button class="lnk" data-h="${i}">Hint</button>`:''}${t.s!==undefined||t.any?`<button class="lnk" data-s="${i}">${cur.open.has('s'+i)?'Hide':'Show'} answer</button>`:''}</div>
     ${t.h?`<p class="hint" id="h${i}" ${cur.open.has('h'+i)?'':'hidden'}>${esc(t.h)}</p>`:''}<p class="ans" id="s${i}" ${cur.open.has('s'+i)?'':'hidden'}><code>${ans}</code>${fill}</p>
     ${st==='bad'&&r.msg?`<p class="why">${esc(r.msg)}</p>`:''}</div></li>`;}).join('');
@@ -1698,6 +1972,48 @@ function renderTasks(showMsgs){
   if(all&&!store.done[cur.def.id]){store.done[cur.def.id]=Date.now();save();renderSide(cur.def.id);celebrate();}
 }
 function celebrate(){const d=$('#done');if(!d)return;d.classList.remove('pop');void d.offsetWidth;d.classList.add('pop');if(!mq.matches)return;d.scrollIntoView({behavior:'smooth',block:'center'});}
+
+/* ---------- export ---------- */
+let dlApi=null;try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('downloads').then(d=>{dlApi=d;},()=>{});}catch(e){}
+const strip=h=>String(h||'').replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
+function sheetName(d){return(d.sheetName||(d.kind==='project'?d.title.replace(/^Project \d+: /,''):d.title)).replace(/[\[\]:*?\/\\]/g,'').replace(/·/g,'-').slice(0,31)||'Sheet1';}
+function fileName(d,mode){return'ExcelLab-'+(d.title||'Sheet').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')+(mode==='blank'?'-template':'')+'.xlsx';}
+function briefLines(d,mode){
+  const L=[[d.title,'title'],'Made with ExcelLab · Learn Excel with Sri · https://sriyansh007.github.io/excel-lab/',''];
+  if(d.kind==='project')L.push('Client: '+d.client,'Your role: '+d.role,'Period: '+d.period,'');
+  const txt=d.story||strip((d.about||'')+' '+(d.intro||''));if(txt)L.push([d.kind==='project'?'Client brief':'About this sheet','h'],txt,'');
+  if(d.syn)L.push(['Syntax','h'],d.syn,'');
+  if(d.deliverables)L.push(['Deliverables','h'],...d.deliverables.map(x=>'• '+x),'');
+  if(d.skills)L.push(['Skills used','h'],d.skills.join(', '),'');
+  if(d.tasks.length){L.push(['Tasks (yellow cells are where answers go)','h']);let p=null;d.tasks.forEach((t,i)=>{if(t.p&&t.p!==p){p=t.p;L.push([p,'b']);}const ok=mode==='work'&&cur.results&&cur.results[i]&&cur.results[i].ok;L.push((i+1)+'. ['+t.c+'] '+strip(t.t)+(ok?'  ✓ done':''));});L.push('');}
+  L.push('Note: XLOOKUP, IFS, MAXIFS, MINIFS and TEXTJOIN need Excel 2021, Microsoft 365 or Google Sheets.','Created by Sriyansh Srivastava · https://www.linkedin.com/in/sriyanshsri/');
+  return L;
+}
+function download(mode){
+  const d=cur.def;
+  try{
+    const sh=buildSheet(d);if(mode!=='blank')sh.cells=Object.assign({},cur.sh.cells);
+    const tasks={},tfmt={};d.tasks.forEach(t=>cellsOf(t.c).forEach(x=>{tasks[x.k]=1;tfmt[x.k]=cur.sol.fmtOf(x.r,x.c)||'';}));
+    const sheets=[{kind:'grid',name:sheetName(d),sh,tasks,tfmt,widths:colWidths()},{kind:'text',name:'Brief',lines:briefLines(d,mode)}];
+    sheets.title=d.title;
+    const blob=new Blob(XLSX.build(sheets),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    const name=fileName(d,mode);
+    if(dlApi){dlApi.save({filename:name,data:blob}).then(()=>toast('Saved '+name+'. Open it in Excel.'),e=>{const c=e&&e.code;toast(c==='declined'?'Download cancelled.':c==='host_unavailable'?'This app cannot save files. Open the site in a browser to download, or use Copy for Excel.':c==='rate_limited'?'Please wait a moment and try again.':'Download is not available here. Use Copy for Excel instead.');});return;}
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);
+    toast('Downloading '+name+'. If nothing downloads here, use Copy for Excel.');
+  }catch(e){toast('Could not create the file here. Use Copy for Excel instead.');}
+}
+function copyExcel(){
+  const sh=cur.sh;let maxR=0,maxC=0;for(const k of Object.keys(sh.cells)){const a=E.parseAddr(k);if(a){maxR=Math.max(maxR,a.r);maxC=Math.max(maxC,a.c);}}
+  const rows=[];for(let r=0;r<=maxR;r++){const row=[];for(let c=0;c<=maxC;c++){let v=sh.cells[E.addr(r,c)]??'';if(v[0]==="'")v=v.slice(1);if(/[\t\n"]/.test(v))v='"'+v.replace(/"/g,'""')+'"';row.push(v);}rows.push(row.join('\t'));}
+  const text=rows.join('\r\n');
+  const legacy=()=>{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;};
+  const done=()=>toast('Copied! Open Excel or Google Sheets, click cell A1 and press Ctrl+V. Your formulas come too.');
+  const fail=()=>toast('Your browser blocked copying. Use the Excel download instead.');
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,()=>legacy()?done():fail());else legacy()?done():fail();}catch(e){legacy()?done():fail();}
+}
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),5200);}
 
 /* ---------- changes & undo ---------- */
 function setCells(ch,skipUndo){
