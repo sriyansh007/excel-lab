@@ -239,6 +239,7 @@ table.mini{border-collapse:collapse;font-size:14.5px;margin:6px 0}table.mini td{
 :root[data-ts="1"] main,:root[data-ts="1"] #side{zoom:1.12}:root[data-ts="2"] main,:root[data-ts="2"] #side{zoom:1.25}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);max-width:min(560px,92vw);background:#0b1f4b;color:#fff;padding:12px 18px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.3);font-size:15px;opacity:0;pointer-events:none;transition:.3s;z-index:90}.toast.on{opacity:1;transform:translate(-50%,0)}
 .pj{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0 0;padding:12px 14px;border-radius:10px;background:var(--soft);font-size:15px}.pj dt{color:var(--mut)}.pj dd{margin:0;font-weight:600}
+.pvn{margin:10px 0 0;padding:8px 10px;border-radius:8px;background:var(--soft);font-size:14px}
 .dlv{margin:14px 0 0;font-size:15px}.dlv ul{margin:6px 0 12px;padding-left:20px}.dlv li{margin:3px 0}
 .sk{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.sk span{font-size:12.5px;padding:3px 9px;border-radius:99px;background:var(--soft);border:1px solid var(--line)}
 .pf{margin:16px 0 0;padding:14px;border-radius:12px;border:1.5px dashed var(--mag);background:var(--panel)}.pf>b{font:700 17px "Red Hat Display",sans-serif}.pf p{margin:6px 0;font-size:14.5px}.pf .acts{margin:10px 0 6px}.fine2{color:var(--mut);font-size:13.5px!important}
@@ -246,7 +247,8 @@ table.mini{border-collapse:collapse;font-size:14.5px;margin:6px 0}table.mini td{
 .tools button.xl{color:light-dark(#15803d,#4ade80);font-weight:600}
 .badge.project{background:linear-gradient(90deg,#e0115f,#0b1f4b);color:#fff;border:0}
 .pfb{padding-bottom:0}
-.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}@media(max-width:1180px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:1000px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pc.tip{background:var(--panel);color:var(--ink);border:1.5px dashed var(--mag)}.pc.tip h3{color:var(--ink)}.pc.tip ol{margin:4px 0 0;padding-left:18px;font-size:14.5px;color:var(--mut)}.pc.tip li{margin:4px 0}.pc.tip::before{display:none}@media(max-width:600px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 .pc{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:14px;background:var(--navy2);color:#fff;text-decoration:none;position:relative;overflow:hidden;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .2s}
 .pc::before{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;background:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:20px 20px;border-radius:50%}
 .pc.in:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(11,31,75,.3)}
@@ -1406,182 +1408,323 @@ tk('K2:K4','<b>K2</b>: total revenue for the month in J2 with SUMIF. Fill down.'
 tk('K6','<b>K6</b>: which month number had the most revenue? Use INDEX, MATCH and MAX.','=INDEX(J2:J4,MATCH(MAX(K2:K4),K2:K4,0))',['INDEX','MATCH','MAX'])]});
 
 
-/* ================= PORTFOLIO PROJECTS ================= */
+/* ================= PORTFOLIO PROJECTS (100 rows each) ================= */
 const part=(p,list)=>list.map(t=>Object.assign(t,{p}));
 const proj=o=>{o.kind='project';L8.items.push({type:'mixed',sheet:o});};
 const lab=(rows,cells)=>add(rows,0,cells);
+const fmtRange=(o,spec,f)=>{const[a,b]=spec.split(':');const A=Engine.parseAddr(a),B=b?Engine.parseAddr(b):A;for(let r=A.r;r<=B.r;r++)for(let c=A.c;c<=B.c;c++)o[Engine.addr(r,c)]=f;return o;};
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function kit(seed){const R=rng(seed);const ri=(a,b)=>a+Math.floor(R()*(b-a+1));const pick=a=>a[Math.floor(R()*a.length)];
+  const wpick=(items,w)=>{let x=R()*w.reduce((s,v)=>s+v,0);for(let i=0;i<items.length;i++){x-=w[i];if(x<0)return items[i];}return items[items.length-1];};
+  const used=new Set();const name=()=>{for(;;){const n=pick(FIRST)+' '+pick(LAST);if(!used.has(n)){used.add(n);return n;}}};
+  return{R,ri,pick,wpick,name};}
+const FIRST=['Aarav','Diya','Kabir','Meera','Rohan','Sana','Vikram','Zoya','Aditya','Bhavna','Chirag','Esha','Farhan','Gauri','Harsh','Isha','Jai','Kriti','Laksh','Mitali','Nikhil','Ojas','Pooja','Rahul','Sneha','Tanvi','Uday','Varun','Yash','Ananya','Ishaan','Kavya','Neha','Arjun','Riya','Siddharth','Priya','Karan','Divya','Imran','Fatima','Rohit','Anjali','Suresh','Pallavi','Manish','Shreya','Aman','Nidhi','Tarun'];
+const LAST=['Sharma','Verma','Nair','Iyer','Gupta','Reddy','Joshi','Khan','Mehta','Singh','Patil','Das','Shaikh','Malhotra','Menon','Kapoor','Rao','Ali','Jain','Bose','Patel','Kulkarni','Saxena','Arora','Ghosh','Mishra','Pandey','Chopra','Desai','Pillai'];
+const isoDay=(y,m,d,off)=>{const t=new Date(Date.UTC(y,m-1,d+off));return t.getUTCFullYear()+'-'+String(t.getUTCMonth()+1).padStart(2,'0')+'-'+String(t.getUTCDate()).padStart(2,'0');};
+const CITIES=['Mumbai','Delhi','Bengaluru','Pune','Chennai','Hyderabad','Kolkata','Ahmedabad'];
+const PIVOT_NOTE='The downloaded Excel file also has a <b>Pivot</b> tab with a real PivotTable built from your data. In Excel, click inside it to see the PivotTable Fields pane.';
 
 /* ---------- Project 1: Payroll ---------- */
 {
-const emp=[['E101','Priya Sharma','Sales','Mumbai',24000,26,4],['E102','Rahul Verma','IT','Pune',38000,25,10],['E103','Anjali Nair','HR','Kochi',22000,26,0],['E104','Suresh Iyer','IT','Chennai',45000,24,6],['E105','Neha Gupta','Finance','Delhi',32000,26,2],['E106','Arjun Reddy','Sales','Hyderabad',26000,23,8],['E107','Kavya Joshi','Finance','Mumbai',30000,26,0],['E108','Imran Khan','IT','Bengaluru',52000,26,12],['E109','Pooja Mehta','Sales','Ahmedabad',21000,20,5],['E110','Vikram Singh','HR','Jaipur',25000,26,3],['E111','Sneha Patil','Finance','Pune',35000,25,0],['E112','Rohit Das','Sales','Kolkata',23000,26,9],['E113','Fatima Shaikh','IT','Mumbai',41000,22,7],['E114','Karan Malhotra','Sales','Delhi',27000,26,6],['E115','Divya Menon','HR','Bengaluru',28000,24,1]];
-const data=lab([['Emp ID','Name','Dept','City','Basic (₹)','Days present','OT hours','Earned basic','HRA','DA','OT pay','Gross pay','PF','Prof. tax','Net pay'],...emp],
-{Q1:'Payroll settings',Q2:'Working days',R2:26,Q3:'HRA %',R3:'40%',Q4:'DA %',R4:'10%',Q5:'PF %',R5:'12%',Q6:'OT rate per hour',R6:150,Q7:'Prof. tax applies above',R7:25000,Q8:'Prof. tax amount',R8:200,
-Q10:'Payroll summary',Q11:'Total gross pay',Q12:'Total net pay',Q13:'Average net pay',Q14:'Highest net pay',Q15:'Top earner',Q16:'Full attendance (count)',
-Q18:'Dept',R18:'Headcount',S18:'Net payroll',Q19:'Sales',Q20:'IT',Q21:'HR',Q22:'Finance',Q23:'Check total',
-Q25:'Payslip lookup',Q26:'Employee ID',R26:'E109',Q27:'Name',Q28:'Dept',Q29:'Gross pay',Q30:'Net pay'});
-proj({sheetName:'Payroll',id:'project-payroll',title:'Project 1: Monthly payroll',client:'Nimbus Retail Pvt. Ltd.',role:'Payroll analyst',period:'November 2026 payroll run',
-story:'You have joined the HR & Finance team at Nimbus Retail, a retail chain with 15 staff across India. The payroll manager has handed you the attendance sheet for November and the company\'s pay rules (in the Payroll settings box, column R). Your job: calculate every employee\'s salary, deductions and take-home pay, then prepare a summary for management and a payslip lookup that HR can use when staff ask questions. Settings are kept in cells so that next month only those cells need changing.',
-deliverables:['Salary sheet with earned basic, allowances, overtime, deductions and net pay for all 15 staff','Management summary: totals, average, top earner, attendance','Department-wise headcount and payroll cost','A payslip lookup that works for any employee ID'],
-skills:['ROUND','SUM','AVERAGE','MAX','IF','COUNTIF','SUMIF','INDEX','MATCH','XLOOKUP','Absolute references'],
-data,fmt:{E:'inr',H:'inr',I:'inr',J:'inr',K:'inr',L:'inr',M:'inr',N:'inr',O:'inr'},
-cfmt:{R3:'pct',R4:'pct',R5:'pct',R6:'inr',R7:'inr',R8:'inr',R11:'inr',R12:'inr',R13:'inr',R14:'inr',S19:'inr',S20:'inr',S21:'inr',S22:'inr',S23:'inr',R29:'inr',R30:'inr'},
+const K=kit(11),DEPTS=['Sales','IT','HR','Finance','Operations'];
+const rows=[];for(let i=0;i<100;i++){const dept=K.wpick(DEPTS,[30,20,10,15,25]);const lvl=K.wpick(['L1','L2','L3','L4'],[40,30,20,10]);
+  const rg={L1:[18000,28000],L2:[28000,42000],L3:[42000,60000],L4:[60000,90000]}[lvl];
+  rows.push(['E'+(1001+i),K.name(),dept,lvl,K.pick(CITIES),Math.round(K.ri(rg[0],rg[1])/500)*500,K.R()<.45?26:K.ri(18,25),dept==='Sales'||dept==='Operations'?K.ri(0,15):K.ri(0,6)]);}
+const data=lab([['Emp ID','Name','Dept','Level','City','Basic (₹)','Days present','OT hours','Earned basic','HRA','DA','OT pay','Gross pay','PF','Prof. tax','Net pay','Pay band'],...rows],
+{S1:'Payroll settings',S2:'Working days',T2:26,S3:'HRA %',T3:'40%',S4:'DA %',T4:'10%',S5:'PF %',T5:'12%',S6:'OT rate per hour',T6:150,S7:'Prof. tax applies above',T7:25000,S8:'Prof. tax amount',T8:200,
+S10:'Payroll summary',S11:'Total gross pay',S12:'Total net pay',S13:'Average net pay',S14:'Highest net pay',S15:'Top earner',S16:'Lowest net pay',S17:'Full attendance (count)',S18:'Total overtime paid',
+S20:'Dept',T20:'Headcount',U20:'Net payroll',V20:'Avg net pay',S21:'Sales',S22:'IT',S23:'HR',S24:'Finance',S25:'Operations',S26:'Total',
+S28:'Pivot summary: headcount by Dept and Pay band',S29:'Dept',T29:'A',U29:'B',V29:'C',W29:'Total',S30:'Sales',S31:'IT',S32:'HR',S33:'Finance',S34:'Operations',S35:'Total',
+S37:'Payslip lookup',S38:'Employee ID',T38:'E1042',S39:'Name',S40:'Dept',S41:'Gross pay',S42:'Net pay'});
+const cf={T3:'pct',T4:'pct',T5:'pct',T6:'inr',T7:'inr',T8:'inr',T11:'inr',T12:'inr',T13:'inr',T14:'inr',T16:'inr',T18:'inr',T41:'inr',T42:'inr'};
+fmtRange(cf,'U21:V26','inr');
+proj({sheetName:'Payroll',id:'project-payroll',title:'Project 1: Monthly payroll',client:'Nimbus Retail Pvt. Ltd.',role:'Payroll analyst',period:'November 2026 payroll run · 100 employees',
+story:'You have joined the HR & Finance team at Nimbus Retail, a retail chain with 100 staff across 8 cities and 5 departments. The payroll manager has handed you November\'s attendance and overtime register and the company\'s pay rules (Payroll settings, column T). Calculate every employee\'s earnings, deductions and take-home pay, assign pay bands, then prepare the management summary, a department report, a pivot summary of headcount by department and pay band, and a payslip lookup for HR. All rules sit in cells, so next month only the settings need changing.',
+deliverables:['Salary register for 100 employees: earned basic, HRA, DA, overtime, gross, PF, professional tax, net pay','Pay band for every employee (A / B / C)','Management summary: totals, average, highest and lowest pay, top earner, attendance, overtime cost','Department report: headcount, net payroll and average pay','Pivot summary: headcount by department and pay band, with totals','Payslip lookup for any employee ID'],
+skills:['ROUND','IF','SUM','AVERAGE','MAX','MIN','COUNTIF','COUNTIFS','SUMIF','AVERAGEIF','INDEX','MATCH','XLOOKUP','Pivot summary','Absolute & mixed references'],
+pivot:{row:'C',col:'D',val:'F',agg:'sum',title:'Sum of Basic (₹) by Dept and Level'},pivotNote:PIVOT_NOTE,
+data,fmt:{F:'inr',I:'inr',J:'inr',K:'inr',L:'inr',M:'inr',N:'inr',O:'inr',P:'inr'},cfmt:cf,
 tasks:[
 ...part('Part A · Earnings',[
-tk('H2:H16','<b>Earned basic</b>: pay only for days present. In <b>H2</b>: Basic × Days present ÷ Working days (R2), rounded to whole rupees. Fill down to H16.','=ROUND(E2*F2/$R$2,0)','ROUND',null,'$'),
-tk('I2:I16','<b>HRA</b>: Earned basic × HRA % (R3). Fill down.','=H2*$R$3',null,null,'$'),
-tk('J2:J16','<b>DA</b>: Earned basic × DA % (R4). Fill down.','=H2*$R$4',null,null,'$'),
-tk('K2:K16','<b>Overtime pay</b>: OT hours × OT rate (R6). Fill down.','=G2*$R$6',null,null,'$'),
-tk('L2:L16','<b>Gross pay</b>: Earned basic + HRA + DA + OT pay. Fill down.','=H2+I2+J2+K2')]),
-...part('Part B · Deductions & net pay',[
-tk('M2:M16','<b>PF</b>: Earned basic × PF % (R5), rounded to whole rupees. Fill down.','=ROUND(H2*$R$5,0)','ROUND',null,'$'),
-tk('N2:N16','<b>Professional tax</b>: if Gross pay is above R7, charge R8, otherwise 0. Fill down.','=IF(L2>$R$7,$R$8,0)','IF',null,'$'),
-tk('O2:O16','<b>Net pay</b>: Gross − PF − Professional tax. Fill down.','=L2-M2-N2')]),
+tk('I2:I101','<b>Earned basic</b>: pay for days present. In <b>I2</b>: Basic × Days present ÷ Working days (T2), rounded to whole rupees. Fill down to I101.','=ROUND(F2*G2/$T$2,0)','ROUND',null,'$'),
+tk('J2:J101','<b>HRA</b>: Earned basic × HRA % (T3), rounded to whole rupees. Fill down.','=ROUND(I2*$T$3,0)','ROUND',null,'$'),
+tk('K2:K101','<b>DA</b>: Earned basic × DA % (T4), rounded. Fill down.','=ROUND(I2*$T$4,0)','ROUND',null,'$'),
+tk('L2:L101','<b>OT pay</b>: OT hours × OT rate (T6). Fill down.','=H2*$T$6',null,null,'$'),
+tk('M2:M101','<b>Gross pay</b>: Earned basic + HRA + DA + OT pay. Fill down.','=I2+J2+K2+L2')]),
+...part('Part B · Deductions, net pay & bands',[
+tk('N2:N101','<b>PF</b>: Earned basic × PF % (T5), rounded to whole rupees. Fill down.','=ROUND(I2*$T$5,0)','ROUND',null,'$'),
+tk('O2:O101','<b>Prof. tax</b>: T8 if Gross pay is above T7, otherwise 0. Fill down.','=IF(M2>$T$7,$T$8,0)','IF',null,'$'),
+tk('P2:P101','<b>Net pay</b>: Gross − PF − Prof. tax. Fill down.','=M2-N2-O2'),
+tk('Q2:Q101','<b>Pay band</b>: "A" if Net pay ≥ 50000, "B" if ≥ 30000, otherwise "C". Fill down.','=IF(P2>=50000,"A",IF(P2>=30000,"B","C"))','IF')]),
 ...part('Part C · Management summary',[
-tk('R11','Total gross pay for the month.','=SUM(L2:L16)','SUM'),
-tk('R12','Total net pay (the amount the bank will transfer).','=SUM(O2:O16)','SUM'),
-tk('R13','Average net pay, rounded to whole rupees.','=ROUND(AVERAGE(O2:O16),0)',['ROUND','AVERAGE']),
-tk('R14','Highest net pay.','=MAX(O2:O16)','MAX'),
-tk('R15','Name of the top earner: INDEX the names, MATCH the value in R14.','=INDEX(B2:B16,MATCH(R14,O2:O16,0))',['INDEX','MATCH']),
-tk('R16','How many employees had full attendance? Count Days present equal to R2.','=COUNTIF(F2:F16,R2)','COUNTIF'),
-tk('R19:R22','<b>Headcount</b> per department: COUNTIF the Dept column for Q19. Fill down.','=COUNTIF($C$2:$C$16,Q19)','COUNTIF',null,'$'),
-tk('S19:S22','<b>Net payroll</b> per department with SUMIF. Fill down.','=SUMIF($C$2:$C$16,Q19,$O$2:$O$16)','SUMIF',null,'$'),
-tk('S23','Check: total of S19:S22. It must equal R12.','=SUM(S19:S22)','SUM')]),
-...part('Part D · Payslip lookup',[
-tk('R27','Name for the ID in R26, with XLOOKUP ("Not found" if missing).','=XLOOKUP(R26,A2:A16,B2:B16,"Not found")','XLOOKUP'),
-tk('R28','Dept for that ID.','=XLOOKUP(R26,A2:A16,C2:C16,"Not found")','XLOOKUP'),
-tk('R29','Gross pay for that ID.','=XLOOKUP(R26,A2:A16,L2:L16,0)','XLOOKUP'),
-tk('R30','Net pay for that ID. Then try typing another ID in R26.','=XLOOKUP(R26,A2:A16,O2:O16,0)','XLOOKUP')])]});
+tk('T11','Total gross pay.','=SUM(M2:M101)','SUM'),
+tk('T12','Total net pay (the bank transfer amount).','=SUM(P2:P101)','SUM'),
+tk('T13','Average net pay, rounded to whole rupees.','=ROUND(AVERAGE(P2:P101),0)',['ROUND','AVERAGE']),
+tk('T14','Highest net pay.','=MAX(P2:P101)','MAX'),
+tk('T15','Name of the top earner (INDEX + MATCH on T14).','=INDEX(B2:B101,MATCH(T14,P2:P101,0))',['INDEX','MATCH']),
+tk('T16','Lowest net pay.','=MIN(P2:P101)','MIN'),
+tk('T17','Employees with full attendance: count Days present equal to T2.','=COUNTIF(G2:G101,T2)','COUNTIF'),
+tk('T18','Total overtime paid.','=SUM(L2:L101)','SUM'),
+tk('T21:T25','<b>Headcount</b> per department (COUNTIF). Fill down.','=COUNTIF($C$2:$C$101,S21)','COUNTIF',null,'$'),
+tk('U21:U25','<b>Net payroll</b> per department (SUMIF). Fill down.','=SUMIF($C$2:$C$101,S21,$P$2:$P$101)','SUMIF',null,'$'),
+tk('V21:V25','<b>Average net pay</b> per department (AVERAGEIF), rounded. Fill down.','=ROUND(AVERAGEIF($C$2:$C$101,S21,$P$2:$P$101),0)',['ROUND','AVERAGEIF'],null,'$'),
+tk('T26:U26','<b>Totals</b> of headcount and net payroll. U26 must match T12.','=SUM(T21:T25)','SUM')]),
+...part('Part D · Pivot summary',[
+tk('T30:V34','<b>Headcount by Dept × Pay band</b>. In T30: <code>=COUNTIFS($C$2:$C$101,$S30,$Q$2:$Q$101,T$29)</code>, then fill right to V30 and down to row 34.','=COUNTIFS($C$2:$C$101,$S30,$Q$2:$Q$101,T$29)','COUNTIFS','$S30 always reads the dept; T$29 always reads the band.','$'),
+tk('W30:W34','<b>Row totals</b>: SUM across T:V. Fill down.','=SUM(T30:V30)','SUM'),
+tk('T35:W35','<b>Column totals</b>: SUM each column. Fill right. W35 should be 100.','=SUM(T30:T34)','SUM')]),
+...part('Part E · Payslip lookup',[
+tk('T39','Name for the ID in T38 (XLOOKUP, "Not found" if missing).','=XLOOKUP(T38,A2:A101,B2:B101,"Not found")','XLOOKUP'),
+tk('T40','Dept for that ID.','=XLOOKUP(T38,A2:A101,C2:C101,"Not found")','XLOOKUP'),
+tk('T41','Gross pay for that ID.','=XLOOKUP(T38,A2:A101,M2:M101,0)','XLOOKUP'),
+tk('T42','Net pay for that ID. Then try another ID in T38.','=XLOOKUP(T38,A2:A101,P2:P101,0)','XLOOKUP')])]});
 }
 
-/* ---------- Project 2: Sales review ---------- */
+/* ---------- Project 2: Sales ---------- */
 {
-const P={Mixer:3200,Fan:2100,Iron:1200,Cooler:9800,Microwave:11500};
-const raw=[['2026-04-02','Anil','North','Cooler',12,'5%'],['2026-04-05','Bela','South','Mixer',25,'0%'],['2026-04-09','Chirag','East','Fan',40,'8%'],['2026-04-13','Divya','West','Microwave',6,'0%'],['2026-04-18','Esha','North','Iron',30,'5%'],['2026-04-22','Anil','North','Fan',35,'10%'],['2026-04-27','Bela','South','Cooler',9,'5%'],['2026-04-30','Chirag','East','Microwave',4,'0%'],
-['2026-05-03','Divya','West','Mixer',18,'5%'],['2026-05-07','Esha','South','Cooler',15,'12%'],['2026-05-11','Anil','North','Microwave',8,'5%'],['2026-05-15','Bela','South','Iron',45,'0%'],['2026-05-19','Chirag','East','Cooler',20,'10%'],['2026-05-22','Divya','West','Fan',28,'0%'],['2026-05-26','Esha','North','Mixer',14,'5%'],['2026-05-30','Anil','East','Iron',22,'0%'],
-['2026-06-02','Bela','South','Microwave',10,'8%'],['2026-06-06','Chirag','East','Mixer',16,'0%'],['2026-06-10','Divya','West','Cooler',11,'5%'],['2026-06-14','Esha','North','Fan',50,'10%'],['2026-06-18','Anil','North','Mixer',20,'5%'],['2026-06-21','Bela','West','Fan',26,'0%'],['2026-06-25','Chirag','East','Iron',38,'5%'],['2026-06-29','Divya','West','Microwave',7,'0%']];
-const rows=raw.map((r,i)=>['SO-'+(1001+i),r[0],r[1],r[2],r[3],r[4],P[r[3]],r[5]]);
-const data=lab([['Order ID','Date','Rep','Region','Product','Units','Unit price','Discount','Gross','Discount ₹','Net revenue','Month','Order size'],...rows],
-{O1:'Q1 KPIs',O2:'Total net revenue',O3:'Number of orders',O4:'Average order value',O5:'Big orders (≥ ₹1 lakh)',O6:'Average discount',
-O8:'Region',P8:'Revenue',Q8:'Share',O9:'North',O10:'South',O11:'East',O12:'West',O13:'Best region',
-O15:'Month',P15:'Revenue',Q15:'Orders',O16:'Apr',O17:'May',O18:'Jun',
-O20:'Sales rep',P20:'Revenue',Q20:'Rank',O21:'Anil',O22:'Bela',O23:'Chirag',O24:'Divya',O25:'Esha',O26:'Top rep',
-O28:'Product',P28:'Units',Q28:'Revenue',O29:'Mixer',O30:'Fan',O31:'Iron',O32:'Cooler',O33:'Microwave'});
-proj({sheetName:'Sales review',id:'project-sales',title:'Project 2: Quarterly sales review',client:'Kesar Home Appliances',role:'Sales analyst',period:'Q1 FY 2026-27 (April to June)',
-story:'Kesar Home Appliances sells mixers, fans, irons, coolers and microwaves through five sales reps in four regions. The Sales Head is presenting Q1 results to the directors next week and needs your analysis. You have the raw order log of 24 orders. Clean it into revenue figures, then build the KPI panel, region, month, rep and product summaries that will go into the presentation.',
-deliverables:['Order-level revenue after discounts, with month and order-size tags','KPI panel: revenue, orders, average order value, big orders, average discount','Region share of revenue and the best region','Month-by-month trend','Sales rep leaderboard with ranks','Product summary of units and revenue'],
-skills:['SUMIF','COUNTIF','COUNTA','AVERAGE','ROUND','TEXT','IF','RANK','INDEX','MATCH','MAX','Mixed references'],
-data,fmt:{G:'inr',H:'pct',I:'inr',J:'inr',K:'inr',P:'inr',Q:'gen'},
-cfmt:{P2:'inr',P3:'gen',P4:'inr',P5:'gen',P6:'pct',Q9:'pct',Q10:'pct',Q11:'pct',Q12:'pct',Q29:'inr',Q30:'inr',Q31:'inr',Q32:'inr',Q33:'inr',P29:'gen',P30:'gen',P31:'gen',P32:'gen',P33:'gen'},
+const K=kit(22),PR={Mixer:3200,Fan:2100,Iron:1200,Cooler:9800,Microwave:11500,'Water Purifier':14500};const PN=Object.keys(PR);
+const REPS=[['Anil','North'],['Bela','South'],['Chirag','East'],['Divya','West'],['Esha','North'],['Farid','South']],REG=['North','South','East','West'];
+const offs=Array.from({length:100},()=>K.ri(0,90)).sort((a,b)=>a-b);
+const rows=offs.map((o,i)=>{const[rep,home]=K.pick(REPS);const region=K.R()<.8?home:K.pick(REG);const cust=K.wpick(['Retail','Dealer','Online'],[45,30,25]);const prod=K.pick(PN);
+  let u=cust==='Dealer'?K.ri(15,60):cust==='Retail'?K.ri(2,15):K.ri(1,10);if(PR[prod]>9000)u=Math.max(1,Math.ceil(u/3));
+  const disc=u>=40?'12%':u>=20?'10%':u>=10?'5%':'0%';return['SO-'+(2001+i),isoDay(2026,4,1,o),cust,rep,region,prod,u,PR[prod],disc];});
+const cells={R1:'Q1 KPIs',R2:'Total net revenue',R3:'Total GST collected',R4:'Number of orders',R5:'Average order value',R6:'Big orders (≥ ₹1 lakh)',R7:'Average discount',R8:'Units sold',
+R10:'Region',S10:'Revenue',T10:'Share',R11:'North',R12:'South',R13:'East',R14:'West',R15:'Best region',
+R17:'Month',S17:'Revenue',T17:'Orders',U17:'Growth vs last month',R18:'Apr',R19:'May',R20:'Jun',
+R22:'Sales rep',S22:'Revenue',T22:'Orders',U22:'Rank',R29:'Top rep',
+R31:'Customer type',S31:'Revenue',T31:'Avg order',R32:'Retail',R33:'Dealer',R34:'Online',
+R36:'Pivot summary: net revenue by Region and Product',R37:'Region',Y37:'Total',R38:'North',R39:'South',R40:'East',R41:'West',R42:'Total'};
+REPS.forEach(([n],i)=>cells['R'+(23+i)]=n);PN.forEach((p,i)=>cells[Engine.numToCol(18+i)+'37']=p);
+const data=lab([['Order ID','Date','Customer type','Rep','Region','Product','Units','Unit price','Discount','Gross','Discount ₹','Net revenue','GST 18%','Invoice value','Month','Order size'],...rows],cells);
+const cf={S2:'inr',S3:'inr',S5:'inr',S7:'pct',S18:'inr',S19:'inr',S20:'inr',U19:'pct',U20:'pct'};
+fmtRange(cf,'S11:S14','inr');fmtRange(cf,'T11:T14','pct');fmtRange(cf,'S23:S28','inr');fmtRange(cf,'S32:T34','inr');fmtRange(cf,'S38:Y42','inr');
+proj({sheetName:'Sales review',id:'project-sales',title:'Project 2: Quarterly sales review',client:'Kesar Home Appliances',role:'Sales analyst',period:'Q1 FY 2026-27 (April to June) · 100 orders',
+story:'Kesar Home Appliances sells six products through six sales reps to retail shops, dealers and online buyers in four regions. The Sales Head presents Q1 results to the directors next week. From the raw log of 100 orders, calculate revenue after discounts, GST and invoice values, then build the KPI panel, region, month-on-month, rep leaderboard and customer-type analysis, and a pivot summary of revenue by region and product.',
+deliverables:['Order log of 100 orders with gross, discount, net revenue, GST, invoice value, month and order size','KPI panel: revenue, GST, orders, average order value, big orders, average discount, units','Region revenue and share, plus best region','Month-by-month revenue, orders and growth','Sales rep leaderboard with orders and ranks','Customer type analysis','Pivot summary: net revenue by region × product with totals'],
+skills:['ROUND','TEXT','IF','SUM','COUNTA','COUNTIF','AVERAGE','AVERAGEIF','SUMIF','SUMIFS','RANK','INDEX','MATCH','MAX','Pivot summary','Mixed references'],
+pivot:{row:'E',col:'F',val:'G',agg:'sum',title:'Sum of Units by Region and Product'},pivotNote:PIVOT_NOTE,
+data,fmt:{H:'inr',I:'pct',J:'inr',K:'inr',L:'inr',M:'inr',N:'inr'},cfmt:cf,
 tasks:[
 ...part('Part A · Prepare the order log',[
-tk('I2:I25','<b>Gross</b>: Units × Unit price. Fill down to I25.','=F2*G2'),
-tk('J2:J25','<b>Discount ₹</b>: Gross × Discount, rounded to whole rupees. Fill down.','=ROUND(I2*H2,0)','ROUND'),
-tk('K2:K25','<b>Net revenue</b>: Gross − Discount ₹. Fill down.','=I2-J2'),
-tk('L2:L25','<b>Month</b>: the short month name of the date: <code>=TEXT(B2,"mmm")</code>. Fill down.','=TEXT(B2,"mmm")','TEXT'),
-tk('M2:M25','<b>Order size</b>: "Big" if Net revenue ≥ 100000, otherwise "Regular". Fill down.','=IF(K2>=100000,"Big","Regular")','IF')]),
+tk('J2:J101','<b>Gross</b>: Units × Unit price. Fill down to J101.','=G2*H2'),
+tk('K2:K101','<b>Discount ₹</b>: Gross × Discount, rounded to whole rupees. Fill down.','=ROUND(J2*I2,0)','ROUND'),
+tk('L2:L101','<b>Net revenue</b>: Gross − Discount ₹. Fill down.','=J2-K2'),
+tk('M2:M101','<b>GST 18%</b>: Net revenue × 18%, rounded. Fill down.','=ROUND(L2*18%,0)','ROUND'),
+tk('N2:N101','<b>Invoice value</b>: Net revenue + GST. Fill down.','=L2+M2'),
+tk('O2:O101','<b>Month</b>: <code>=TEXT(B2,"mmm")</code>. Fill down.','=TEXT(B2,"mmm")','TEXT'),
+tk('P2:P101','<b>Order size</b>: "Big" if Net revenue ≥ 100000, otherwise "Regular". Fill down.','=IF(L2>=100000,"Big","Regular")','IF')]),
 ...part('Part B · KPI panel',[
-tk('P2','Total net revenue.','=SUM(K2:K25)','SUM'),
-tk('P3','Number of orders (count the Order IDs).','=COUNTA(A2:A25)','COUNTA'),
-tk('P4','Average order value (net), rounded to whole rupees.','=ROUND(AVERAGE(K2:K25),0)',['ROUND','AVERAGE']),
-tk('P5','Number of Big orders.','=COUNTIF(M2:M25,"Big")','COUNTIF'),
-tk('P6','Average discount rate.','=AVERAGE(H2:H25)','AVERAGE')]),
-...part('Part C · Region & month analysis',[
-tk('P9:P12','<b>Revenue by region</b> with SUMIF on column D. Fill down.','=SUMIF($D$2:$D$25,O9,$K$2:$K$25)','SUMIF',null,'$'),
-tk('Q9:Q12','<b>Share</b>: region revenue ÷ total of P9:P12 (locked). Fill down.','=P9/SUM($P$9:$P$12)','SUM',null,'$'),
-tk('P13','<b>Best region</b>: INDEX + MATCH + MAX on the region table.','=INDEX(O9:O12,MATCH(MAX(P9:P12),P9:P12,0))',['INDEX','MATCH','MAX']),
-tk('P16:P18','<b>Revenue by month</b>: SUMIF on the Month column. Fill down.','=SUMIF($L$2:$L$25,O16,$K$2:$K$25)','SUMIF',null,'$'),
-tk('Q16:Q18','<b>Orders by month</b>: COUNTIF on the Month column. Fill down.','=COUNTIF($L$2:$L$25,O16)','COUNTIF',null,'$')]),
-...part('Part D · Rep leaderboard & products',[
-tk('P21:P25','<b>Revenue by rep</b> with SUMIF on column C. Fill down.','=SUMIF($C$2:$C$25,O21,$K$2:$K$25)','SUMIF',null,'$'),
-tk('Q21:Q25','<b>Rank</b> each rep (highest revenue = 1). Fill down.','=RANK(P21,$P$21:$P$25)','RANK',null,'$'),
-tk('P26','<b>Top rep</b>: INDEX the names where the rank MATCHes 1.','=INDEX(O21:O25,MATCH(1,Q21:Q25,0))',['INDEX','MATCH']),
-tk('P29:P33','<b>Units by product</b> with SUMIF. Fill down.','=SUMIF($E$2:$E$25,O29,$F$2:$F$25)','SUMIF',null,'$'),
-tk('Q29:Q33','<b>Revenue by product</b> with SUMIF. Fill down.','=SUMIF($E$2:$E$25,O29,$K$2:$K$25)','SUMIF',null,'$')])]});
+tk('S2','Total net revenue.','=SUM(L2:L101)','SUM'),
+tk('S3','Total GST collected.','=SUM(M2:M101)','SUM'),
+tk('S4','Number of orders (COUNTA the Order IDs).','=COUNTA(A2:A101)','COUNTA'),
+tk('S5','Average order value (net), rounded.','=ROUND(AVERAGE(L2:L101),0)',['ROUND','AVERAGE']),
+tk('S6','Number of Big orders.','=COUNTIF(P2:P101,"Big")','COUNTIF'),
+tk('S7','Average discount rate.','=AVERAGE(I2:I101)','AVERAGE'),
+tk('S8','Total units sold.','=SUM(G2:G101)','SUM')]),
+...part('Part C · Region & month',[
+tk('S11:S14','<b>Revenue by region</b> (SUMIF). Fill down.','=SUMIF($E$2:$E$101,R11,$L$2:$L$101)','SUMIF',null,'$'),
+tk('T11:T14','<b>Share</b>: region ÷ total of S11:S14 (locked). Fill down.','=S11/SUM($S$11:$S$14)','SUM',null,'$'),
+tk('S15','<b>Best region</b> (INDEX + MATCH + MAX).','=INDEX(R11:R14,MATCH(MAX(S11:S14),S11:S14,0))',['INDEX','MATCH','MAX']),
+tk('S18:S20','<b>Revenue by month</b> (SUMIF on Month). Fill down.','=SUMIF($O$2:$O$101,R18,$L$2:$L$101)','SUMIF',null,'$'),
+tk('T18:T20','<b>Orders by month</b> (COUNTIF). Fill down.','=COUNTIF($O$2:$O$101,R18)','COUNTIF',null,'$'),
+tk('U19:U20','<b>Growth</b>: this month ÷ last month − 1. In U19, fill down to U20.','=S19/S18-1')]),
+...part('Part D · Reps & customers',[
+tk('S23:S28','<b>Revenue by rep</b> (SUMIF). Fill down.','=SUMIF($D$2:$D$101,R23,$L$2:$L$101)','SUMIF',null,'$'),
+tk('T23:T28','<b>Orders by rep</b> (COUNTIF). Fill down.','=COUNTIF($D$2:$D$101,R23)','COUNTIF',null,'$'),
+tk('U23:U28','<b>Rank</b> by revenue (highest = 1). Fill down.','=RANK(S23,$S$23:$S$28)','RANK',null,'$'),
+tk('S29','<b>Top rep</b>: INDEX the names where the rank MATCHes 1.','=INDEX(R23:R28,MATCH(1,U23:U28,0))',['INDEX','MATCH']),
+tk('S32:S34','<b>Revenue by customer type</b> (SUMIF). Fill down.','=SUMIF($C$2:$C$101,R32,$L$2:$L$101)','SUMIF',null,'$'),
+tk('T32:T34','<b>Average order</b> by customer type (AVERAGEIF), rounded. Fill down.','=ROUND(AVERAGEIF($C$2:$C$101,R32,$L$2:$L$101),0)',['ROUND','AVERAGEIF'],null,'$')]),
+...part('Part E · Pivot summary',[
+tk('S38:X41','<b>Revenue by Region × Product</b>. In S38: <code>=SUMIFS($L$2:$L$101,$E$2:$E$101,$R38,$F$2:$F$101,S$37)</code>, fill right to X38, then down to row 41.','=SUMIFS($L$2:$L$101,$E$2:$E$101,$R38,$F$2:$F$101,S$37)','SUMIFS',null,'$'),
+tk('Y38:Y41','<b>Row totals</b>. Fill down.','=SUM(S38:X38)','SUM'),
+tk('S42:Y42','<b>Column totals</b>. Fill right. Y42 must equal S2.','=SUM(S38:S41)','SUM')])]});
 }
 
-/* ---------- Project 3: Inventory audit ---------- */
+/* ---------- Project 3: Inventory ---------- */
 {
-const items=[['ST-01','Ball pens (box)','Stationery','PaperPlus',140,100,180,60,120,3],['ST-02','A4 notebooks','Stationery','PaperPlus',85,0,70,40,45,3],['ST-03','Sticky notes','Stationery','PaperPlus',60,50,95,30,35,3],['ST-04','Markers (set)','Stationery','PaperPlus',40,20,52,25,180,3],['ST-05','A4 paper ream','Stationery','PaperPlus',120,200,250,80,280,2],
-['OF-01','Stapler','Office','OfficeHub',22,0,9,10,150,5],['OF-02','Calculator','Office','OfficeHub',15,10,25,8,450,5],['OF-03','File folders (pack)','Office','OfficeHub',70,30,45,40,90,5],['OF-04','Whiteboard','Office','OfficeHub',6,0,6,3,2200,7],['OF-05','Paper shredder','Office','OfficeHub',4,2,1,2,6500,10],
-['FU-01','Office chair','Furniture','WoodCraft',12,6,10,5,4800,14],['FU-02','Work desk','Furniture','WoodCraft',8,0,3,3,9500,14],['FU-03','Bookshelf','Furniture','WoodCraft',5,0,0,2,7200,14],['FU-04','Visitor chair','Furniture','WoodCraft',18,0,15,6,2600,14],
-['EL-01','Printer cartridge','Electronics','TechMart',30,20,46,15,1350,4],['EL-02','USB keyboard','Electronics','TechMart',14,10,9,8,650,4],['EL-03','Wireless mouse','Electronics','TechMart',20,0,20,10,520,4],['EL-04','Extension board','Electronics','TechMart',25,10,18,10,480,4]];
-const data=lab([['SKU','Item','Category','Supplier','Opening stock','Received','Issued','Reorder level','Unit cost','Lead time (days)','Closing stock','Stock value','Status','Order qty','Order cost','Days of cover','Expected delivery'],...items],
-{S1:'Audit summary',S2:'Total stock value',S3:'Items to reorder',S4:'Items out of stock',S5:'Total order cost',S6:'Most valuable stock line',
-S8:'Category',T8:'Items',U8:'Stock value',S9:'Stationery',S10:'Office',S11:'Furniture',S12:'Electronics',
-S14:'Supplier',T14:'Order cost',S15:'PaperPlus',S16:'OfficeHub',S17:'WoodCraft',S18:'TechMart',
-S20:'Item finder',S21:'SKU',T21:'ST-02',S22:'Item',S23:'Closing stock',S24:'Status',S25:'Expected delivery'});
-proj({sheetName:'Stock audit',id:'project-inventory',title:'Project 3: Stock audit & reorder plan',client:'BrightMart Office Supplies',role:'Inventory analyst',period:'Monthly stock audit, November 2026',
-story:'BrightMart supplies offices with stationery, office equipment, furniture and electronics. The store manager has just finished the month-end count: opening stock, what came in and what went out for 18 products. You need to work out closing stock and its value, flag what must be reordered (or is completely out), plan how much to order and when it will arrive, and give purchasing a summary by category and supplier. Rule: when an item needs ordering, order enough to reach twice the reorder level.',
-deliverables:['Closing stock and stock value for all 18 SKUs','Status flags: OK / Reorder / Out of stock','Reorder quantities, order cost and expected delivery dates','Days of stock cover, with safe handling of zero usage','Category and supplier summaries for purchasing','An item finder for the store team'],
-skills:['Nested IF','IFERROR','ROUND','TODAY','SUM','COUNTIF','SUMIF','INDEX','MATCH','MAX','XLOOKUP'],
-data,fmt:{I:'inr',L:'inr',O:'inr',U:'inr',T:'gen'},
-cfmt:{T2:'inr',T5:'inr',T15:'inr',T16:'inr',T17:'inr',T18:'inr'},
+const K=kit(33);
+const CAT=[['ST','Stationery','PaperPlus',['Ball pens (box)','Gel pens (box)','A4 notebook','Sticky notes','Markers (set)','Highlighters (set)','A4 paper ream','Envelopes (pack)','Pencils (box)','Erasers (box)'],[120,180,60,40,150,110,280,90,70,50],[30,80],[2,3]],
+['OF','Office','OfficeHub',['Stapler','Calculator','File folders (pack)','Whiteboard','Paper shredder','Punch machine','Desk organiser','Tape dispenser','Label printer','Clipboard'],[160,650,120,2200,6500,350,450,180,3800,90],[5,20],[4,7]],
+['FU','Furniture','WoodCraft',['Office chair','Work desk','Bookshelf','Visitor chair','Filing cabinet','Conference table','Footrest','Monitor stand','Locker unit','Two-seater sofa'],[4800,9500,7200,2600,8800,14500,900,1500,6200,12500],[2,6],[10,21]],
+['EL','Electronics','TechMart',['Printer cartridge','USB keyboard','Wireless mouse','Extension board','Webcam','Headset','Pen drive 64GB','HDMI cable','Wi-Fi router','Power bank'],[1350,650,520,480,2800,1600,450,250,2200,1300],[5,25],[3,6]],
+['PA','Pantry','FreshCo',['Tea 1kg','Coffee 500g','Sugar 5kg','Paper cups (100)','Biscuits (box)','Water bottles (case)','Milk powder 1kg','Tissue rolls (pack)','Hand wash 5L','Dish soap 1L'],[480,520,260,140,180,240,420,300,650,160],[20,60],[1,2]]];
+const rows=[];
+for(const[px,cat,sup,items,cr,rr,lt]of CAT){let n=1;for(const v of['Regular','Premium'])items.forEach((it,ii)=>{
+  const base=cr[ii]*(0.9+K.R()*0.2);const cost=Math.round((v==='Premium'?base*1.4:base)/5)*5||5;const ro=K.ri(rr[0],rr[1]);
+  const open=K.ri(Math.ceil(ro*.5),ro*3);let rec=K.R()<.5?0:K.ri(Math.ceil(ro*.5),ro*2);const x=K.R();let close=x<.07?0:x<.3?K.ri(1,ro):K.ri(ro+1,ro*3);
+  let iss=open+rec-close;if(iss<0){rec+=-iss;iss=0;}if(K.R()<.04&&close>0){rec+=iss;iss=0;}
+  rows.push([px+'-'+String(n++).padStart(2,'0'),it+' · '+v,cat,cat==='Stationery'&&K.R()<.25?'OfficeHub':sup,open,rec,iss,ro,cost,K.ri(lt[0],lt[1])]);});}
+const data=lab([['SKU','Item','Category','Supplier','Opening stock','Received','Issued','Reorder level','Unit cost','Lead time (days)','Closing stock','Stock value','Status','Order qty','Order cost','Days of cover','Expected delivery','ABC class'],...rows],
+{T1:'Audit summary',T2:'Total stock value',T3:'Items to reorder',T4:'Items out of stock',T5:'Total order cost',T6:'Most valuable stock line',T7:'Average days of cover',
+T9:'Category',U9:'Items',V9:'Stock value',W9:'Order cost',T10:'Stationery',T11:'Office',T12:'Furniture',T13:'Electronics',T14:'Pantry',
+T16:'Supplier',U16:'Items to order',V16:'Order cost',T17:'PaperPlus',T18:'OfficeHub',T19:'WoodCraft',T20:'TechMart',T21:'FreshCo',
+T23:'Pivot summary: items by Category and Status',T24:'Category',U24:'OK',V24:'Reorder',W24:'Out of stock',X24:'Total',T25:'Stationery',T26:'Office',T27:'Furniture',T28:'Electronics',T29:'Pantry',T30:'Total',
+T32:'ABC class',U32:'Items',V32:'Stock value',W32:'Value share',T33:'A',T34:'B',T35:'C',
+T37:'Item finder',T38:'SKU',U38:'EL-04',T39:'Item',T40:'Closing stock',T41:'Status',T42:'Expected delivery'});
+const cf={U2:'inr',U5:'inr'};fmtRange(cf,'V10:W14','inr');fmtRange(cf,'V17:V21','inr');fmtRange(cf,'V33:V35','inr');fmtRange(cf,'W33:W35','pct');
+proj({sheetName:'Stock audit',id:'project-inventory',title:'Project 3: Stock audit & reorder plan',client:'BrightMart Office Supplies',role:'Inventory analyst',period:'Monthly stock audit, November 2026 · 100 SKUs',
+story:'BrightMart supplies offices with stationery, office equipment, furniture, electronics and pantry items from five suppliers. The month-end count for 100 SKUs is in: opening stock, receipts and issues. Work out closing stock and value, flag what must be reordered or is out of stock, plan order quantities (top up to twice the reorder level), costs and delivery dates, classify stock by value (ABC analysis), and give purchasing summaries by category and supplier, a pivot summary of status by category, and an item finder.',
+deliverables:['Closing stock, value and status for 100 SKUs','Reorder plan: order quantity, order cost, days of cover and expected delivery','ABC classification by stock value','Audit summary with totals and the most valuable line','Category and supplier summaries','Pivot summary: item count by category × status','Item finder for the store team'],
+skills:['Nested IF','IFERROR','ROUND','TODAY','SUM','AVERAGE','COUNTIF','COUNTIFS','SUMIF','INDEX','MATCH','MAX','XLOOKUP','ABC analysis','Pivot summary'],
+pivot:{row:'C',col:'D',val:'G',agg:'sum',title:'Sum of Issued by Category and Supplier'},pivotNote:PIVOT_NOTE,
+data,fmt:{I:'inr',L:'inr',O:'inr'},cfmt:cf,
 tasks:[
 ...part('Part A · Stock position',[
-tk('K2:K19','<b>Closing stock</b>: Opening + Received − Issued. Fill down to K19.','=E2+F2-G2'),
-tk('L2:L19','<b>Stock value</b>: Closing stock × Unit cost. Fill down.','=K2*I2'),
-tk('M2:M19','<b>Status</b>: "Out of stock" if Closing is 0, else "Reorder" if Closing ≤ Reorder level, else "OK". Use a nested IF. Fill down.','=IF(K2=0,"Out of stock",IF(K2<=H2,"Reorder","OK"))','IF')]),
+tk('K2:K101','<b>Closing stock</b>: Opening + Received − Issued. Fill down to K101.','=E2+F2-G2'),
+tk('L2:L101','<b>Stock value</b>: Closing × Unit cost. Fill down.','=K2*I2'),
+tk('M2:M101','<b>Status</b>: "Out of stock" if Closing is 0, else "Reorder" if Closing ≤ Reorder level, else "OK". Fill down.','=IF(K2=0,"Out of stock",IF(K2<=H2,"Reorder","OK"))','IF'),
+tk('R2:R101','<b>ABC class</b>: "A" if Stock value ≥ 50000, "B" if ≥ 10000, otherwise "C". Fill down.','=IF(L2>=50000,"A",IF(L2>=10000,"B","C"))','IF')]),
 ...part('Part B · Reorder plan',[
-tk('N2:N19','<b>Order qty</b>: if Status is not "OK", order Reorder level × 2 − Closing stock, otherwise 0. Fill down.','=IF(M2<>"OK",H2*2-K2,0)','IF'),
-tk('O2:O19','<b>Order cost</b>: Order qty × Unit cost. Fill down.','=N2*I2'),
-tk('P2:P19','<b>Days of cover</b>: Closing ÷ (Issued ÷ 30), rounded. If Issued is 0 this errors, so wrap it to show "-": <code>=IFERROR(ROUND(K2/(G2/30),0),"-")</code>. Fill down.','=IFERROR(ROUND(K2/(G2/30),0),"-")',['IFERROR','ROUND']),
-tk('Q2:Q19','<b>Expected delivery</b>: if Order qty > 0, TODAY() + Lead time, otherwise "-". Fill down.','=IF(N2>0,TODAY()+J2,"-")',['IF','TODAY'])]),
+tk('N2:N101','<b>Order qty</b>: if Status is not "OK", Reorder level × 2 − Closing, otherwise 0. Fill down.','=IF(M2<>"OK",H2*2-K2,0)','IF'),
+tk('O2:O101','<b>Order cost</b>: Order qty × Unit cost. Fill down.','=N2*I2'),
+tk('P2:P101','<b>Days of cover</b>: <code>=IFERROR(ROUND(K2/(G2/30),0),"-")</code> (shows "-" when nothing was issued). Fill down.','=IFERROR(ROUND(K2/(G2/30),0),"-")',['IFERROR','ROUND']),
+tk('Q2:Q101','<b>Expected delivery</b>: if Order qty > 0, TODAY() + Lead time, otherwise "-". Fill down.','=IF(N2>0,TODAY()+J2,"-")',['IF','TODAY'])]),
 ...part('Part C · Audit summary',[
-tk('T2','Total stock value.','=SUM(L2:L19)','SUM'),
-tk('T3','Count of items with Status "Reorder".','=COUNTIF(M2:M19,"Reorder")','COUNTIF'),
-tk('T4','Count of items "Out of stock".','=COUNTIF(M2:M19,"Out of stock")','COUNTIF'),
-tk('T5','Total order cost of the reorder plan.','=SUM(O2:O19)','SUM'),
-tk('T6','Item name with the highest stock value (INDEX + MATCH + MAX).','=INDEX(B2:B19,MATCH(MAX(L2:L19),L2:L19,0))',['INDEX','MATCH','MAX']),
-tk('T9:T12','<b>Items per category</b> with COUNTIF. Fill down.','=COUNTIF($C$2:$C$19,S9)','COUNTIF',null,'$'),
-tk('U9:U12','<b>Stock value per category</b> with SUMIF. Fill down.','=SUMIF($C$2:$C$19,S9,$L$2:$L$19)','SUMIF',null,'$'),
-tk('T15:T18','<b>Order cost per supplier</b> with SUMIF. Fill down.','=SUMIF($D$2:$D$19,S15,$O$2:$O$19)','SUMIF',null,'$')]),
-...part('Part D · Item finder',[
-tk('T22','Item name for the SKU in T21 (XLOOKUP, "Not found" if missing).','=XLOOKUP(T21,A2:A19,B2:B19,"Not found")','XLOOKUP'),
-tk('T23','Closing stock for that SKU.','=XLOOKUP(T21,A2:A19,K2:K19,"-")','XLOOKUP'),
-tk('T24','Status for that SKU.','=XLOOKUP(T21,A2:A19,M2:M19,"-")','XLOOKUP'),
-tk('T25','Expected delivery for that SKU.','=XLOOKUP(T21,A2:A19,Q2:Q19,"-")','XLOOKUP')])]});
+tk('U2','Total stock value.','=SUM(L2:L101)','SUM'),
+tk('U3','Items with Status "Reorder".','=COUNTIF(M2:M101,"Reorder")','COUNTIF'),
+tk('U4','Items "Out of stock".','=COUNTIF(M2:M101,"Out of stock")','COUNTIF'),
+tk('U5','Total order cost.','=SUM(O2:O101)','SUM'),
+tk('U6','Item with the highest stock value (INDEX + MATCH + MAX).','=INDEX(B2:B101,MATCH(MAX(L2:L101),L2:L101,0))',['INDEX','MATCH','MAX']),
+tk('U7','Average days of cover, rounded (AVERAGE skips the "-" cells).','=ROUND(AVERAGE(P2:P101),0)',['ROUND','AVERAGE']),
+tk('U10:U14','<b>Items per category</b> (COUNTIF). Fill down.','=COUNTIF($C$2:$C$101,T10)','COUNTIF',null,'$'),
+tk('V10:V14','<b>Stock value per category</b> (SUMIF). Fill down.','=SUMIF($C$2:$C$101,T10,$L$2:$L$101)','SUMIF',null,'$'),
+tk('W10:W14','<b>Order cost per category</b> (SUMIF). Fill down.','=SUMIF($C$2:$C$101,T10,$O$2:$O$101)','SUMIF',null,'$'),
+tk('U17:U21','<b>Items to order per supplier</b>: <code>=COUNTIFS($D$2:$D$101,T17,$N$2:$N$101,"&gt;0")</code>. Fill down.','=COUNTIFS($D$2:$D$101,T17,$N$2:$N$101,">0")','COUNTIFS',null,'$'),
+tk('V17:V21','<b>Order cost per supplier</b> (SUMIF). Fill down.','=SUMIF($D$2:$D$101,T17,$O$2:$O$101)','SUMIF',null,'$')]),
+...part('Part D · Pivot summary & ABC',[
+tk('U25:W29','<b>Items by Category × Status</b>. In U25: <code>=COUNTIFS($C$2:$C$101,$T25,$M$2:$M$101,U$24)</code>, fill right to W25 and down to row 29.','=COUNTIFS($C$2:$C$101,$T25,$M$2:$M$101,U$24)','COUNTIFS',null,'$'),
+tk('X25:X29','<b>Row totals</b>. Fill down.','=SUM(U25:W25)','SUM'),
+tk('U30:X30','<b>Column totals</b>. Fill right. X30 should be 100.','=SUM(U25:U29)','SUM'),
+tk('U33:U35','<b>Items per ABC class</b> (COUNTIF on column R). Fill down.','=COUNTIF($R$2:$R$101,T33)','COUNTIF',null,'$'),
+tk('V33:V35','<b>Stock value per class</b> (SUMIF). Fill down.','=SUMIF($R$2:$R$101,T33,$L$2:$L$101)','SUMIF',null,'$'),
+tk('W33:W35','<b>Value share</b>: class value ÷ total of V33:V35. Fill down.','=V33/SUM($V$33:$V$35)','SUM',null,'$')]),
+...part('Part E · Item finder',[
+tk('U39','Item for the SKU in U38 (XLOOKUP, "Not found").','=XLOOKUP(U38,A2:A101,B2:B101,"Not found")','XLOOKUP'),
+tk('U40','Closing stock for that SKU.','=XLOOKUP(U38,A2:A101,K2:K101,"-")','XLOOKUP'),
+tk('U41','Status for that SKU.','=XLOOKUP(U38,A2:A101,M2:M101,"-")','XLOOKUP'),
+tk('U42','Expected delivery for that SKU.','=XLOOKUP(U38,A2:A101,Q2:Q101,"-")','XLOOKUP')])]});
 }
 
-/* ---------- Project 4: Class result ---------- */
+/* ---------- Project 4: School results ---------- */
 {
-const st=[[1001,'Aarav Mehta',78,82,91,88,74,'96%'],[1002,'Diya Kapoor',92,95,98,94,90,'98%'],[1003,'Kabir Singh',45,52,31,48,55,'82%'],[1004,'Meera Nair',66,74,70,72,80,'91%'],[1005,'Rohan Das',88,59,84,79,72,'88%'],[1006,'Sana Qureshi',34,48,40,29,52,'76%'],[1007,'Vikram Rao',71,80,95,90,64,'94%'],[1008,'Zoya Ali',95,91,93,97,89,'97%'],[1009,'Aditya Jain',58,63,49,55,61,'85%'],[1010,'Bhavna Iyer',82,88,76,81,85,'92%'],
-[1011,'Chirag Patel',39,44,35,41,47,'79%'],[1012,'Esha Reddy',87,90,89,92,86,'95%'],[1013,'Farhan Sheikh',62,58,71,66,59,'87%'],[1014,'Gauri Kulkarni',74,79,68,73,77,'90%'],[1015,'Harsh Vardhan',51,47,62,58,44,'81%'],[1016,'Isha Bose',90,86,94,88,91,'89%'],[1017,'Jai Malhotra',28,41,36,39,45,'72%'],[1018,'Kriti Saxena',69,72,81,77,70,'93%'],[1019,'Laksh Arora',80,76,88,85,79,'91%'],[1020,'Mitali Ghosh',55,60,58,62,57,'86%']];
-const data=lab([['Roll no','Student','English','Hindi','Maths','Science','Social Sci.','Attendance','Total','Percent','Grade','Result','Rank','Award?','Remarks'],...st,[],['','Subject average'],['','Highest marks'],['','Subject topper']],
-{Q1:'From %',R1:'Grade',Q2:'0%',R2:'E',Q3:'33%',R3:'D',Q4:'41%',R4:'C2',Q5:'51%',R5:'C1',Q6:'61%',R6:'B2',Q7:'71%',R7:'B1',Q8:'81%',R8:'A2',Q9:'91%',R9:'A1',
-Q11:'Class average %',Q12:'Class topper',Q13:'Students passed',Q14:'Compartment',Q15:'Award winners',
-Q17:'Grade',R17:'Students',Q18:'A1',Q19:'A2',Q20:'B1',Q21:'B2',Q22:'C1',Q23:'C2',Q24:'D',Q25:'E',
-Q27:'Student lookup',Q28:'Roll no',R28:1012,Q29:'Name',Q30:'Percent',Q31:'Grade',Q32:'Rank'});
-proj({sheetName:'Class result',id:'project-results',title:'Project 4: Class result & report card',client:'BrightPath Public School',role:'Academic coordinator',period:'Class 10-A, Term 1 2026',
-story:'You are the academic coordinator at BrightPath Public School. The marks for Class 10-A (20 students, 5 subjects out of 100) and attendance have come in. The principal wants the result sheet ready for the parent-teacher meeting: totals, percentages, grades from the school\'s grade table (column Q:R), pass/compartment status (pass needs at least 33 in every subject), ranks, awards (85%+ marks and 90%+ attendance), subject analysis and a quick lookup for teachers.',
-deliverables:['Total, percent, grade and result for all 20 students','Class ranks and award eligibility','Personalised remarks','Subject averages, highest marks and subject toppers','Class statistics and grade distribution','A student lookup by roll number'],
-skills:['SUM','AVERAGE','MIN','MAX','VLOOKUP (approximate)','IF','AND','RANK','COUNTIF','INDEX','MATCH','XLOOKUP'],
-data,fmt:{H:'pct',J:'pct',Q:'pct'},
-cfmt:{R11:'pct',R30:'pct',C23:'gen',D23:'gen',E23:'gen',F23:'gen',G23:'gen'},
+const K=kit(44);const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const rows=[];for(let i=0;i<100;i++){const base=K.ri(28,96);const m=()=>cl(base+K.ri(-14,14),12,100);
+  rows.push([1001+i,K.name(),'ABCD'[Math.floor(i/25)],m(),m(),m(),m(),m(),cl(Math.round(68+base/4+K.ri(-8,8)),60,100)+'%']);}
+const G=['A1','A2','B1','B2','C1','C2','D','E'];
+const cells={S1:'From %',T1:'Grade',S11:'Class average %',S12:'School topper',S13:'Students passed',S14:'Compartment',S15:'Award winners',S16:'Average attendance',
+S18:'Section',T18:'Students',U18:'Avg %',V18:'Passed',W18:'Highest total',S19:'A',S20:'B',S21:'C',S22:'D',
+S24:'Pivot summary: students by Section and Grade',S25:'Section',AB25:'Total',S26:'A',S27:'B',S28:'C',S29:'D',S30:'Total',
+S32:'Student lookup',S33:'Roll no',T33:1057,S34:'Name',S35:'Section',S36:'Percent',S37:'Grade',S38:'School rank'};
+[['0%','E'],['33%','D'],['41%','C2'],['51%','C1'],['61%','B2'],['71%','B1'],['81%','A2'],['91%','A1']].forEach(([p,g],i)=>{cells['S'+(2+i)]=p;cells['T'+(2+i)]=g;});
+G.forEach((g,i)=>cells[Engine.numToCol(19+i)+'25']=g);
+const data=lab([['Roll no','Student','Section','English','Hindi','Maths','Science','Social Sci.','Attendance','Total','Percent','Grade','Result','School rank','Section rank','Award?','Remarks'],...rows,[],['','Subject average'],['','Highest marks'],['','Subject topper']],cells);
+const cf={T11:'pct',T16:'pct',T36:'pct'};fmtRange(cf,'U19:U22','pct');fmtRange(cf,'S2:S9','pct');
+proj({sheetName:'Class result',id:'project-results',title:'Project 4: School result analysis',client:'BrightPath Public School',role:'Academic coordinator',period:'Class 10, Term 1 2026 · 100 students, 4 sections',
+story:'You are the academic coordinator at BrightPath Public School. Term 1 marks for all 100 Class 10 students (sections A to D, 5 subjects out of 100) and attendance are in. The principal wants the full result analysis before the parent-teacher meeting: totals, percentages, grades from the school\'s grade table (S:T), pass/compartment (pass needs 33+ in every subject), school and section ranks, awards (85%+ marks and 90%+ attendance), remarks, subject analysis, section comparison, a pivot summary of grades by section and a student lookup.',
+deliverables:['Result sheet for 100 students: total, percent, grade, result','School rank and section rank','Award eligibility and personalised remarks','Subject averages, highest marks and subject toppers','School statistics and section comparison','Pivot summary: number of students by section × grade','Student lookup by roll number'],
+skills:['SUM','AVERAGE','MIN','MAX','ROUND','VLOOKUP (approximate)','IF','AND','RANK','COUNTIF','COUNTIFS','AVERAGEIF','MAXIFS','INDEX','MATCH','XLOOKUP','Pivot summary'],
+pivot:{row:'C',col:null,val:'F',agg:'average',title:'Average Maths marks by Section'},pivotNote:PIVOT_NOTE,
+data,fmt:{I:'pct',K:'pct'},cfmt:cf,
 tasks:[
 ...part('Part A · Results',[
-tk('I2:I21','<b>Total</b> of the five subjects (C:G). Fill down to I21.','=SUM(C2:G2)','SUM'),
-tk('J2:J21','<b>Percent</b>: Total ÷ 500. Fill down.','=I2/500'),
-tk('K2:K21','<b>Grade</b>: approximate VLOOKUP of Percent in the grade table $Q$2:$R$9. Fill down.','=VLOOKUP(J2,$Q$2:$R$9,2,TRUE)','VLOOKUP',null,'$'),
-tk('L2:L21','<b>Result</b>: "Pass" if the lowest subject mark (MIN) is at least 33, otherwise "Compartment". Fill down.','=IF(MIN(C2:G2)>=33,"Pass","Compartment")',['IF','MIN'])]),
+tk('J2:J101','<b>Total</b> of the five subjects (D:H). Fill down to J101.','=SUM(D2:H2)','SUM'),
+tk('K2:K101','<b>Percent</b>: Total ÷ 500. Fill down.','=J2/500'),
+tk('L2:L101','<b>Grade</b>: approximate VLOOKUP of Percent in $S$2:$T$9. Fill down.','=VLOOKUP(K2,$S$2:$T$9,2,TRUE)','VLOOKUP',null,'$'),
+tk('M2:M101','<b>Result</b>: "Pass" if the lowest mark (MIN) is at least 33, otherwise "Compartment". Fill down.','=IF(MIN(D2:H2)>=33,"Pass","Compartment")',['IF','MIN'])]),
 ...part('Part B · Ranks, awards & remarks',[
-tk('M2:M21','<b>Rank</b> by Total (highest = 1). Fill down.','=RANK(I2,$I$2:$I$21)','RANK',null,'$'),
-tk('N2:N21','<b>Award?</b> TRUE if Percent ≥ 85% AND Attendance ≥ 90%. Fill down.','=AND(J2>=85%,H2>=90%)','AND'),
-tk('O2:O21','<b>Remarks</b>: "Class topper" for rank ≤ 3; else "Needs support" if Result is "Compartment"; else "Excellent" if Percent ≥ 75%; else "Good". Fill down.','=IF(M2<=3,"Class topper",IF(L2="Compartment","Needs support",IF(J2>=75%,"Excellent","Good")))','IF')]),
+tk('N2:N101','<b>School rank</b> by Total (highest = 1). Fill down.','=RANK(J2,$J$2:$J$101)','RANK',null,'$'),
+tk('O2:O101','<b>Section rank</b>: count students in the same section with a higher total, plus 1: <code>=COUNTIFS($C$2:$C$101,C2,$J$2:$J$101,"&gt;"&amp;J2)+1</code>. Fill down.','=COUNTIFS($C$2:$C$101,C2,$J$2:$J$101,">"&J2)+1','COUNTIFS',null,'$'),
+tk('P2:P101','<b>Award?</b> TRUE if Percent ≥ 85% AND Attendance ≥ 90%. Fill down.','=AND(K2>=85%,I2>=90%)','AND'),
+tk('Q2:Q101','<b>Remarks</b>: "School topper" if school rank ≤ 3; else "Needs support" if Compartment; else "Section topper" if section rank ≤ 3; else "Excellent" if Percent ≥ 75%; else "Good". Fill down.','=IF(N2<=3,"School topper",IF(M2="Compartment","Needs support",IF(O2<=3,"Section topper",IF(K2>=75%,"Excellent","Good"))))','IF')]),
 ...part('Part C · Subject analysis',[
-tk('C23:G23','<b>Subject average</b>, rounded to 1 decimal. In C23, then fill right to G23.','=ROUND(AVERAGE(C2:C21),1)',['ROUND','AVERAGE']),
-tk('C24:G24','<b>Highest marks</b> in each subject. Fill right.','=MAX(C2:C21)','MAX'),
-tk('C25:G25','<b>Subject topper</b>: INDEX the names ($B$2:$B$21) where the marks MATCH the highest. Fill right.','=INDEX($B$2:$B$21,MATCH(C24,C2:C21,0))',['INDEX','MATCH'],null,'$')]),
-...part('Part D · Class statistics & lookup',[
-tk('R11','Class average percent.','=AVERAGE(J2:J21)','AVERAGE'),
-tk('R12','Name of the student with the highest total.','=INDEX(B2:B21,MATCH(MAX(I2:I21),I2:I21,0))',['INDEX','MATCH','MAX']),
-tk('R13','Number of students who passed.','=COUNTIF(L2:L21,"Pass")','COUNTIF'),
-tk('R14','Number with Compartment.','=COUNTIF(L2:L21,"Compartment")','COUNTIF'),
-tk('R15','Number of award winners (count TRUE in column N).','=COUNTIF(N2:N21,TRUE)','COUNTIF'),
-tk('R18:R25','<b>Grade distribution</b>: COUNTIF the Grade column for Q18. Fill down.','=COUNTIF($K$2:$K$21,Q18)','COUNTIF',null,'$'),
-tk('R29','Name for the roll number in R28 (XLOOKUP).','=XLOOKUP(R28,A2:A21,B2:B21,"Not found")','XLOOKUP'),
-tk('R30','Percent for that roll number.','=XLOOKUP(R28,A2:A21,J2:J21,0)','XLOOKUP'),
-tk('R31','Grade for that roll number.','=XLOOKUP(R28,A2:A21,K2:K21,"-")','XLOOKUP'),
-tk('R32','Rank for that roll number.','=XLOOKUP(R28,A2:A21,M2:M21,"-")','XLOOKUP')])]});
+tk('D103:H103','<b>Subject average</b>, rounded to 1 decimal. In D103, then fill right to H103.','=ROUND(AVERAGE(D2:D101),1)',['ROUND','AVERAGE']),
+tk('D104:H104','<b>Highest marks</b> per subject. Fill right.','=MAX(D2:D101)','MAX'),
+tk('D105:H105','<b>Subject topper</b>: INDEX $B$2:$B$101 where marks MATCH the highest. Fill right.','=INDEX($B$2:$B$101,MATCH(D104,D2:D101,0))',['INDEX','MATCH'],null,'$')]),
+...part('Part D · School & section statistics',[
+tk('T11','School average percent.','=AVERAGE(K2:K101)','AVERAGE'),
+tk('T12','Name of the school topper (highest total).','=INDEX(B2:B101,MATCH(MAX(J2:J101),J2:J101,0))',['INDEX','MATCH','MAX']),
+tk('T13','Students who passed.','=COUNTIF(M2:M101,"Pass")','COUNTIF'),
+tk('T14','Students with Compartment.','=COUNTIF(M2:M101,"Compartment")','COUNTIF'),
+tk('T15','Award winners (count TRUE in P).','=COUNTIF(P2:P101,TRUE)','COUNTIF'),
+tk('T16','Average attendance.','=AVERAGE(I2:I101)','AVERAGE'),
+tk('T19:T22','<b>Students per section</b> (COUNTIF). Fill down.','=COUNTIF($C$2:$C$101,S19)','COUNTIF',null,'$'),
+tk('U19:U22','<b>Average % per section</b> (AVERAGEIF). Fill down.','=AVERAGEIF($C$2:$C$101,S19,$K$2:$K$101)','AVERAGEIF',null,'$'),
+tk('V19:V22','<b>Passed per section</b> (COUNTIFS on Section and "Pass"). Fill down.','=COUNTIFS($C$2:$C$101,S19,$M$2:$M$101,"Pass")','COUNTIFS',null,'$'),
+tk('W19:W22','<b>Highest total per section</b> (MAXIFS). Fill down.','=MAXIFS($J$2:$J$101,$C$2:$C$101,S19)','MAXIFS',null,'$')]),
+...part('Part E · Pivot summary',[
+tk('T26:AA29','<b>Students by Section × Grade</b>. In T26: <code>=COUNTIFS($C$2:$C$101,$S26,$L$2:$L$101,T$25)</code>, fill right to AA26 and down to row 29.','=COUNTIFS($C$2:$C$101,$S26,$L$2:$L$101,T$25)','COUNTIFS',null,'$'),
+tk('AB26:AB29','<b>Row totals</b>. Fill down.','=SUM(T26:AA26)','SUM'),
+tk('T30:AB30','<b>Column totals</b>. Fill right. AB30 should be 100.','=SUM(T26:T29)','SUM')]),
+...part('Part F · Student lookup',[
+tk('T34','Name for the roll number in T33 (XLOOKUP).','=XLOOKUP(T33,A2:A101,B2:B101,"Not found")','XLOOKUP'),
+tk('T35','Section.','=XLOOKUP(T33,A2:A101,C2:C101,"-")','XLOOKUP'),
+tk('T36','Percent.','=XLOOKUP(T33,A2:A101,K2:K101,0)','XLOOKUP'),
+tk('T37','Grade.','=XLOOKUP(T33,A2:A101,L2:L101,"-")','XLOOKUP'),
+tk('T38','School rank.','=XLOOKUP(T33,A2:A101,N2:N101,"-")','XLOOKUP')])]});
+}
+
+/* ---------- Project 5: E-commerce ---------- */
+{
+const K=kit(55);const CATS={Electronics:[799,24999],Fashion:[299,3499],Home:[199,6999],Beauty:[149,1999],Books:[99,899]};const CN=Object.keys(CATS);
+const offs=Array.from({length:100},()=>K.ri(0,180)).sort((a,b)=>a-b);const metro=['Mumbai','Delhi','Bengaluru'];
+const rows=offs.map((o,i)=>{const cat=K.wpick(CN,[25,30,20,15,10]);const[a,b]=CATS[cat];const price=Math.max(99,Math.round(K.ri(a,b)/10)*10-1);const city=K.pick(CITIES);
+  const ret=K.R()<({Fashion:.18,Electronics:.08}[cat]||.05)?'Yes':'No';
+  return['BZ-'+(50001+i),isoDay(2026,1,1,o),K.name(),city,cat,K.wpick(['UPI','Card','COD','Wallet'],[45,25,20,10]),cat==='Books'?K.ri(1,5):K.wpick([1,2,3],[60,30,10]),price,metro.includes(city)?K.ri(1,6):K.ri(2,9),ret,ret==='Yes'?K.ri(1,3):K.ri(3,5)];});
+const MON=['Jan','Feb','Mar','Apr','May','Jun'];
+const cells={T1:'H1 KPIs',T2:'Orders',T3:'Gross order value',T4:'Refunds',T5:'Net revenue',T6:'Average order value',T7:'Return rate',T8:'Late delivery rate',T9:'Average rating',
+T11:'Payment',U11:'Orders',V11:'Net revenue',W11:'Share',T12:'UPI',T13:'Card',T14:'COD',T15:'Wallet',
+T17:'Month',U17:'Orders',V17:'Net revenue',W17:'Returns',
+T25:'City',U25:'Net revenue',V25:'Avg rating',T34:'Top city',
+T36:'Pivot summary: net revenue by Category and Month',T37:'Category',AA37:'Total',T43:'Total',
+T45:'Order lookup',T46:'Order ID',U46:'BZ-50042',T47:'Customer',T48:'Category',T49:'Net revenue',T50:'Delivery status'};
+MON.forEach((m,i)=>{cells['T'+(18+i)]=m;cells[Engine.numToCol(20+i)+'37']=m;});CITIES.forEach((c,i)=>cells['T'+(26+i)]=c);CN.forEach((c,i)=>cells['T'+(38+i)]=c);
+const data=lab([['Order ID','Order date','Customer','City','Category','Payment','Qty','Unit price','Delivery days','Returned?','Rating','Order value','Delivery date','Delivery status','Month','Weekday','Refund','Net revenue'],...rows],cells);
+const cf={U3:'inr',U4:'inr',U5:'inr',U6:'inr',U7:'pct',U8:'pct',U49:'inr'};fmtRange(cf,'V12:V15','inr');fmtRange(cf,'W12:W15','pct');fmtRange(cf,'V18:V23','inr');fmtRange(cf,'U26:U33','inr');fmtRange(cf,'U38:AA43','inr');
+proj({sheetName:'Orders analysis',id:'project-ecommerce',title:'Project 5: E-commerce orders & returns',client:'Bazaarly Online',role:'E-commerce data analyst',period:'January to June 2026 (H1) · 100 orders',
+story:'Bazaarly is an online store selling electronics, fashion, home, beauty and books across 8 Indian cities. The founders want a half-year review before planning the festive season. From 100 orders, calculate order values, delivery dates and late deliveries, refunds for returned orders and net revenue, then build the KPI panel, payment-mode and monthly analysis, a city report, a pivot summary of revenue by category and month, and an order lookup for the support team.',
+deliverables:['Order log of 100 orders with order value, delivery date and status, month, weekday, refund and net revenue','KPI panel: orders, gross value, refunds, net revenue, AOV, return rate, late delivery rate, rating','Payment mode analysis with share','Monthly orders, revenue and returns','City report with top city','Pivot summary: net revenue by category × month','Order lookup for customer support'],
+skills:['Date maths','TEXT','IF','SUM','COUNTA','COUNTIF','COUNTIFS','AVERAGE','AVERAGEIF','SUMIF','SUMIFS','ROUND','INDEX','MATCH','XLOOKUP','Pivot summary'],
+pivot:{row:'E',col:'F',val:'G',agg:'sum',title:'Sum of Qty by Category and Payment'},pivotNote:PIVOT_NOTE,
+data,fmt:{H:'inr',L:'inr',M:'date',Q:'inr',R:'inr'},cfmt:cf,
+tasks:[
+...part('Part A · Prepare the orders',[
+tk('L2:L101','<b>Order value</b>: Qty × Unit price. Fill down to L101.','=G2*H2'),
+tk('M2:M101','<b>Delivery date</b>: Order date + Delivery days. Fill down.','=B2+I2'),
+tk('N2:N101','<b>Delivery status</b>: "Late" if Delivery days > 5, otherwise "On time". Fill down.','=IF(I2>5,"Late","On time")','IF'),
+tk('O2:O101','<b>Month</b>: <code>=TEXT(B2,"mmm")</code>. Fill down.','=TEXT(B2,"mmm")','TEXT'),
+tk('P2:P101','<b>Weekday</b>: <code>=TEXT(B2,"ddd")</code>. Fill down.','=TEXT(B2,"ddd")','TEXT'),
+tk('Q2:Q101','<b>Refund</b>: Order value if Returned? is "Yes", otherwise 0. Fill down.','=IF(J2="Yes",L2,0)','IF'),
+tk('R2:R101','<b>Net revenue</b>: Order value − Refund. Fill down.','=L2-Q2')]),
+...part('Part B · KPI panel',[
+tk('U2','Number of orders.','=COUNTA(A2:A101)','COUNTA'),
+tk('U3','Gross order value.','=SUM(L2:L101)','SUM'),
+tk('U4','Total refunds.','=SUM(Q2:Q101)','SUM'),
+tk('U5','Net revenue.','=SUM(R2:R101)','SUM'),
+tk('U6','Average order value (gross), rounded.','=ROUND(AVERAGE(L2:L101),0)',['ROUND','AVERAGE']),
+tk('U7','Return rate: returned orders ÷ U2.','=COUNTIF(J2:J101,"Yes")/U2','COUNTIF'),
+tk('U8','Late delivery rate: late orders ÷ U2.','=COUNTIF(N2:N101,"Late")/U2','COUNTIF'),
+tk('U9','Average rating, rounded to 2 decimals.','=ROUND(AVERAGE(K2:K101),2)',['ROUND','AVERAGE'])]),
+...part('Part C · Payments & months',[
+tk('U12:U15','<b>Orders by payment mode</b> (COUNTIF). Fill down.','=COUNTIF($F$2:$F$101,T12)','COUNTIF',null,'$'),
+tk('V12:V15','<b>Net revenue by payment mode</b> (SUMIF). Fill down.','=SUMIF($F$2:$F$101,T12,$R$2:$R$101)','SUMIF',null,'$'),
+tk('W12:W15','<b>Share</b> of net revenue. Fill down.','=V12/SUM($V$12:$V$15)','SUM',null,'$'),
+tk('U18:U23','<b>Orders by month</b> (COUNTIF on Month). Fill down.','=COUNTIF($O$2:$O$101,T18)','COUNTIF',null,'$'),
+tk('V18:V23','<b>Net revenue by month</b> (SUMIF). Fill down.','=SUMIF($O$2:$O$101,T18,$R$2:$R$101)','SUMIF',null,'$'),
+tk('W18:W23','<b>Returns by month</b> (COUNTIFS on Month and "Yes"). Fill down.','=COUNTIFS($O$2:$O$101,T18,$J$2:$J$101,"Yes")','COUNTIFS',null,'$')]),
+...part('Part D · City report',[
+tk('U26:U33','<b>Net revenue by city</b> (SUMIF). Fill down.','=SUMIF($D$2:$D$101,T26,$R$2:$R$101)','SUMIF',null,'$'),
+tk('V26:V33','<b>Average rating by city</b> (AVERAGEIF), rounded to 2 decimals. Fill down.','=ROUND(AVERAGEIF($D$2:$D$101,T26,$K$2:$K$101),2)',['ROUND','AVERAGEIF'],null,'$'),
+tk('U34','<b>Top city</b> by net revenue (INDEX + MATCH + MAX).','=INDEX(T26:T33,MATCH(MAX(U26:U33),U26:U33,0))',['INDEX','MATCH','MAX'])]),
+...part('Part E · Pivot summary',[
+tk('U38:Z42','<b>Net revenue by Category × Month</b>. In U38: <code>=SUMIFS($R$2:$R$101,$E$2:$E$101,$T38,$O$2:$O$101,U$37)</code>, fill right to Z38 and down to row 42.','=SUMIFS($R$2:$R$101,$E$2:$E$101,$T38,$O$2:$O$101,U$37)','SUMIFS',null,'$'),
+tk('AA38:AA42','<b>Row totals</b>. Fill down.','=SUM(U38:Z38)','SUM'),
+tk('U43:AA43','<b>Column totals</b>. Fill right. AA43 must equal U5.','=SUM(U38:U42)','SUM')]),
+...part('Part F · Order lookup',[
+tk('U47','Customer for the Order ID in U46 (XLOOKUP, "Not found").','=XLOOKUP(U46,A2:A101,C2:C101,"Not found")','XLOOKUP'),
+tk('U48','Category.','=XLOOKUP(U46,A2:A101,E2:E101,"-")','XLOOKUP'),
+tk('U49','Net revenue.','=XLOOKUP(U46,A2:A101,R2:R101,0)','XLOOKUP'),
+tk('U50','Delivery status.','=XLOOKUP(U46,A2:A101,N2:N101,"-")','XLOOKUP')])]});
 }
 </script>
 <script>const XLSX=(()=>{
@@ -1654,22 +1797,63 @@ function textSheet(lines,st){
   return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"/></sheetViews><cols><col min="1" max="1" width="110" customWidth="1"/></cols><sheetData>${rows}</sheetData></worksheet>`;
 }
+function pivotParts(p,st,idx){
+  const src=p.srcSh,cfg=p.cfg,L=p.lastCol,N=p.lastRow;src.cache={};
+  const col=k=>k==null?null:E.colToNum(k);const rc=col(cfg.row),cc=col(cfg.col),vc=col(cfg.val);
+  const names=[];for(let c=0;c<=L;c++){let n=E.toStr(src.get(0,c)).trim()||('Column'+(c+1));while(names.includes(n))n+=' ';names.push(n);}
+  const val=(r,c)=>{const v=src.get(r,c);return E.isErr(v)?null:v;};
+  const key=v=>v==null?'(blank)':E.toStr(v);
+  const cmp=(a,b)=>a.localeCompare(b,undefined,{sensitivity:'base',numeric:true});
+  const rk=[...new Set(Array.from({length:N-1},(_,i)=>key(val(i+1,rc))))].sort(cmp);
+  const ck=cc==null?[]:[...new Set(Array.from({length:N-1},(_,i)=>key(val(i+1,cc))))].sort(cmp);
+  const agg={};const put=(a,b,x)=>{const k=a+'|'+b;(agg[k]=agg[k]||[]).push(x);};
+  for(let r=1;r<N;r++){const x=val(r,vc);if(typeof x!=='number')continue;const a=key(val(r,rc)),b=cc==null?'':key(val(r,cc));put(a,b,x);put(a,'*',x);put('*',b,x);put('*','*',x);}
+  const f=(a,b)=>{const l=agg[a+'|'+b];if(!l)return null;const s=l.reduce((x,y)=>x+y,0);return cfg.agg==='average'?Math.round(s/l.length*100)/100:cfg.agg==='count'?l.length:s;};
+  const dname=(cfg.agg==='average'?'Average of ':cfg.agg==='count'?'Count of ':'Sum of ')+names[vc].trim();
+  const top=4;let rows=`<row r="1">${cellXml('A1',p.title,p.title,'',st.id('||||t'))}</row><row r="2">${cellXml('A2',p.note,p.note,'',0)}</row>`;
+  const line=(r,vals,bold)=>{rows+=`<row r="${r}">`+vals.map((v,i)=>v==null?'':cellXml(E.addr(r-1,i),null,v,'',(bold?st.id('|b|h||'):0))).join('')+'</row>';};
+  let ref;
+  if(cc==null){line(top,['Row Labels',dname],true);rk.forEach((a,i)=>line(top+1+i,[a,f(a,'*')]));line(top+1+rk.length,['Grand Total',f('*','*')],true);ref=`A${top}:B${top+1+rk.length}`;}
+  else{line(top,[dname,'Column Labels'],true);line(top+1,['Row Labels',...ck,'Grand Total'],true);rk.forEach((a,i)=>line(top+2+i,[a,...ck.map(b=>f(a,b)),f(a,'*')]));line(top+2+rk.length,['Grand Total',...ck.map(b=>f('*',b)),f('*','*')],true);ref=`A${top}:${E.numToCol(ck.length+1)}${top+2+rk.length}`;}
+  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetViews><sheetView workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols><col min="1" max="1" width="24" customWidth="1"/><col min="2" max="${Math.max(2,ck.length+2)}" width="16" customWidth="1"/></cols><sheetData>${rows}</sheetData></worksheet>`;
+  const cache=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<pivotCacheDefinition xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:id="rId1" refreshOnLoad="1" refreshedBy="ExcelLab" refreshedDate="45000" createdVersion="6" refreshedVersion="6" minRefreshableVersion="3" recordCount="0"><cacheSource type="worksheet"><worksheetSource ref="A1:${E.numToCol(L)}${N}" sheet="${X(p.srcName)}"/></cacheSource><cacheFields count="${L+1}">${names.map(n=>`<cacheField name="${X(n)}" numFmtId="0"><sharedItems/></cacheField>`).join('')}</cacheFields></pivotCacheDefinition>`;
+  const records=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<pivotCacheRecords xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" count="0"/>`;
+  const pf=names.map((n,c)=>c===rc?'<pivotField axis="axisRow" showAll="0"><items count="1"><item t="default"/></items></pivotField>':c===cc?'<pivotField axis="axisCol" showAll="0"><items count="1"><item t="default"/></items></pivotField>':c===vc?'<pivotField dataField="1" showAll="0"/>':'<pivotField showAll="0"/>').join('');
+  const table=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<pivotTableDefinition xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" name="PivotTable${idx}" cacheId="${idx}" applyNumberFormats="0" applyBorderFormats="0" applyFontFormats="0" applyPatternFormats="0" applyAlignmentFormats="0" applyWidthHeightFormats="1" dataCaption="Values" updatedVersion="6" minRefreshableVersion="3" useAutoFormatting="1" itemPrintTitles="1" createdVersion="6" indent="0" outline="1" outlineData="1" multipleFieldFilters="0"><location ref="${ref}" firstHeaderRow="1" firstDataRow="${cc==null?1:2}" firstDataCol="1"/><pivotFields count="${L+1}">${pf}</pivotFields><rowFields count="1"><field x="${rc}"/></rowFields>${cc==null?'':`<colFields count="1"><field x="${cc}"/></colFields>`}<dataFields count="1"><dataField name="${X(dname)}" fld="${vc}"${cfg.agg==='average'?' subtotal="average"':cfg.agg==='count'?' subtotal="count"':''} baseField="0" baseItem="0" numFmtId="${cfg.agg==='average'?2:3}"/></dataFields><pivotTableStyleInfo name="PivotStyleMedium2" showRowHeaders="1" showColHeaders="1" showRowStripes="0" showColStripes="0" showLastColumn="1"/></pivotTableDefinition>`;
+  return{sheet,cache,records,table};
+}
 function build(sheets){
   const st=styles();
-  const xmls=sheets.map(s=>s.kind==='grid'?gridSheet(s.sh,st,s):textSheet(s.lines,st));
+  const pv=[];
+  const xmls=sheets.map((s,i)=>{if(s.kind==='pivot'){const parts=pivotParts(s,st,pv.length+1);pv.push({i,parts});return parts.sheet;}return s.kind==='grid'?gridSheet(s.sh,st,s):textSheet(s.lines,st);});
+  const n=sheets.length;
   const files=[
     {name:'[Content_Types].xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`},
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}${pv.map((p,k)=>`<Override PartName="/xl/pivotTables/pivotTable${k+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.pivotTable+xml"/><Override PartName="/xl/pivotCache/pivotCacheDefinition${k+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.pivotCacheDefinition+xml"/><Override PartName="/xl/pivotCache/pivotCacheRecords${k+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.pivotCacheRecords+xml"/>`).join('')}<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`},
     {name:'_rels/.rels',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`},
     {name:'docProps/core.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${X(sheets.title||'ExcelLab workbook')}</dc:title><dc:creator>ExcelLab · Learn Excel with Sri</dc:creator></cp:coreProperties>`},
     {name:'xl/workbook.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${sheets.map((s,i)=>`<sheet name="${X(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`},
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${sheets.map((s,i)=>`<sheet name="${X(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/>${pv.length?'<pivotCaches>'+pv.map((p,k)=>`<pivotCache cacheId="${k+1}" r:id="rId${n+2+k}"/>`).join('')+'</pivotCaches>':''}</workbook>`},
     {name:'xl/_rels/workbook.xml.rels',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`},
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>${pv.map((p,k)=>`<Relationship Id="rId${n+2+k}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/pivotCacheDefinition" Target="pivotCache/pivotCacheDefinition${k+1}.xml"/>`).join('')}</Relationships>`},
     {name:'xl/styles.xml',data:st.xml()},
-    ...xmls.map((x,i)=>({name:`xl/worksheets/sheet${i+1}.xml`,data:x}))];
+    ...xmls.map((x,i)=>({name:`xl/worksheets/sheet${i+1}.xml`,data:x})),
+    ...pv.flatMap((p,k)=>[
+      {name:`xl/worksheets/_rels/sheet${p.i+1}.xml.rels`,data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/pivotTable" Target="../pivotTables/pivotTable${k+1}.xml"/></Relationships>`},
+      {name:`xl/pivotTables/pivotTable${k+1}.xml`,data:p.parts.table},
+      {name:`xl/pivotTables/_rels/pivotTable${k+1}.xml.rels`,data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/pivotCacheDefinition" Target="../pivotCache/pivotCacheDefinition${k+1}.xml"/></Relationships>`},
+      {name:`xl/pivotCache/pivotCacheDefinition${k+1}.xml`,data:p.parts.cache},
+      {name:`xl/pivotCache/_rels/pivotCacheDefinition${k+1}.xml.rels`,data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/pivotCacheRecords" Target="pivotCacheRecords${k+1}.xml"/></Relationships>`},
+      {name:`xl/pivotCache/pivotCacheRecords${k+1}.xml`,data:p.parts.records}])];
   return zip(files);
 }
 return{build,fx};
@@ -1780,8 +1964,8 @@ function renderHome(){
   <tr><th>3</th><td>Diya</td><td class="n">92</td><td class="n">88</td><td class="n">95</td><td class="n"></td></tr>
   <tr><th>4</th><td>Kabir</td><td class="n">45</td><td class="n">52</td><td class="n">61</td><td class="n"></td></tr></table>
   <div class="tick" id="demoT">✓ Task complete</div></div></div></section>
-  <section class="band pfb"><h2 class="sh">Portfolio projects</h2><p class="sub">Four real-world projects with a client brief, staged deliverables and realistic data. Finish one, download it as an Excel workbook and add it to your portfolio.</p>
-  <div class="pgrid">${ORDER.map(id=>SHEETS[id]).filter(s=>s.kind==='project').map((p,i)=>`<a class="pc${store.done[p.id]?' dn':''}" href="#${p.id}"><span class="pn2">Project ${i+1}</span><h3>${esc(p.title.replace(/^Project \d+: /,''))}</h3><p>${esc(p.client)} · ${esc(p.role)}</p><div class="sk">${p.skills.slice(0,6).map(x=>`<span>${esc(x)}</span>`).join('')}</div><span class="go">${store.done[p.id]?'Completed ✓ Download again':'Start project →'}</span></a>`).join('')}</div></section>
+  <section class="band pfb"><h2 class="sh">Portfolio projects</h2><p class="sub">Five real-world projects, each with a client brief, 100 rows of realistic data, staged deliverables and a pivot summary. Finish one, download it as an Excel workbook and add it to your portfolio.</p>
+  <div class="pgrid">${ORDER.map(id=>SHEETS[id]).filter(s=>s.kind==='project').map((p,i)=>`<a class="pc${store.done[p.id]?' dn':''}" href="#${p.id}"><span class="pn2">Project ${i+1}</span><h3>${esc(p.title.replace(/^Project \d+: /,''))}</h3><p>${esc(p.client)} · ${esc(p.role)}</p><div class="sk">${p.skills.slice(0,6).map(x=>`<span>${esc(x)}</span>`).join('')}</div><span class="go">${store.done[p.id]?'Completed ✓ Download again':'Start project →'}</span></a>`).join('')}<div class="pc tip"><span class="pn2">Add it to your portfolio</span><h3>From practice to proof</h3><ol><li>Finish every part of a project.</li><li>Click <b>Download my workbook</b>: you get your formulas, a real PivotTable and a project brief.</li><li>Share it on LinkedIn (Featured section), Google Drive or GitHub, and mention the skills on your CV.</li></ol></div></div></section>
   <section class="band"><h2 class="sh">Your roadmap</h2><p class="sub">Work top to bottom, or jump to any formula. Each formula has a <b>Practice</b> sheet for the basics and a <b>Practical</b> sheet with a real-world problem.</p>
   <div class="levels">${LEVELS.map(lv=>{const[d,t]=lvCounts(lv);return`<article class="lv"><header><span class="ln">${lv.n}</span><div><h3>${esc(lv.name)}</h3><p>${esc(lv.blurb)}</p></div></header>
   <div class="meter"><i style="width:${100*d/t}%"></i></div><p class="mc">${d} of ${t} done</p>
@@ -1847,7 +2031,7 @@ function renderSheetView(){
   const story=d.story?`<div class="story"><b>${d.kind==='project'?'Client brief':'The situation'}</b><p>${esc(d.story)}</p></div>`:'';
   const pf=`<div class="pf"><b>Portfolio pack</b><p>Download this sheet as a real Excel file. Your formulas, formatting and a brief tab are included, ready to open in Excel and add to your portfolio.</p><div class="acts"><button data-x="work" class="btn pri">Download my workbook (.xlsx)</button><button data-x="blank" class="btn">Blank template</button><button data-x="copy" class="btn">Copy for Excel</button></div><p class="fine2"><b>Copy for Excel:</b> open Excel or Google Sheets, click cell <b>A1</b>, press <kbd>Ctrl</kbd>+<kbd>V</kbd>. Formulas come across too. XLOOKUP and IFS need Excel 2021, Microsoft 365 or Google Sheets.</p></div>`;
   const pj=d.kind==='project'?`<dl class="pj"><dt>Client</dt><dd>${esc(d.client)}</dd><dt>Your role</dt><dd>${esc(d.role)}</dd><dt>Period</dt><dd>${esc(d.period)}</dd></dl>`:'';
-  const dlv=d.kind==='project'?`<div class="dlv"><b>Deliverables</b><ul>${d.deliverables.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><b>Skills you'll show</b><div class="sk">${d.skills.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`:'';
+  const dlv=d.kind==='project'?`<div class="dlv"><b>Deliverables</b><ul>${d.deliverables.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><b>Skills you'll show</b><div class="sk">${d.skills.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${d.pivotNote?`<p class="pvn">${d.pivotNote}</p>`:''}</div>`:'';
   const learn=(d.about||d.intro)?`<details class="learn" ${mq.matches&&d.kind!=='lesson'?'':'open'}><summary>${d.kind==='lesson'?'Lesson':'How '+esc(d.topic||'it')+' works'}</summary>${d.about?'<p>'+d.about+'</p>':''}${d.intro||''}${syn}${args}${ex}</details>`:'';
   main.innerHTML=`<div class="sv view"><aside class="brief">
   <p class="crumb">${lv?'Level '+lv.n+' · '+esc(lv.name):'Free practice'}</p>
@@ -1985,6 +2169,7 @@ function briefLines(d,mode){
   if(d.syn)L.push(['Syntax','h'],d.syn,'');
   if(d.deliverables)L.push(['Deliverables','h'],...d.deliverables.map(x=>'• '+x),'');
   if(d.skills)L.push(['Skills used','h'],d.skills.join(', '),'');
+  if(d.pivot)L.push(['PivotTable','h'],'The Pivot tab holds a real Excel PivotTable ('+d.pivot.title+') built from this data. Click inside it in Excel to open the PivotTable Fields pane and try other fields.','');
   if(d.tasks.length){L.push(['Tasks (yellow cells are where answers go)','h']);let p=null;d.tasks.forEach((t,i)=>{if(t.p&&t.p!==p){p=t.p;L.push([p,'b']);}const ok=mode==='work'&&cur.results&&cur.results[i]&&cur.results[i].ok;L.push((i+1)+'. ['+t.c+'] '+strip(t.t)+(ok?'  ✓ done':''));});L.push('');}
   L.push('Note: XLOOKUP, IFS, MAXIFS, MINIFS and TEXTJOIN need Excel 2021, Microsoft 365 or Google Sheets.','Created by Sriyansh Srivastava · https://www.linkedin.com/in/sriyanshsri/');
   return L;
@@ -1994,7 +2179,10 @@ function download(mode){
   try{
     const sh=buildSheet(d);if(mode!=='blank')sh.cells=Object.assign({},cur.sh.cells);
     const tasks={},tfmt={};d.tasks.forEach(t=>cellsOf(t.c).forEach(x=>{tasks[x.k]=1;tfmt[x.k]=cur.sol.fmtOf(x.r,x.c)||'';}));
-    const sheets=[{kind:'grid',name:sheetName(d),sh,tasks,tfmt,widths:colWidths()},{kind:'text',name:'Brief',lines:briefLines(d,mode)}];
+    const sheets=[{kind:'grid',name:sheetName(d),sh,tasks,tfmt,widths:colWidths()}];
+    if(d.pivot){let L=(d.data[0]||[]).length-1,N=1;while(sh.cells['A'+(N+1)])N++;
+      sheets.push({kind:'pivot',name:'Pivot',srcSh:sh,srcName:sheetName(d),lastCol:L,lastRow:N,cfg:d.pivot,title:'PivotTable: '+d.pivot.title,note:'A real Excel PivotTable built from the '+sheetName(d)+' sheet. It refreshes when the file is opened: click inside it to change fields.'});}
+    sheets.push({kind:'text',name:'Brief',lines:briefLines(d,mode)});
     sheets.title=d.title;
     const blob=new Blob(XLSX.build(sheets),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
     const name=fileName(d,mode);
