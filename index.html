@@ -535,6 +535,10 @@ Sheet.prototype.get=function(r,c){
   else v=parseLiteral(raw).v;
   this.cache[k]=v;return v;
 };
+Sheet.prototype.evalRaw=function(raw){
+  try{let v=this.ev(getAst(raw));if(isRng(v))v=v.v.length===1&&v.v[0].length===1?v.v[0][0]:ERR('#SPILL!');if(v===null)v=0;if(typeof v==='number'&&!isFinite(v))v=ERR('#NUM!');return v;}
+  catch(x){return isErr(x)?x:ERR('#ERROR!');}
+};
 Sheet.prototype.ev=function(n){
   switch(n.t){
     case'num':case'str':case'bool':return n.v;
@@ -1915,7 +1919,14 @@ function checkCell(t,x){
     for(const f of[].concat(t.f||[]))if(!new RegExp('(^|[^A-Z.])'+f.replace('.','\\.')+'\\s*\\(','i').test(rs))return{x,ok:false,msg:x.k+' should use the '+f+' function.'};
     for(const m of[].concat(t.m||[]))if(!rs.includes(m))return{x,ok:false,msg:x.k+' should include '+m+(m==='$'?' to lock a reference.':'.')};
   }
-  const got=cur.sh.get(x.r,x.c),exp=cur.sol.get(x.r,x.c);
+  const got=cur.sh.get(x.r,x.c);
+  let exp;
+  if(isF){
+    // judge the formula against the learner's own sheet, so a correct formula is always right
+    exp=cur.sh.evalRaw(E.shiftFormula(sol,x.dr,x.dc));
+    const full=cur.sol.get(x.r,x.c);
+    if(E.isErr(got)&&!E.isErr(full))return{x,ok:false,msg:x.k+' shows '+got.err+'. Check the cells this formula uses.'};
+  }else exp=cur.sol.get(x.r,x.c);
   if(!same(got,exp,!isF))return{x,ok:false,msg:x.k+' shows '+show(got)+', expected '+show(exp)+'.'};
   return{x,ok:true};
 }
