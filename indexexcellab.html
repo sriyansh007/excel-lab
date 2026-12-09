@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExcelLab: Learn Excel</title>
+<meta name="author" content="Sriyansh Srivastava">
+<meta name="claude:search" content="ExcelLab is an interactive Excel practice site with a working spreadsheet in the browser. Learners follow a roadmap from basic cell entry to advanced formulas, with a practice sheet and a real-world practical sheet for each of 44 functions, plus mixed-formula projects. Tasks are checked instantly and progress is saved in the browser. Created by Sriyansh Srivastava. It is like an Excel tutorial, spreadsheet trainer or formula workbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;500;600&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, precise teacher, like a well-made workbook from a good training lab
+   IDEA: a lab poster for spreadsheets; the live grid is the picture
+   PICTURE: home shows a formula being typed into a mini sheet; lessons put the working grid centre stage
+   COLOUR and TYPE: oxford blue band, white panels, magenta for results; Red Hat Display, Text and Mono
+   LAYOUT: sticky top bar, lesson rail on the left, brief and grid side by side, stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--panel:light-dark(#ffffff,#0d1838);--soft:light-dark(#f3f5fa,#101d42);--ink:light-dark(#0f1730,#e8ecf7);--mut:light-dark(#56607a,#9aa6c4);--line:light-dark(#dde2ec,#22305a);--navy:#0b1f4b;--navy2:light-dark(#0b1f4b,#14296a);--mag:#e0115f;--mag2:light-dark(#c20e52,#ff4d8d);--ok:light-dark(#15803d,#4ade80);--okbg:light-dark(#e7f6ec,#0f2e1f);--badbg:light-dark(#fdeaf1,#3a0f22);--cell:light-dark(#ffffff,#0b1533);--hd:light-dark(#eef1f7,#132250);--sel:light-dark(#0b1f4b,#8fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+a{color:var(--mag2)}code,kbd{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.92em}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--soft)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);text-decoration:none;color:var(--ink);font-weight:600}
+.btn.pri{background:var(--mag);border-color:var(--mag);color:#fff}.btn.pri:hover{background:#c20e52}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
+.mut{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;height:58px;padding:0 max(2vw,12px);background:var(--navy);color:#fff}
+.top .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 21px "Red Hat Display",sans-serif}
+.top .brand svg{flex:none}
+#menuBtn{display:none;width:44px;height:44px;border:0;border-radius:10px;background:rgba(255,255,255,.1);color:#fff;align-items:center;justify-content:center}
+.prog{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px;color:#c9d3ee}
+.prog .bar{width:140px;height:8px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}.prog .bar i{display:block;height:100%;background:var(--mag);width:0;transition:width .4s}
+.shell{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:calc(100vh - 58px)}
+#side{position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto;border-right:1px solid var(--line);padding:12px 10px 40px;background:var(--panel);font-size:14.5px}
+#side details{border-bottom:1px solid var(--line);padding:4px 0}
+#side summary{display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer;padding:9px 8px;border-radius:8px;font-weight:600}
+#side summary::-webkit-details-marker{display:none}#side summary:hover{background:var(--soft)}
+.ln{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--navy2);color:#fff;font:700 13px "Red Hat Display",sans-serif}
+#side .lt{flex:1}#side .lc{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+.sl{display:flex;align-items:center;gap:6px;padding:8px 10px 8px 14px;border-radius:8px;text-decoration:none;color:var(--ink);min-height:38px}
+.sl:hover{background:var(--soft)}.sl.on{background:var(--soft);box-shadow:inset 3px 0 var(--mag);font-weight:600}
+.sl.home{font-weight:600;margin-bottom:6px}
+.tp{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px;padding:5px 6px 5px 14px;border-radius:8px}
+.tp.on{background:var(--soft)}.tp .tn{font-weight:500;line-height:1.25;overflow-wrap:anywhere}
+.chip{display:inline-flex;align-items:center;gap:3px;font-size:12px;padding:4px 8px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:var(--panel);white-space:nowrap}
+.chip:hover{border-color:var(--mag)}.chip.on{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+.chip.dn{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.ck{font-style:normal;color:var(--ok);font-weight:700}.chip.on .ck{color:#7dffa8}
+.extra{padding-top:10px}
+#scrim{display:none}
+main{min-width:0}
+@media(max-width:900px){
+ #menuBtn{display:inline-flex}.prog .bar{width:70px}.prog span{display:none}
+ .shell{grid-template-columns:minmax(0,1fr)}
+ #side{position:fixed;left:0;top:58px;bottom:0;width:min(330px,88vw);z-index:40;transform:translateX(-102%);transition:transform .25s;height:auto;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+ .nav-open #side{transform:none}
+ .nav-open #scrim{display:block;position:fixed;inset:58px 0 0;background:rgba(5,10,30,.45);z-index:35}
+}
+</style>
+<header class="top">
+ <button id="menuBtn" aria-label="Open lesson list"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ <a href="#home" class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#fff"/><path d="M1 11h30M1 21h30M11 1v30M21 1v30" stroke="#0b1f4b" stroke-opacity=".25" stroke-width="1.5"/><rect x="11" y="11" width="10" height="10" fill="#e0115f"/><path d="M14 14l4 4M18 14l-4 4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>ExcelLab</a>
+ <div class="prog"><span id="progTxt">Loading…</span><div class="bar" role="progressbar" aria-label="Overall progress"><i id="progBar"></i></div></div>
+</header>
+<div class="shell">
+<nav id="side" aria-label="Lessons"></nav>
+<div id="scrim"></div>
+<style>
+/* home */
+.hero{background:var(--navy);color:#fff;padding:clamp(28px,5vw,64px) max(4vw,16px)}
+.hero-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(32px,4.4vw,52px);line-height:1.05;font-weight:800}
+.hero p{font-size:17px;color:#d3dbf2;max-width:60ch;margin:18px 0 24px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.facts{display:flex;flex-wrap:wrap;gap:22px;list-style:none;padding:0;margin:28px 0 0;color:#c9d3ee;font-size:15px}.facts b{display:block;font:800 30px "Red Hat Display",sans-serif;color:#fff}
+.demo{position:relative;background:#fff;color:#0f1730;border-radius:14px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.35),0 0 0 6px rgba(255,255,255,.08)}
+.dfb{display:flex;align-items:center;gap:10px;border:1px solid #dde2ec;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:15px}
+.dfb span{font-weight:600;color:#56607a;min-width:28px}.dfb i{font-style:italic;color:#56607a;border-left:1px solid #dde2ec;padding-left:10px}
+.dfb code{color:#0b1f4b;font-weight:500;min-height:1.3em}.dfb code::after{content:"";display:inline-block;width:2px;height:1.1em;background:#e0115f;vertical-align:-3px;margin-left:1px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.demo table{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}
+.demo th{background:#eef1f7;color:#56607a;font-weight:500;font-size:13px;padding:5px;border:1px solid #dde2ec}.demo th:first-child{width:34px}
+.demo td{border:1px solid #dde2ec;padding:8px;white-space:nowrap;overflow:hidden}.demo td.n{text-align:right;font-variant-numeric:tabular-nums}
+.demo td.hl{background:#eef3ff;box-shadow:inset 0 0 0 1.5px #3b6fe0}
+.demo td.res{box-shadow:inset 0 0 0 2.5px #0b1f4b;color:#e0115f;font-weight:700;font-size:17px}
+.tick{position:absolute;right:16px;bottom:-16px;background:#15803d;color:#fff;font-weight:600;font-size:14px;padding:7px 14px;border-radius:99px;opacity:0;transform:translateY(6px);transition:.3s}.tick.on{opacity:1;transform:none}
+.band{padding:clamp(28px,4vw,60px) max(4vw,16px);max-width:1260px;margin:0 auto}
+.band.alt{max-width:none;background:var(--soft)}.band.alt>*{max-width:1180px;margin-left:auto;margin-right:auto}
+.sh{font-size:clamp(28px,3vw,38px);font-weight:800}.sub{color:var(--mut);max-width:70ch;margin:10px 0 24px}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.lv{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--panel)}
+.lv header{display:flex;gap:12px;align-items:flex-start}.lv .ln{width:34px;height:34px;font-size:16px}
+.lv h3{font-size:19px}.lv header p{margin:4px 0 0;color:var(--mut);font-size:14.5px}
+.meter{height:6px;border-radius:9px;background:var(--soft);margin:14px 0 4px;overflow:hidden}.meter i{display:block;height:100%;background:var(--mag)}
+.mc{margin:0 0 8px;font-size:13px;color:var(--mut)}
+.lv ul{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.lv li{display:flex;align-items:center;gap:6px;padding:5px 0;border-top:1px solid var(--line);font-size:15px}.lv li>span{flex:1}
+.lk{color:var(--ink);text-decoration:none;flex:1}.lk:hover{color:var(--mag2)}.lk.dn::after{content:" ✓";color:var(--ok);font-weight:700}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;margin:20px 0 34px}.how b{font:700 19px "Red Hat Display",sans-serif}.how p{margin:6px 0 0;color:var(--mut)}
+.kh{font-size:20px;margin-bottom:10px}
+.keys{border-collapse:collapse;font-size:15px}.keys td{padding:7px 18px 7px 0;border-bottom:1px solid var(--line)}
+.fine{font-size:13.5px;color:var(--mut);margin-top:28px}
+.ref .search{width:100%;max-width:520px;font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);margin-bottom:18px}
+.refl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px}
+.rf{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--panel)}.rf code{color:var(--navy2);font-weight:500;overflow-wrap:anywhere}:root .rf code{color:light-dark(#0b1f4b,#9ab6ff)}.rf p{margin:6px 0;font-size:14.5px;color:var(--mut)}.rf a{font-size:14px;margin-right:10px}
+@media(max-width:760px){.hero-in{grid-template-columns:minmax(0,1fr)}.demo{order:0}}
+</style>
+<style>
+/* sheet view */
+.sv{display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);height:calc(100vh - 58px)}
+.brief{overflow:auto;padding:20px 22px 40px;border-right:1px solid var(--line)}
+.crumb{margin:0 0 6px;font-size:13px;color:var(--mut)}
+.brief h1{font-size:30px;font-weight:800;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.badge{font:600 12.5px "Red Hat Text",sans-serif;padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.badge.practice{background:var(--navy2);color:#fff;border-color:var(--navy2)}.badge.practical{background:var(--mag);color:#fff;border-color:var(--mag)}
+.story{margin:16px 0 0;padding:12px 14px;border-radius:10px;background:var(--badbg);border-left:4px solid var(--mag)}.story p{margin:4px 0 0}
+.learn{margin:16px 0 0;border:1px solid var(--line);border-radius:12px;padding:4px 14px 10px;background:var(--panel)}
+.learn summary{cursor:pointer;font:700 16px "Red Hat Display",sans-serif;padding:8px 0;min-height:36px}
+.learn p,.learn li{font-size:15.5px}.learn ul{padding-left:20px}
+.tip{background:var(--soft);padding:8px 10px;border-radius:8px;font-size:14.5px!important}
+.syn{background:var(--navy2);color:#fff;border-radius:8px;padding:10px 12px;margin:10px 0;overflow-x:auto}.syn code{white-space:nowrap;font-size:14.5px}
+.args{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14.5px;margin:8px 0}.args dt code{color:var(--mag2)}.args dd{margin:0;color:var(--mut)}
+.ex{font-size:14.5px}.ex span{font-weight:700;margin-right:4px}.ex code{background:var(--soft);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere;white-space:pre-wrap}
+table.mini{border-collapse:collapse;font-size:14.5px;margin:6px 0}table.mini td{border:1px solid var(--line);padding:4px 9px}
+.th{display:flex;align-items:baseline;justify-content:space-between;margin:22px 0 8px}.th h2{font-size:20px}#score{font:700 15px "Red Hat Display",sans-serif;color:var(--mut)}
+.tasks{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.tasks li{display:flex;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.tasks li.ok{background:var(--okbg);border-color:color-mix(in srgb,var(--ok) 50%,transparent)}.tasks li.bad{border-color:var(--mag);background:var(--badbg)}
+.st{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);font:700 13px "Red Hat Display",sans-serif;color:var(--mut)}
+.ok .st{background:var(--ok);border-color:var(--ok);color:#fff}.bad .st{background:var(--mag);border-color:var(--mag);color:#fff}
+.tx{flex:1}.tx p{margin:0;font-size:15px}.tx code{background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.tb{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:6px}
+.cellchip{font:500 13px "Red Hat Mono",monospace;padding:3px 8px;border-radius:6px;border:1px solid var(--line);background:var(--soft);min-height:30px}
+.lnk{border:0;background:none;color:var(--mag2);font-size:14px;padding:4px 0;min-height:30px;text-decoration:underline;text-underline-offset:3px}
+.hint,.ans{margin-top:6px!important;font-size:14px!important;padding:6px 8px;border-radius:6px;background:var(--soft)}
+.ans code{background:none!important;color:var(--mag2);font-weight:500}
+.why{margin-top:6px!important;font-size:14px!important;color:var(--mag2);font-weight:500}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.done{padding:16px;border-radius:12px;background:var(--okbg);border:1.5px solid var(--ok);margin-bottom:16px}.done b{font:800 20px "Red Hat Display",sans-serif;color:var(--ok)}.done p{margin:4px 0 12px}
+.done.pop{animation:pop .5s ease}@keyframes pop{0%{transform:scale(.94);opacity:.4}60%{transform:scale(1.02)}100%{transform:none;opacity:1}}
+.pn{display:flex;justify-content:space-between;gap:12px;font-size:14px;border-top:1px solid var(--line);padding-top:14px;margin-top:10px}.pn a{text-decoration:none;max-width:48%}
+.wb{display:flex;flex-direction:column;min-height:0;background:var(--soft)}
+.tools{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--panel)}
+.tools button{border:1px solid transparent;background:none;border-radius:7px;padding:6px 10px;font-size:14px;min-height:36px}.tools button:hover{background:var(--soft);border-color:var(--line)}
+.tools .sep{width:1px;background:var(--line);margin:4px 4px}
+.fbar{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+.nb{flex:none;min-width:74px;padding:7px 8px;border:1px solid var(--line);border-radius:6px;font:500 14px "Red Hat Mono",monospace;text-align:center}
+.fx{font-style:italic;font-weight:600;color:var(--mut);font-family:Georgia,serif}
+#fb{flex:1;font:16px "Red Hat Mono",monospace;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--cell);color:var(--ink);min-height:38px}
+#fb:focus{outline:2px solid var(--sel);outline-offset:-1px}
+.sig{min-height:30px;padding:5px 12px;font-size:13.5px;background:var(--panel);border-bottom:1px solid var(--line);color:var(--ink);overflow-x:auto;white-space:nowrap}
+.sig code{color:var(--navy2);font-weight:500}:root .sig code{color:light-dark(#0b1f4b,#9ab6ff)}.sig code b{color:var(--mag2)}.sig span{color:var(--mut);margin-left:6px}.sig .e{color:var(--mag2);font-weight:700;margin:0 6px 0 0;font-family:"Red Hat Mono",monospace}
+.wrap{position:relative;flex:1;overflow:auto;background:var(--cell);overscroll-behavior:contain}
+.g{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:14.5px;user-select:none;-webkit-user-select:none}
+.g th{position:sticky;background:var(--hd);color:var(--mut);font-weight:500;font-size:13px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:0;height:26px;z-index:2}
+.g thead th{top:0}.g th.rh{left:0;z-index:1;text-align:center}.g th.corner{left:0;top:0;z-index:3}
+.g th.hi{background:color-mix(in srgb,var(--sel) 16%,var(--hd));color:var(--ink);font-weight:600}
+.g td{height:30px;padding:0 7px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);white-space:pre;overflow:hidden;text-overflow:clip;background:var(--cell);position:relative;cursor:cell}
+.g td.n{text-align:right;font-variant-numeric:tabular-nums}.g td.cn{text-align:center}.g td.er{color:var(--mag2);font-weight:600}
+.g td.tg::after{content:"";position:absolute;right:0;top:0;border:5px solid transparent;border-top-color:var(--mag);border-right-color:var(--mag)}
+.g td.ok{background:var(--okbg)}.g td.ok::after{border-top-color:var(--ok);border-right-color:var(--ok)}
+.g td.bad{background:var(--badbg)}
+.g td.fp{background:color-mix(in srgb,var(--sel) 10%,var(--cell));box-shadow:inset 0 0 0 1px var(--sel)}
+.g td.h0{box-shadow:inset 0 0 0 2px #2f6fe4}.g td.h1{box-shadow:inset 0 0 0 2px #d9480f}.g td.h2{box-shadow:inset 0 0 0 2px #7e3ff2}.g td.h3{box-shadow:inset 0 0 0 2px #0f9d58}.g td.h4{box-shadow:inset 0 0 0 2px #c2185b}.g td.h5{box-shadow:inset 0 0 0 2px #00838f}
+.cbox{position:absolute;pointer-events:none;border:2px solid var(--sel);z-index:4}
+.cbox.multi{background:color-mix(in srgb,var(--sel) 9%,transparent)}
+.cbox.multi::before{content:"";position:absolute;left:var(--ax);top:var(--ay);width:var(--aw);height:var(--ah);background:var(--cell);mix-blend-mode:normal;opacity:0}
+.fillh{position:absolute;width:10px;height:10px;background:var(--sel);border:2px solid var(--cell);z-index:6;cursor:crosshair;touch-action:none}
+.fillh::before{content:"";position:absolute;inset:-12px}
+.ed{display:none;position:absolute;z-index:7;font:15px "Red Hat Mono",monospace;padding:0 6px;border:2px solid var(--sel);background:var(--cell);color:var(--ink);outline:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.ac{position:fixed;z-index:60;width:min(360px,92vw);background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.2);overflow:hidden}
+.ai{display:flex;flex-direction:column;padding:7px 12px;cursor:pointer;border-bottom:1px solid var(--line)}.ai b{font:500 14px "Red Hat Mono",monospace}.ai span{font-size:12.5px;color:var(--mut)}
+.ai.on,.ai:hover{background:var(--soft);box-shadow:inset 3px 0 var(--mag)}.ah{margin:0;padding:5px 12px;font-size:12px;color:var(--mut)}
+@media(max-width:900px){
+ .sv{display:block;height:auto}.brief{border-right:0;padding:18px 16px 8px}
+ .wb{position:sticky;top:58px;height:calc(100vh - 58px);height:calc(100dvh - 58px);border-top:1px solid var(--line)}
+ .tools{overflow-x:auto;flex-wrap:nowrap}.tools button{flex:none}
+ .pn{display:none}
+}
+</style>
+<style>
+/* motion */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes cellok{0%{box-shadow:inset 0 0 0 3px var(--ok);background:color-mix(in srgb,var(--ok) 35%,var(--cell))}100%{box-shadow:inset 0 0 0 0 transparent}}
+@keyframes stpop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes drift{from{background-position:0 0}to{background-position:60px 60px}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(-1deg)}}
+@keyframes shine{from{transform:translateX(-120%)}to{transform:translateX(220%)}}
+.view{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:60px 60px;animation:drift 12s linear infinite;pointer-events:none}
+.hero-in{position:relative}
+.hero-txt>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}.hero-txt>:nth-child(2){animation-delay:.08s}.hero-txt>:nth-child(3){animation-delay:.16s}.hero-txt>:nth-child(4){animation-delay:.24s}
+.demo{animation:rise .7s .15s both,floaty 6s 1s ease-in-out infinite}
+.btn{transition:transform .15s,box-shadow .15s,background .15s;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(11,31,75,.18)}.btn:active{transform:translateY(0)}
+.btn.pri::after{content:"";position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:translateX(-120%)}
+.btn.pri:hover::after{animation:shine .7s ease}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}.rv.in{opacity:1;transform:none}
+.lv{transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .2s,border-color .2s}.lv.in:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(11,31,75,.12);border-color:var(--mag)}
+.meter i{transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.g td.flash{animation:cellok .9s ease-out}
+.tasks li{transition:background .3s,border-color .3s}.tasks li.just .st{animation:stpop .45s ease}
+.chip,.sl,.cellchip{transition:background .15s,border-color .15s,color .15s}
+.tasks li,.learn,.story{animation:rise .4s both}
+.tasks li:nth-child(2){animation-delay:.04s}.tasks li:nth-child(3){animation-delay:.08s}.tasks li:nth-child(4){animation-delay:.12s}.tasks li:nth-child(5){animation-delay:.16s}.tasks li:nth-child(n+6){animation-delay:.2s}
+.foot{background:var(--navy);color:#c9d3ee;padding:26px max(4vw,16px);font-size:15px}
+.foot-in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
+.foot b{color:#fff;font-family:"Red Hat Display",sans-serif}
+.li{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decoration:none;min-height:32px}.li:hover{text-decoration:underline}.foot .li{color:#fff}.by .li{color:#0a66c2;margin-top:4px}:root[data-theme=dark] .by .li{color:#70b5f9}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .by .li{color:#70b5f9}}
+.by{margin-top:14px;padding:10px 14px;font-size:13px;color:var(--mut);border-top:1px solid var(--line)}.by b{color:var(--ink)}
+</style>
+<main id="main"><section class="hero"><div class="hero-in"><div class="hero-txt"><h1>Learn Excel by doing it, from A to Z</h1><p>Loading your practice workbook…</p></div></div></section></main>
+</div>
+<div id="ac" class="ac" hidden></div>
+<script>const Engine=(()=>{
+const ERR=e=>({err:e});
+const isErr=v=>v!==null&&typeof v==='object'&&'err' in v;
+const isRng=v=>v!==null&&typeof v==='object'&&v.t==='rng';
+const CALC={calc:1};
+function colToNum(s){let n=0;for(const ch of s.toUpperCase())n=n*26+ch.charCodeAt(0)-64;return n-1;}
+function numToCol(n){let s='';n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26);}return s;}
+function addr(r,c){return numToCol(c)+(r+1);}
+function parseAddr(a){const m=/^\$?([A-Z]+)\$?(\d+)$/i.exec(a);return m?{c:colToNum(m[1]),r:+m[2]-1}:null;}
+const EPOCH=Date.UTC(1899,11,30);
+function toSerial(y,m,d){return Math.round((Date.UTC(y,m-1,d)-EPOCH)/864e5);}
+function fromSerial(s){const d=new Date(EPOCH+Math.floor(s)*864e5);return{y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),wd:d.getUTCDay()};}
+function todaySerial(){const n=new Date();return toSerial(n.getFullYear(),n.getMonth()+1,n.getDate());}
+const MON=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function parseLiteral(raw){
+  if(raw==null||raw==='')return{v:null};
+  if(typeof raw==='number')return{v:raw};
+  const s=String(raw).trim();let m;
+  if(/^[-+]?((\d{1,3}(,\d{3})+|\d+)(\.\d+)?|\.\d+)([eE][-+]?\d+)?$/.test(s))return{v:parseFloat(s.replace(/,/g,''))};
+  if(m=/^([-+]?\d*\.?\d+)\s*%$/.exec(s))return{v:parseFloat(m[1])/100,fmt:'pct'};
+  if(m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s))return{v:toSerial(+m[1],+m[2],+m[3]),fmt:'date'};
+  if(m=/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/.exec(s))return{v:toSerial(+m[3],+m[2],+m[1]),fmt:'date'};
+  if(m=/^(\d{1,2})[- ]([A-Za-z]{3})[A-Za-z]*[- ,]+(\d{4})$/.exec(s)){const mi=MON.indexOf(m[2].toLowerCase());if(mi>=0)return{v:toSerial(+m[3],mi+1,+m[1]),fmt:'date'};}
+  const u=s.toUpperCase();if(u==='TRUE')return{v:true};if(u==='FALSE')return{v:false};
+  return{v:String(raw)};
+}
+// ---------- tokenizer & parser ----------
+function tokenize(src){
+  const t=[];let i=0;
+  while(i<src.length){
+    const ch=src[i];if(/\s/.test(ch)){i++;continue;}
+    const rest=src.slice(i);let m;
+    if(ch==='"'){let j=i+1,s='';for(;;){if(j>=src.length)throw'A text value is missing its closing quote "';if(src[j]==='"'){if(src[j+1]==='"'){s+='"';j+=2;continue;}break;}s+=src[j++];}t.push({k:'str',v:s});i=j+1;continue;}
+    if(m=/^(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?/.exec(rest)){t.push({k:'num',v:parseFloat(m[0])});i+=m[0].length;continue;}
+    if(m=/^(\$?[A-Za-z]{1,3}\$?\d+)(:(\$?[A-Za-z]{1,3}\$?\d+))?(?![A-Za-z0-9_(.])/.exec(rest)){
+      const a=parseAddr(m[1]);
+      if(m[3]){const b=parseAddr(m[3]);t.push({k:'rng',r1:Math.min(a.r,b.r),c1:Math.min(a.c,b.c),r2:Math.max(a.r,b.r),c2:Math.max(a.c,b.c)});}
+      else t.push({k:'ref',r:a.r,c:a.c});
+      i+=m[0].length;continue;}
+    if(m=/^(\$?[A-Za-z]{1,3}):(\$?[A-Za-z]{1,3})(?![A-Za-z0-9_(])/.exec(rest)){const c1=colToNum(m[1].replace('$','')),c2=colToNum(m[2].replace('$',''));t.push({k:'rng',r1:0,c1:Math.min(c1,c2),r2:-1,c2:Math.max(c1,c2)});i+=m[0].length;continue;}
+    if(m=/^[A-Za-z_][A-Za-z0-9_.]*/.exec(rest)){
+      const name=m[0].toUpperCase();i+=m[0].length;let j=i;while(src[j]===' ')j++;
+      if(src[j]==='('){t.push({k:'fn',v:name});i=j+1;}
+      else if(name==='TRUE'||name==='FALSE')t.push({k:'bool',v:name==='TRUE'});
+      else t.push({k:'name',v:name});
+      continue;}
+    if(m=/^#(DIV\/0!|N\/A|VALUE!|REF!|NAME\?|NUM!)/i.exec(rest)){t.push({k:'err',v:m[0].toUpperCase()});i+=m[0].length;continue;}
+    const two=src.substr(i,2);
+    if(two==='<='||two==='>='||two==='<>'){t.push({k:'op',v:two});i+=2;continue;}
+    if('+-*/^&=<>%'.includes(ch)){t.push({k:'op',v:ch});i++;continue;}
+    if(ch==='('||ch===')'||ch===','||ch===';'){t.push({k:ch===';'?',':ch});i++;continue;}
+    throw'Unexpected character "'+ch+'"';
+  }
+  return t;
+}
+function parse(src){
+  const t=tokenize(src);let p=0;
+  const isOp=v=>t[p]&&t[p].k==='op'&&t[p].v===v;
+  const next=()=>t[p++];
+  const desc=k=>k.v!==undefined?String(k.v):k.k;
+  function cmp(){let a=cat();while(t[p]&&t[p].k==='op'&&['=','<>','<','>','<=','>='].includes(t[p].v)){const op=next().v;a={t:'bin',op,a,b:cat()};}return a;}
+  function cat(){let a=add();while(isOp('&')){next();a={t:'bin',op:'&',a,b:add()};}return a;}
+  function add(){let a=mul();while(isOp('+')||isOp('-')){const op=next().v;a={t:'bin',op,a,b:mul()};}return a;}
+  function mul(){let a=pw();while(isOp('*')||isOp('/')){const op=next().v;a={t:'bin',op,a,b:pw()};}return a;}
+  function pw(){let a=un();while(isOp('^')){next();a={t:'bin',op:'^',a,b:un()};}return a;}
+  function un(){if(isOp('-')){next();return{t:'neg',a:un()};}if(isOp('+')){next();return un();}return post();}
+  function post(){let a=prim();while(isOp('%')){next();a={t:'pct',a};}return a;}
+  function prim(){
+    const k=next();if(!k)throw'The formula ends too early — something is missing at the end.';
+    switch(k.k){
+      case'num':return{t:'num',v:k.v};case'str':return{t:'str',v:k.v};case'bool':return{t:'bool',v:k.v};
+      case'err':return{t:'errlit',v:k.v};case'ref':return{t:'ref',r:k.r,c:k.c};
+      case'rng':return{t:'rng',r1:k.r1,c1:k.c1,r2:k.r2,c2:k.c2};
+      case'name':return{t:'name',v:k.v};
+      case'(':{const e=cmp();if(!t[p]||t[p].k!==')')throw'A closing bracket ) is missing.';p++;return e;}
+      case'fn':{const args=[];if(t[p]&&t[p].k===')'){p++;return{t:'fn',name:k.v,args};}
+        for(;;){if(t[p]&&(t[p].k===','||t[p].k===')'))args.push({t:'empty'});else args.push(cmp());
+          const n=next();if(!n)throw'A closing bracket ) is missing after '+k.v+'(';
+          if(n.k===')')break;if(n.k!==',')throw'Expected a comma or ) inside '+k.v+'( but found "'+desc(n)+'"';}
+        return{t:'fn',name:k.v,args};}
+    }
+    throw'Unexpected "'+desc(k)+'" in the formula.';
+  }
+  const e=cmp();if(p<t.length)throw'Unexpected "'+desc(t[p])+'" in the formula.';return e;
+}
+// ---------- coercion ----------
+function toNum(v){if(v==null)return 0;if(typeof v==='number')return v;if(typeof v==='boolean')return v?1:0;if(isErr(v))return v;if(isRng(v))return ERR('#VALUE!');const s=String(v).trim();if(s==='')return 0;const p=parseLiteral(s);if(typeof p.v==='number')return p.v;return ERR('#VALUE!');}
+function toStr(v){if(v==null)return'';if(typeof v==='boolean')return v?'TRUE':'FALSE';if(typeof v==='number')return String(+v.toPrecision(15));return String(v);}
+const typeRank=v=>typeof v==='number'?0:typeof v==='string'?1:2;
+function compare(a,b){
+  if(a==null)a=typeof b==='string'?'':typeof b==='boolean'?false:0;
+  if(b==null)b=typeof a==='string'?'':typeof a==='boolean'?false:0;
+  const ta=typeRank(a),tb=typeRank(b);if(ta!==tb)return ta-tb;
+  if(ta===0){const d=a-b;return Math.abs(d)<1e-10*Math.max(1,Math.abs(a),Math.abs(b))?0:d;}
+  if(ta===1){const x=a.toLowerCase(),y=b.toLowerCase();return x<y?-1:x>y?1:0;}
+  return(a?1:0)-(b?1:0);
+}
+function pick(M,r,c){const rr=M.length===1?0:r,cc=M[0].length===1?0:c;return M[rr]&&M[rr][cc]!==undefined?M[rr][cc]:ERR('#N/A');}
+function scalar(op,a,b){
+  if(isErr(a))return a;if(isErr(b))return b;
+  if(op==='&')return toStr(a)+toStr(b);
+  if(op==='='||op==='<>'||op==='<'||op==='>'||op==='<='||op==='>='){const c=compare(a,b);return op==='='?c===0:op==='<>'?c!==0:op==='<'?c<0:op==='>'?c>0:op==='<='?c<=0:c>=0;}
+  const x=toNum(a),y=toNum(b);if(isErr(x))return x;if(isErr(y))return y;
+  switch(op){case'+':return x+y;case'-':return x-y;case'*':return x*y;case'/':return y===0?ERR('#DIV/0!'):x/y;case'^':{const r=Math.pow(x,y);return isFinite(r)?r:ERR('#NUM!');}}
+}
+function binop(op,a,b){
+  if(isRng(a)||isRng(b)){const A=isRng(a)?a.v:[[a]],B=isRng(b)?b.v:[[b]];const R=Math.max(A.length,B.length),C=Math.max(A[0].length,B[0].length);const out=[];
+    for(let r=0;r<R;r++){const row=[];for(let c=0;c<C;c++)row.push(scalar(op,pick(A,r,c),pick(B,r,c)));out.push(row);}return{t:'rng',v:out};}
+  return scalar(op,a,b);
+}
+// ---------- helpers for functions ----------
+const one=v=>{if(isRng(v)){if(v.v.length===1&&v.v[0].length===1)return v.v[0][0];throw ERR('#VALUE!');}return v;};
+const V=v=>{v=one(v);if(isErr(v))throw v;return v;};
+const N=v=>{v=V(v);const n=toNum(v);if(isErr(n))throw n;return n;};
+const S=v=>toStr(V(v));
+const Bo=v=>{v=V(v);if(typeof v==='boolean')return v;if(typeof v==='string'){const u=v.toUpperCase().trim();if(u==='TRUE')return true;if(u==='FALSE')return false;throw ERR('#VALUE!');}return toNum(v)!==0;};
+const M=v=>isRng(v)?v.v:[[v]];
+const has=(a,i)=>a.length>i&&a[i]!==null&&a[i]!==undefined;
+function flat(args){const out=[];for(const a of args){if(isRng(a)){for(const row of a.v)for(const x of row)out.push({v:x,ref:true});}else out.push({v:a,ref:false});}return out;}
+function nums(args){const out=[];for(const{v,ref}of flat(args)){if(isErr(v))throw v;if(ref){if(typeof v==='number')out.push(v);}else{if(v==null)continue;const n=toNum(v);if(isErr(n))throw n;out.push(n);}}return out;}
+const esc=ch=>ch.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&');
+function wildSrc(s){let r='';for(let i=0;i<s.length;i++){const ch=s[i];if(ch==='~'&&i+1<s.length)r+=esc(s[++i]);else if(ch==='*')r+='.*';else if(ch==='?')r+='.';else r+=esc(ch);}return r;}
+const wild=s=>new RegExp('^'+wildSrc(s)+'$','i');
+function crit(c){
+  c=one(c);if(isErr(c))throw c;
+  if(typeof c==='number')return v=>(typeof v==='number'&&compare(v,c)===0)||(typeof v==='string'&&v.trim()!==''&&+v===c);
+  if(typeof c==='boolean')return v=>v===c;
+  let s=c==null?'':String(c),op='=';const m=/^(<=|>=|<>|<|>|=)/.exec(s);if(m){op=m[1];s=s.slice(op.length);}
+  const p=s===''?null:parseLiteral(s).v;
+  const test=d=>op==='='?d===0:op==='<>'?d!==0:op==='<'?d<0:op==='>'?d>0:op==='<='?d<=0:d>=0;
+  if(typeof p==='number')return v=>{if(typeof v!=='number')return op==='<>';return test(compare(v,p));};
+  if(s==='')return op==='<>'?v=>v!=null&&v!=='':v=>v==null||v==='';
+  if(op==='='||op==='<>'){const re=wild(s);return v=>{const ok=v!=null&&re.test(toStr(v));return op==='='?ok:!ok;};}
+  return v=>typeof v==='string'&&test(compare(v,s));
+}
+function mask(a,s,shape){const m=shape.map(r=>r.map(()=>true));for(let k=s;k+1<a.length;k+=2){const R=M(a[k]),f=crit(a[k+1]);if(R.length!==shape.length||R[0].length!==shape[0].length)throw ERR('#VALUE!');R.forEach((row,i)=>row.forEach((v,j)=>{if(!f(v))m[i][j]=false;}));}return m;}
+function ifsVals(a){const S2=M(a[0]),m=mask(a,1,S2),out=[];S2.forEach((r,i)=>r.forEach((v,j)=>{if(m[i][j]&&typeof v==='number')out.push(v);}));return out;}
+function eqLook(a,b){if(typeof a==='string'&&typeof b==='string')return a.toLowerCase()===b.toLowerCase();if(typeof a==='number'&&typeof b==='number')return Math.abs(a-b)<1e-9;return a===b;}
+function findExact(list,val){if(typeof val==='string'&&/[*?~]/.test(val)){const re=wild(val);return list.findIndex(v=>typeof v==='string'&&re.test(v));}return list.findIndex(v=>eqLook(v,val));}
+function findApprox(list,val){let best=-1;for(let i=0;i<list.length;i++){const v=list[i];if(v==null||typeRank(v)!==typeRank(val))continue;if(compare(v,val)<=0)best=i;else break;}return best;}
+function rnd(x,d){const f=Math.pow(10,d),s=Math.sign(x);return s*Math.round(Math.abs(x)*f*(1+4*Number.EPSILON))/f;}
+function dim(y,m){return new Date(Date.UTC(y,m,0)).getUTCDate();}
+function textFmt(v,f){
+  const F=f.toLowerCase();
+  if(/[dmy]/.test(F)&&!/[0#]/.test(F)){const n=toNum(v);if(isErr(n))throw n;const d=fromSerial(n);
+    return f.replace(/yyyy|yy|mmmm|mmm|mm|m|dddd|ddd|dd|d/gi,t=>{switch(t.toLowerCase()){case'yyyy':return d.y;case'yy':return String(d.y).slice(2);case'mmmm':return MONL[d.m-1];case'mmm':return MONL[d.m-1].slice(0,3);case'mm':return String(d.m).padStart(2,'0');case'm':return d.m;case'dddd':return DAYL[d.wd];case'ddd':return DAYL[d.wd].slice(0,3);case'dd':return String(d.d).padStart(2,'0');case'd':return d.d;}});}
+  const m=/^([^0#,.]*)([0#,]*)(\.([0#]+))?(%?)(.*)$/.exec(f);if(!m)return toStr(v);
+  let n=toNum(v);if(isErr(n))return toStr(v);if(m[5])n*=100;
+  const dec=m[4]?m[4].length:0;let s=rnd(Math.abs(n),dec).toFixed(dec);
+  if(m[2].includes(',')){const [i,fr]=s.split('.');s=i.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(fr?'.'+fr:'');}
+  return(n<0?'-':'')+m[1]+s+m[5]+m[6];
+}
+// ---------- functions ----------
+const FN={};
+const sum=a=>a.reduce((x,y)=>x+y,0);
+FN.SUM=a=>sum(nums(a));
+FN.AVERAGE=a=>{const n=nums(a);if(!n.length)throw ERR('#DIV/0!');return sum(n)/n.length;};
+FN.MIN=a=>{const n=nums(a);return n.length?Math.min(...n):0;};
+FN.MAX=a=>{const n=nums(a);return n.length?Math.max(...n):0;};
+FN.COUNT=a=>flat(a).filter(({v,ref})=>typeof v==='number'||(!ref&&v!=null&&!isErr(v)&&typeof v!=='boolean'&&!isErr(toNum(v)))).length;
+FN.COUNTA=a=>flat(a).filter(({v})=>v!=null).length;
+FN.COUNTBLANK=a=>flat(a).filter(({v})=>v==null||v==='').length;
+FN.PRODUCT=a=>nums(a).reduce((x,y)=>x*y,1);
+FN.MEDIAN=a=>{const n=nums(a).sort((x,y)=>x-y);if(!n.length)throw ERR('#NUM!');const h=n.length>>1;return n.length%2?n[h]:(n[h-1]+n[h])/2;};
+FN.LARGE=a=>{const n=nums([a[0]]).sort((x,y)=>y-x),k=N(a[1]);if(k<1||k>n.length)throw ERR('#NUM!');return n[Math.ceil(k)-1];};
+FN.SMALL=a=>{const n=nums([a[0]]).sort((x,y)=>x-y),k=N(a[1]);if(k<1||k>n.length)throw ERR('#NUM!');return n[Math.ceil(k)-1];};
+FN.RANK=a=>{const x=N(a[0]),n=nums([a[1]]),asc=has(a,2)&&N(a[2])!==0;if(!n.some(v=>compare(v,x)===0))throw ERR('#N/A');return 1+n.filter(v=>asc?v<x&&compare(v,x)!==0:v>x&&compare(v,x)!==0).length;};
+FN['RANK.EQ']=FN.RANK;
+FN.ROUND=a=>rnd(N(a[0]),has(a,1)?Math.trunc(N(a[1])):0);
+FN.ROUNDUP=a=>{const x=N(a[0]),d=has(a,1)?Math.trunc(N(a[1])):0,f=Math.pow(10,d);return Math.sign(x)*Math.ceil(+(Math.abs(x)*f).toPrecision(12))/f;};
+FN.ROUNDDOWN=a=>{const x=N(a[0]),d=has(a,1)?Math.trunc(N(a[1])):0,f=Math.pow(10,d);return Math.sign(x)*Math.floor(+(Math.abs(x)*f).toPrecision(12))/f;};
+FN.INT=a=>Math.floor(N(a[0]));
+FN.ABS=a=>Math.abs(N(a[0]));
+FN.MOD=a=>{const n=N(a[0]),d=N(a[1]);if(d===0)throw ERR('#DIV/0!');return n-d*Math.floor(n/d);};
+FN.POWER=a=>{const r=Math.pow(N(a[0]),N(a[1]));if(!isFinite(r))throw ERR('#NUM!');return r;};
+FN.SQRT=a=>{const x=N(a[0]);if(x<0)throw ERR('#NUM!');return Math.sqrt(x);};
+FN.SUMPRODUCT=a=>{const Ms=a.map(M);const R=Ms[0].length,C=Ms[0][0].length;for(const m of Ms)if(m.length!==R||m[0].length!==C)throw ERR('#VALUE!');let s=0;for(let r=0;r<R;r++)for(let c=0;c<C;c++){let p=1;for(const m of Ms){const v=m[r][c];if(isErr(v))throw v;p*=typeof v==='number'?v:typeof v==='boolean'?(v?1:0):0;}s+=p;}return s;};
+FN.IF=a=>{const c=a[0];
+  if(isRng(c)){const pv=(v,i,j)=>isRng(v)?pick(v.v,i,j):v;return{t:'rng',v:c.v.map((row,i)=>row.map((x,j)=>{if(isErr(x))return x;let b;try{b=Bo(x);}catch(e){return e;}return b?pv(a[1]??null,i,j):(a.length>2?pv(a[2],i,j):false);}))};}
+  return Bo(c)?(a.length>1?a[1]:true):(a.length>2?a[2]:false);};
+const logic=a=>{const out=[];for(const{v,ref}of flat(a)){if(isErr(v))throw v;if(ref){if(typeof v==='number'||typeof v==='boolean')out.push(!!v);}else if(v!=null)out.push(Bo(v));}if(!out.length)throw ERR('#VALUE!');return out;};
+FN.AND=a=>logic(a).every(Boolean);
+FN.OR=a=>logic(a).some(Boolean);
+FN.NOT=a=>!Bo(a[0]);
+FN.IFS=a=>{for(let i=0;i+1<a.length;i+=2)if(Bo(a[i]))return a[i+1];throw ERR('#N/A');};
+FN.SWITCH=a=>{const x=V(a[0]);let i=1;for(;i+1<a.length;i+=2)if(compare(x,V(a[i]))===0)return a[i+1];if(i<a.length)return a[i];throw ERR('#N/A');};
+FN.IFERROR=a=>isErr(a[0])?a[1]:a[0];
+FN.IFNA=a=>isErr(a[0])&&a[0].err==='#N/A'?a[1]:a[0];
+FN.ISERROR=a=>isErr(one(a[0]));
+FN.ISNUMBER=a=>typeof one(a[0])==='number';
+FN.ISTEXT=a=>typeof one(a[0])==='string';
+FN.ISBLANK=a=>one(a[0])==null;
+FN.COUNTIF=a=>{const f=crit(a[1]);return M(a[0]).flat().filter(f).length;};
+FN.SUMIF=a=>{const R=M(a[0]),f=crit(a[1]),T=has(a,2)?M(a[2]):R;let s=0;R.forEach((row,i)=>row.forEach((v,j)=>{if(f(v)){const x=T[i]&&T[i][j];if(typeof x==='number')s+=x;}}));return s;};
+FN.AVERAGEIF=a=>{const R=M(a[0]),f=crit(a[1]),T=has(a,2)?M(a[2]):R,o=[];R.forEach((row,i)=>row.forEach((v,j)=>{if(f(v)){const x=T[i]&&T[i][j];if(typeof x==='number')o.push(x);}}));if(!o.length)throw ERR('#DIV/0!');return sum(o)/o.length;};
+FN.COUNTIFS=a=>mask(a,0,M(a[0])).flat().filter(Boolean).length;
+FN.SUMIFS=a=>sum(ifsVals(a));
+FN.AVERAGEIFS=a=>{const o=ifsVals(a);if(!o.length)throw ERR('#DIV/0!');return sum(o)/o.length;};
+FN.MAXIFS=a=>{const o=ifsVals(a);return o.length?Math.max(...o):0;};
+FN.MINIFS=a=>{const o=ifsVals(a);return o.length?Math.min(...o):0;};
+FN.VLOOKUP=a=>{const val=V(a[0]),T=M(a[1]),col=Math.trunc(N(a[2]));const exact=has(a,3)?!Bo(a[3]):false;if(col<1)throw ERR('#VALUE!');if(col>T[0].length)throw ERR('#REF!');const list=T.map(r=>r[0]);const i=exact?findExact(list,val):findApprox(list,val);if(i<0)throw ERR('#N/A');return T[i][col-1];};
+FN.HLOOKUP=a=>{const val=V(a[0]),T=M(a[1]),row=Math.trunc(N(a[2]));const exact=has(a,3)?!Bo(a[3]):false;if(row<1)throw ERR('#VALUE!');if(row>T.length)throw ERR('#REF!');const list=T[0];const i=exact?findExact(list,val):findApprox(list,val);if(i<0)throw ERR('#N/A');return T[row-1][i];};
+FN.MATCH=a=>{const val=V(a[0]),T=M(a[1]);const list=T.length===1?T[0]:T.map(r=>r[0]);const type=has(a,2)?N(a[2]):1;let i;
+  if(type===0)i=findExact(list,val);else if(type>0)i=findApprox(list,val);else{i=-1;for(let k=0;k<list.length;k++){const v=list[k];if(v==null||typeRank(v)!==typeRank(val))continue;if(compare(v,val)>=0)i=k;else break;}}
+  if(i<0)throw ERR('#N/A');return i+1;};
+FN.INDEX=a=>{const T=M(a[0]);let r=has(a,1)?Math.trunc(N(a[1])):0,c=has(a,2)?Math.trunc(N(a[2])):0;if(!has(a,2)){if(T.length===1){c=r;r=1;}else if(T[0].length===1)c=1;}if(r<1||c<1||r>T.length||c>T[0].length)throw ERR('#REF!');return T[r-1][c-1];};
+FN.XLOOKUP=a=>{const val=V(a[0]),L=M(a[1]),R=M(a[2]);const vert=L[0].length===1&&L.length>1;const list=vert?L.map(r=>r[0]):L[0];const mode=has(a,4)?N(a[4]):0;const rev=has(a,5)&&N(a[5])<0;
+  const order=[...list.keys()];if(rev)order.reverse();let idx=-1;
+  if(mode===2){const re=wild(toStr(val));const f=order.find(i=>list[i]!=null&&re.test(toStr(list[i])));idx=f===undefined?-1:f;}
+  else{for(const i of order)if(list[i]!=null&&compare(list[i],val)===0){idx=i;break;}
+    if(idx<0&&(mode===-1||mode===1)){let best=-1;list.forEach((v,i)=>{if(v==null||typeRank(v)!==typeRank(val))return;const d=compare(v,val);if(mode===-1&&d<0&&(best<0||compare(v,list[best])>0))best=i;if(mode===1&&d>0&&(best<0||compare(v,list[best])<0))best=i;});idx=best;}}
+  if(idx<0){if(has(a,3))return a[3];throw ERR('#N/A');}
+  if(vert){if(R[0].length===1)return R[idx]?R[idx][0]:ERR('#VALUE!');return{t:'rng',v:[R[idx]]};}
+  if(R.length===1)return R[0][idx];return{t:'rng',v:R.map(r=>[r[idx]])};};
+FN.CHOOSE=a=>{const i=Math.trunc(N(a[0]));if(i<1||i>=a.length)throw ERR('#VALUE!');return a[i];};
+FN.LEFT=a=>{const s=S(a[0]),n=has(a,1)?N(a[1]):1;if(n<0)throw ERR('#VALUE!');return s.slice(0,n);};
+FN.RIGHT=a=>{const s=S(a[0]),n=has(a,1)?N(a[1]):1;if(n<0)throw ERR('#VALUE!');return n===0?'':s.slice(-n);};
+FN.MID=a=>{const s=S(a[0]),st=N(a[1]),n=N(a[2]);if(st<1||n<0)throw ERR('#VALUE!');return s.substr(st-1,n);};
+FN.LEN=a=>S(a[0]).length;
+FN.UPPER=a=>S(a[0]).toUpperCase();
+FN.LOWER=a=>S(a[0]).toLowerCase();
+FN.PROPER=a=>S(a[0]).toLowerCase().replace(/(^|[^a-z])([a-z])/g,(m,p,c)=>p+c.toUpperCase());
+FN.TRIM=a=>S(a[0]).replace(/ +/g,' ').trim();
+FN.CONCAT=a=>flat(a).map(({v})=>{if(isErr(v))throw v;return toStr(v);}).join('');
+FN.CONCATENATE=FN.CONCAT;
+FN.TEXTJOIN=a=>{const d=S(a[0]),ig=Bo(a[1]);return flat(a.slice(2)).map(({v})=>{if(isErr(v))throw v;return toStr(v);}).filter(s=>!(ig&&s==='')).join(d);};
+FN.FIND=a=>{const f=S(a[0]),s=S(a[1]),st=has(a,2)?N(a[2]):1;const i=s.indexOf(f,st-1);if(i<0||st<1)throw ERR('#VALUE!');return i+1;};
+FN.SEARCH=a=>{const f=S(a[0]),s=S(a[1]),st=has(a,2)?N(a[2]):1;const re=new RegExp(wildSrc(f),'i');const m=re.exec(s.slice(st-1));if(!m||st<1)throw ERR('#VALUE!');return m.index+st;};
+FN.SUBSTITUTE=a=>{const s=S(a[0]),o=S(a[1]),n=S(a[2]);if(o==='')return s;if(!has(a,3))return s.split(o).join(n);const k=N(a[3]);let i=-1;for(let c=0;c<k;c++){i=s.indexOf(o,i+1);if(i<0)return s;}return s.slice(0,i)+n+s.slice(i+o.length);};
+FN.REPLACE=a=>{const s=S(a[0]),st=N(a[1]),n=N(a[2]),r=S(a[3]);return s.slice(0,st-1)+r+s.slice(st-1+n);};
+FN.TEXT=a=>textFmt(V(a[0]),S(a[1]));
+FN.VALUE=a=>N(a[0]);
+FN.EXACT=a=>S(a[0])===S(a[1]);
+FN.REPT=a=>S(a[0]).repeat(Math.max(0,N(a[1])));
+FN.TODAY=()=>todaySerial();
+FN.NOW=()=>{const n=new Date();return todaySerial()+(n.getHours()*3600+n.getMinutes()*60+n.getSeconds())/86400;};
+FN.DATE=a=>{const y=Math.trunc(N(a[0])),m=Math.trunc(N(a[1])),d=Math.trunc(N(a[2]));const s=toSerial(y<1900&&y>=0?y+1900:y,m,d);if(s<0)throw ERR('#NUM!');return s;};
+FN.YEAR=a=>fromSerial(N(a[0])).y;
+FN.MONTH=a=>fromSerial(N(a[0])).m;
+FN.DAY=a=>fromSerial(N(a[0])).d;
+FN.WEEKDAY=a=>{const w=fromSerial(N(a[0])).wd,t=has(a,1)?N(a[1]):1;if(t===2)return w===0?7:w;if(t===3)return w===0?6:w-1;return w+1;};
+FN.DAYS=a=>Math.floor(N(a[0]))-Math.floor(N(a[1]));
+FN.EDATE=a=>{const d=fromSerial(N(a[0])),k=Math.trunc(N(a[1]));const tm=d.m-1+k,y=d.y+Math.floor(tm/12),m=((tm%12)+12)%12+1;return toSerial(y,m,Math.min(d.d,dim(y,m)));};
+FN.EOMONTH=a=>{const d=fromSerial(N(a[0])),k=Math.trunc(N(a[1]));return toSerial(d.y,d.m+k+1,0);};
+FN.DATEDIF=a=>{const s=Math.floor(N(a[0])),e=Math.floor(N(a[1])),u=S(a[2]).toUpperCase();if(s>e)throw ERR('#NUM!');const A=fromSerial(s),B=fromSerial(e);
+  let mo=(B.y-A.y)*12+(B.m-A.m);if(B.d<A.d)mo--;
+  switch(u){case'D':return e-s;case'M':return mo;case'Y':return Math.floor(mo/12);case'YM':return mo%12;
+    case'MD':{let d=B.d-A.d;if(d<0)d+=dim(B.y,B.m-1);return d;}
+    case'YD':{let st=toSerial(B.y,A.m,A.d);if(st>e)st=toSerial(B.y-1,A.m,A.d);return e-st;}}
+  throw ERR('#NUM!');};
+FN.NETWORKDAYS=a=>{let s=Math.floor(N(a[0])),e=Math.floor(N(a[1])),sign=1;if(s>e){[s,e]=[e,s];sign=-1;}const hol=new Set(has(a,2)?nums([a[2]]).map(Math.floor):[]);let n=0;for(let d=s;d<=e;d++){const w=fromSerial(d).wd;if(w!==0&&w!==6&&!hol.has(d))n++;}return n*sign;};
+// ---------- sheet ----------
+const DATEFN=new Set(['DATE','TODAY','EDATE','EOMONTH']);
+function Sheet(rows,cols){this.rows=rows;this.cols=cols;this.cells={};this.cache={};this.colFmt={};this.cfmt={};}
+const ASTC={};
+function getAst(raw){if(ASTC[raw])return ASTC[raw];const a=parse(raw.slice(1));ASTC[raw]=a;return a;}
+Sheet.prototype.set=function(k,raw){if(raw===''||raw==null)delete this.cells[k];else this.cells[k]=String(raw);this.cache={};};
+Sheet.prototype.raw=function(k){return this.cells[k]??'';};
+Sheet.prototype.get=function(r,c){
+  const k=addr(r,c);
+  if(k in this.cache){const v=this.cache[k];return v===CALC?ERR('#CIRC!'):v;}
+  const raw=this.cells[k];let v;
+  if(raw==null||raw==='')v=null;
+  else if(raw[0]==='='&&raw.length>1){this.cache[k]=CALC;
+    try{v=this.ev(getAst(raw));if(isRng(v))v=v.v.length===1&&v.v[0].length===1?v.v[0][0]:ERR('#SPILL!');if(v===null)v=0;if(typeof v==='number'&&!isFinite(v))v=ERR('#NUM!');}
+    catch(e){if(isErr(e))v=e;else{v=ERR('#ERROR!');v.msg=String(e);}}}
+  else if(raw[0]==="'")v=raw.slice(1);
+  else v=parseLiteral(raw).v;
+  this.cache[k]=v;return v;
+};
+Sheet.prototype.ev=function(n){
+  switch(n.t){
+    case'num':case'str':case'bool':return n.v;
+    case'errlit':return ERR(n.v);
+    case'empty':return null;
+    case'ref':return this.get(n.r,n.c);
+    case'rng':{const r2=n.r2<0?this.rows-1:n.r2;const v=[];for(let r=n.r1;r<=r2;r++){const row=[];for(let c=n.c1;c<=n.c2;c++)row.push(this.get(r,c));v.push(row);}return{t:'rng',v};}
+    case'name':{const e=ERR('#NAME?');e.msg='"'+n.v+'" is not a cell or a function Excel knows. Check the spelling, or put text inside "quotes".';return e;}
+    case'neg':return binop('*',this.ev(n.a),-1);
+    case'pct':return binop('/',this.ev(n.a),100);
+    case'bin':return binop(n.op,this.ev(n.a),this.ev(n.b));
+    case'fn':{const f=FN[n.name];if(!f){const e=ERR('#NAME?');e.msg='There is no function called '+n.name+'. Check the spelling.';return e;}
+      try{return f(n.args.map(a=>this.ev(a)),this);}catch(e){if(isErr(e))return e;throw e;}}
+  }
+};
+Sheet.prototype.fmtOf=function(r,c,d=0){
+  const k=addr(r,c);if(this.cfmt[k])return this.cfmt[k];if(this.colFmt[c])return this.colFmt[c];
+  const raw=this.cells[k];if(raw==null)return null;
+  if(raw[0]==='='){if(d>8)return null;try{return this.infer(getAst(raw),d+1);}catch(e){return null;}}
+  return parseLiteral(raw).fmt||null;
+};
+Sheet.prototype.infer=function(n,d){
+  if(!n)return null;const isD=x=>this.infer(x,d)==='date';
+  switch(n.t){
+    case'ref':{const f=this.fmtOf(n.r,n.c,d);return f==='date'||f==='pct'?f:null;}
+    case'rng':return this.fmtOf(n.r1,n.c1,d)==='date'?'date':null;
+    case'bin':if(n.op==='+')return isD(n.a)!==isD(n.b)?'date':null;if(n.op==='-')return isD(n.a)&&!isD(n.b)?'date':null;return null;
+    case'fn':{const A=n.args;if(n.name==='NOW')return'dt';if(DATEFN.has(n.name))return'date';
+      const chk=list=>list.some(i=>A[i]&&isD(A[i]))?'date':null;
+      switch(n.name){case'IF':return chk([1,2]);case'IFERROR':case'IFNA':return chk([0,1]);
+        case'MIN':case'MAX':case'LARGE':case'SMALL':case'MAXIFS':case'MINIFS':case'INDEX':return chk([0]);
+        case'XLOOKUP':return chk([2]);
+        case'VLOOKUP':if(A[1]&&A[1].t==='rng'&&A[2]&&A[2].t==='num')return this.fmtOf(A[1].r1,A[1].c1+A[2].v-1,d)==='date'?'date':null;return null;}
+      return null;}
+  }
+  return null;
+};
+// ---------- display ----------
+function gen(n){if(n===0)return'0';if(Math.abs(n)>=1e11||Math.abs(n)<1e-9)return n.toExponential(4);return String(+n.toPrecision(10));}
+function dateStr(s){const d=fromSerial(s);return String(d.d).padStart(2,'0')+'-'+MONL[d.m-1].slice(0,3)+'-'+d.y;}
+function display(v,fmt){
+  if(v==null)return'';if(isErr(v))return v.err;if(typeof v==='boolean')return v?'TRUE':'FALSE';if(typeof v==='string')return v;
+  if(fmt==='date'&&v>=0&&v<2958466)return dateStr(v);
+  if(fmt==='dt'){const f=v-Math.floor(v),mins=Math.round(f*1440);return dateStr(v)+' '+String(Math.floor(mins/60)%24).padStart(2,'0')+':'+String(mins%60).padStart(2,'0');}
+  if(fmt==='pct')return String(+(v*100).toFixed(2))+'%';
+  if(fmt==='inr'){const i=Number.isInteger(+v.toFixed(6));return(v<0?'-':'')+'₹'+Math.abs(v).toLocaleString('en-IN',{minimumFractionDigits:i?0:2,maximumFractionDigits:i?0:2});}
+  return gen(v);
+}
+function shiftFormula(raw,dr,dc){
+  if(typeof raw!=='string'||raw[0]!=='=')return raw;
+  return raw.replace(/("(?:[^"]|"")*")|(^|[^A-Za-z0-9_$.])(\$?)([A-Za-z]{1,3})(\$?)(\d+)(?![A-Za-z0-9_(.])/g,(m,str,pre,d1,col,d2,row)=>{
+    if(str)return str;let c=colToNum(col),r=+row-1;if(!d1)c+=dc;if(!d2)r+=dr;
+    if(c<0||r<0)return pre+'#REF!';return pre+d1+numToCol(c)+d2+(r+1);});
+}
+function normalize(raw){
+  if(typeof raw!=='string'||raw[0]!=='='||raw.length<2)return raw;
+  let depth=0,inS=false,out='';
+  const parts=raw.split('"');
+  out=parts.map((p,i)=>{if(i%2)return p;return p.replace(/[A-Za-z_][A-Za-z0-9_.]*(?=\s*\()/g,s=>s.toUpperCase()).replace(/(^|[^A-Za-z0-9_.])(\$?[A-Za-z]{1,3}\$?\d+)(?![A-Za-z0-9_(.])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(true|false)\b/gi,s=>s.toUpperCase());}).join('"');
+  for(const ch of out){if(ch==='"')inS=!inS;else if(!inS){if(ch==='(')depth++;else if(ch===')')depth--;}}
+  if(inS)out+='"';
+  while(depth-->0)out+=')';
+  return out;
+}
+const INFO=`SUM|number1, [number2], …|Adds up numbers, cells and ranges.
+AVERAGE|number1, [number2], …|The mean: total divided by how many numbers.
+MIN|number1, [number2], …|The smallest number.
+MAX|number1, [number2], …|The largest number.
+COUNT|value1, [value2], …|Counts cells that contain numbers.
+COUNTA|value1, [value2], …|Counts cells that are not empty.
+COUNTBLANK|range|Counts empty cells in a range.
+ROUND|number, num_digits|Rounds to the given number of decimal places.
+ROUNDUP|number, num_digits|Always rounds away from zero.
+ROUNDDOWN|number, num_digits|Always rounds toward zero (cuts off digits).
+INT|number|Rounds down to the nearest whole number.
+ABS|number|The number without its sign.
+MOD|number, divisor|The remainder after dividing.
+POWER|number, power|A number raised to a power.
+SQRT|number|Square root.
+PRODUCT|number1, [number2], …|Multiplies all the numbers.
+MEDIAN|number1, [number2], …|The middle value.
+LARGE|array, k|The k-th largest value.
+SMALL|array, k|The k-th smallest value.
+RANK|number, ref, [order]|Position of a number in a list. order 0 = biggest is 1st, 1 = smallest is 1st.
+RANK.EQ|number, ref, [order]|Same as RANK.
+SUMPRODUCT|array1, [array2], …|Multiplies matching items and adds the results.
+IF|logical_test, value_if_true, [value_if_false]|One result if the test is TRUE, another if FALSE.
+AND|logical1, [logical2], …|TRUE only if every test is TRUE.
+OR|logical1, [logical2], …|TRUE if at least one test is TRUE.
+NOT|logical|Flips TRUE to FALSE and FALSE to TRUE.
+IFS|test1, value1, [test2, value2], …|Returns the value for the first test that is TRUE.
+SWITCH|expression, value1, result1, …, [default]|Compares one value against a list of options.
+IFERROR|value, value_if_error|Shows a fallback instead of an error.
+IFNA|value, value_if_na|Shows a fallback only for #N/A.
+ISNUMBER|value|TRUE if the value is a number.
+ISTEXT|value|TRUE if the value is text.
+ISBLANK|value|TRUE if the cell is empty.
+ISERROR|value|TRUE if the value is any error.
+COUNTIF|range, criteria|Counts cells that meet one condition.
+SUMIF|range, criteria, [sum_range]|Adds cells that meet one condition.
+AVERAGEIF|range, criteria, [average_range]|Averages cells that meet one condition.
+COUNTIFS|criteria_range1, criteria1, [criteria_range2, criteria2], …|Counts rows that meet all conditions.
+SUMIFS|sum_range, criteria_range1, criteria1, …|Adds cells whose rows meet all conditions.
+AVERAGEIFS|average_range, criteria_range1, criteria1, …|Averages cells whose rows meet all conditions.
+MAXIFS|max_range, criteria_range1, criteria1, …|Largest value among rows that meet all conditions.
+MINIFS|min_range, criteria_range1, criteria1, …|Smallest value among rows that meet all conditions.
+VLOOKUP|lookup_value, table_array, col_index_num, [range_lookup]|Finds a value in the first column and returns a value from the same row.
+HLOOKUP|lookup_value, table_array, row_index_num, [range_lookup]|Finds a value in the first row and returns a value from the same column.
+INDEX|array, row_num, [column_num]|The value at a given row and column of a range.
+MATCH|lookup_value, lookup_array, [match_type]|The position of a value in a list.
+XLOOKUP|lookup_value, lookup_array, return_array, [if_not_found], [match_mode], [search_mode]|Modern lookup: search one range, return from another.
+CHOOSE|index_num, value1, [value2], …|Picks a value from a list by its number.
+LEFT|text, [num_chars]|Characters from the start of text.
+RIGHT|text, [num_chars]|Characters from the end of text.
+MID|text, start_num, num_chars|Characters from the middle of text.
+LEN|text|Number of characters (spaces count).
+UPPER|text|CONVERTS TO CAPITALS.
+LOWER|text|converts to small letters.
+PROPER|text|Capitalises The First Letter Of Each Word.
+TRIM|text|Removes extra spaces.
+CONCAT|text1, [text2], …|Joins text together.
+CONCATENATE|text1, [text2], …|Older version of CONCAT.
+TEXTJOIN|delimiter, ignore_empty, text1, …|Joins text with a separator between items.
+FIND|find_text, within_text, [start_num]|Position of text inside text (case-sensitive).
+SEARCH|find_text, within_text, [start_num]|Position of text inside text (not case-sensitive, allows * and ?).
+SUBSTITUTE|text, old_text, new_text, [instance_num]|Replaces old text with new text.
+REPLACE|old_text, start_num, num_chars, new_text|Replaces characters at a position.
+TEXT|value, format_text|Formats a number or date as text, e.g. "0.00" or "dd-mmm-yyyy".
+VALUE|text|Turns number-looking text into a number.
+EXACT|text1, text2|TRUE if two texts match exactly (case-sensitive).
+REPT|text, number_times|Repeats text.
+TODAY||Today's date. Updates every day.
+NOW||Today's date and the current time.
+DATE|year, month, day|Builds a date from year, month and day.
+YEAR|serial_number|The year of a date.
+MONTH|serial_number|The month (1–12) of a date.
+DAY|serial_number|The day of the month (1–31).
+WEEKDAY|serial_number, [return_type]|Day of the week as a number (type 1: Sun=1, type 2: Mon=1).
+DATEDIF|start_date, end_date, unit|Difference between dates in "Y", "M", "D", "YM", "MD" or "YD".
+EDATE|start_date, months|Same day, a number of months later or earlier.
+EOMONTH|start_date, months|Last day of the month, months later or earlier.
+DAYS|end_date, start_date|Days between two dates.
+NETWORKDAYS|start_date, end_date, [holidays]|Working days (Mon–Fri) between two dates, minus holidays.`.split('\n').map(l=>{const[n,s,d]=l.split('|');return{n,sig:n+'('+s+')',args:s?s.split(', '):[],d};});
+return{Sheet,parse,addr,parseAddr,colToNum,numToCol,display,shiftFormula,normalize,isErr,isRng,FN,INFO,toSerial,parseLiteral,toStr};
+})();
+
+</script>
+<script>const D={
+STU:[['Name','Maths','Science','English'],['Aarav',78,85,69],['Diya',92,88,95],['Kabir',45,52,61],['Meera',66,74,80],['Rohan',88,59,72],['Sana',34,48,55],['Vikram',71,90,64],['Zoya',95,97,91]],
+SALES:[['Date','Rep','Region','Product','Units','Price'],
+['2024-01-05','Anil','North','Laptop',3,55000],['2024-01-09','Bela','South','Mouse',25,450],['2024-01-14','Chirag','East','Keyboard',12,1200],['2024-01-20','Anil','North','Mouse',30,450],
+['2024-02-02','Divya','West','Laptop',2,55000],['2024-02-11','Bela','South','Monitor',5,9500],['2024-02-17','Chirag','East','Laptop',4,55000],['2024-02-25','Divya','West','Keyboard',18,1200],
+['2024-03-03','Anil','North','Monitor',6,9500],['2024-03-12','Bela','South','Keyboard',9,1200],['2024-03-19','Chirag','East','Mouse',40,450],['2024-03-28','Divya','West','Monitor',3,9500]],
+EMP:[['ID','Name','Dept','City','Salary','Joined'],
+['E101','Priya Sharma','Sales','Mumbai',42000,'2019-04-15'],['E102','Rahul Verma','IT','Pune',65000,'2017-08-01'],['E103','Anjali Nair','HR','Kochi',38000,'2021-01-11'],['E104','Suresh Iyer','IT','Chennai',72000,'2015-06-20'],
+['E105','Neha Gupta','Finance','Delhi',55000,'2020-09-07'],['E106','Arjun Reddy','Sales','Hyderabad',47000,'2018-02-26'],['E107','Kavya Joshi','Finance','Mumbai',51000,'2022-11-03'],['E108','Imran Khan','IT','Bengaluru',80000,'2016-03-14']],
+INV:[['Item','Category','Stock','Reorder','Cost'],['Pen','Stationery',120,50,10],['Notebook','Stationery',35,40,45],['Stapler','Office',8,10,150],['Chair','Furniture',4,5,2500],['Desk','Furniture',12,3,6000],['Marker','Stationery',60,30,25],['Printer','Office',2,2,9000],['Paper Ream','Office',18,20,280]]
+};
+const pk=(ds,idx,extra=[])=>ds.map((r,i)=>idx.map(j=>r[j]).concat(i===0?extra:[]));
+const add=(rows,at,cells)=>{const out=rows.map(r=>r.slice());for(const[k,v]of Object.entries(cells)){const a=Engine.parseAddr(k);while(out.length<=a.r)out.push([]);out[a.r][a.c]=v;}return out;};
+const tk=(c,t,s,f,h,m)=>({c,t,s,f,h,m});
+const LEVELS=[];const TOPICS=[];
+const L=(id,name,blurb)=>{const l={id,name,blurb,items:[]};LEVELS.push(l);return l;};
+function lesson(lv,o){o.kind='lesson';lv.items.push({type:'lesson',sheet:o});}
+function topic(lv,o){
+  const base={topic:o.name,syn:o.syn,about:o.about,args:o.args,ex:o.ex};
+  const pr=Object.assign({},base,o.pr,{id:o.id+'-practice',kind:'practice',title:o.name+' · Practice'});
+  const pl=Object.assign({},base,o.pl,{id:o.id+'-practical',kind:'practical',title:o.name+' · Practical'});
+  const it={type:'topic',id:o.id,name:o.name,practice:pr,practical:pl};lv.items.push(it);TOPICS.push(it);
+}
+
+/* ================= LEVEL 1 ================= */
+const L1=L('foundations','Foundations','Cells, typing data, your first formulas, references and errors.');
+lesson(L1,{id:'grid',title:'Meet the grid',
+intro:`<p>A worksheet is a grid. <b>Columns</b> go across and have letters (A, B, C…). <b>Rows</b> go down and have numbers (1, 2, 3…).</p>
+<p>Each box is a <b>cell</b>, named by its column then row: the cell in column B, row 3 is <b>B3</b>. The box on the left of the formula bar (the <b>Name Box</b>) always shows which cell is selected.</p>
+<p>To type: click a cell, type, then press <kbd>Enter</kbd> (moves down) or <kbd>Tab</kbd> (moves right). On a phone, tap a cell, then tap it again or use the formula bar.</p>`,
+data:[],rows:12,cols:7,
+tasks:[tk('A1','Click cell <b>A1</b>, type <code>Hello</code> and press Enter.','Hello'),
+tk('B3','In <b>B3</b> type the number <code>2025</code>.','2025'),
+tk('C5','In <b>C5</b> type <code>Excel</code>.','Excel'),
+{c:'D2',t:'In <b>D2</b> type your own name.',any:true},
+tk('A7','In <b>A7</b> type the decimal number <code>3.5</code>.','3.5'),
+tk('E6','Find the cell in column <b>E</b>, row <b>6</b> and type <code>Found</code>.','Found')]});
+
+lesson(L1,{id:'data-entry',title:'Typing a table: text, numbers, dates, %',
+intro:`<p>Excel understands what you type:</p><ul><li><b>Text</b> lines up on the left.</li><li><b>Numbers</b> line up on the right. Don't type ₹ or commas, just the number.</li><li><b>Dates</b>: type <code>15/06/2024</code> or <code>2024-06-15</code>. Excel turns it into a real date.</li><li><b>Percentages</b>: type <code>10%</code>. Excel stores it as 0.1.</li></ul><p>Tip: a table has one heading row at the top and one record per row.</p>`,
+data:[],rows:10,cols:7,
+tasks:[{c:'A1:E1',t:'Type the headings in <b>A1 to E1</b>: <code>Item</code>, <code>Qty</code>, <code>Price</code>, <code>Bought on</code>, <code>Discount</code>. Use Tab to move right.',s:['Item','Qty','Price','Bought on','Discount']},
+{c:'A2:C2',t:'Row 2: <code>Pen</code>, <code>10</code>, <code>5</code>.',s:['Pen','10','5']},
+{c:'A3:C3',t:'Row 3: <code>Notebook</code>, <code>4</code>, <code>40</code>.',s:['Notebook','4','40']},
+{c:'D2',t:'In <b>D2</b> type the date 15 June 2024 (as <code>15/06/2024</code>).',s:'2024-06-15'},
+{c:'E2',t:'In <b>E2</b> type <code>10%</code>.',s:'10%'}]});
+
+lesson(L1,{id:'arithmetic',title:'Your first formulas: + − × ÷ ^',
+intro:`<p>A <b>formula</b> always starts with <code>=</code>. Use cell addresses instead of numbers, so when the numbers change the answer updates by itself.</p>
+<table class="mini"><tr><td><code>+</code></td><td>add</td><td><code>-</code></td><td>subtract</td></tr><tr><td><code>*</code></td><td>multiply</td><td><code>/</code></td><td>divide</td></tr><tr><td><code>^</code></td><td>power</td><td><code>( )</code></td><td>do this first</td></tr></table>
+<p>Excel follows BODMAS: brackets, then powers, then × and ÷, then + and −. So <code>=2+3*4</code> is 14, but <code>=(2+3)*4</code> is 20.</p><p>Shortcut: type <code>=</code>, then <b>click a cell</b> to put its address into the formula.</p>`,
+data:[['Number A','Number B','Add','Subtract','Multiply','Divide','A squared','(A+B)×2'],[24,6]],
+tasks:[tk('C2','In <b>C2</b> add A2 and B2.','=A2+B2',null,'Type =A2+B2 and press Enter.'),
+tk('D2','In <b>D2</b> subtract B2 from A2.','=A2-B2'),tk('E2','In <b>E2</b> multiply them.','=A2*B2'),
+tk('F2','In <b>F2</b> divide A2 by B2.','=A2/B2'),tk('G2','In <b>G2</b> square A2 with <code>^</code>.','=A2^2'),
+tk('H2','In <b>H2</b> add A and B, <i>then</i> multiply by 2. You need brackets.','=(A2+B2)*2'),
+{c:'A2',t:'Now change <b>A2</b> to <code>50</code>. All your answers update by themselves.',s:'50'}]});
+
+lesson(L1,{id:'relative',title:'Copying formulas & the fill handle',
+intro:`<p>Write a formula once and copy it down. Excel <b>shifts the references</b>: <code>=B2*C2</code> copied one row down becomes <code>=B3*C3</code>. These are called <b>relative references</b>.</p>
+<p>Three ways to copy:</p><ul><li>Drag the small square at the bottom-right corner of the selected cell (the <b>fill handle</b>) down.</li><li>Select the formula cell and the cells below it, then press <kbd>Ctrl</kbd>+<kbd>D</kbd> (Fill Down) or tap <b>Fill ↓</b>.</li><li><kbd>Ctrl</kbd>+<kbd>C</kbd>, then select the targets and press <kbd>Ctrl</kbd>+<kbd>V</kbd>.</li></ul>`,
+data:[['Item','Qty','Price','Total','With delivery'],['Pen',10,5],['Notebook',4,40],['Stapler',1,150],['Marker',6,25],['Folder',12,18],['Glue',3,35]],
+tasks:[tk('D2:D7','In <b>D2</b> multiply Qty by Price, then fill down to D7.','=B2*C2',null,'Write =B2*C2 in D2, select D2:D7, press Ctrl+D.'),
+tk('E2:E7','In <b>E2</b> add ₹20 delivery to the Total, then fill down to E7.','=D2+20'),
+tk('B8','In <b>B8</b> add up all the quantities with <code>+</code> (B2 to B7).','=B2+B3+B4+B5+B6+B7')]});
+
+lesson(L1,{id:'absolute',title:'Absolute references ($)',
+intro:`<p>Sometimes one cell must <b>not</b> move when you copy, like a tax rate. Put <code>$</code> in front of the column and row: <code>$G$1</code>. That's an <b>absolute reference</b>.</p>
+<p><code>=B2*$G$1</code> copied down becomes <code>=B3*$G$1</code>: B moves, G1 stays.</p><p>Tip: while typing a reference, press <kbd>F4</kbd> in real Excel to add the $ signs. Here, type them yourself.</p>`,
+data:[['Item','Price','GST','Price + GST','After discount','GST rate',0.18],['Headphones',1800],['Keyboard',1200],['Mouse',450],['Webcam',2600],['Speaker',3200],['Charger',900]],
+cfmt:{G1:'pct',G3:'pct'},
+tasks:[tk('C2:C7','In <b>C2</b> find GST: Price × the rate in G1. Lock G1 with $, then fill down.','=B2*$G$1',null,'=B2*$G$1','$'),
+tk('D2:D7','In <b>D2</b> add Price and GST, then fill down.','=B2+C2'),
+{c:'F3:G3',t:'In <b>F3</b> type <code>Discount</code> and in <b>G3</b> type <code>5%</code>.',s:['Discount','5%']},
+tk('E2:E7','In <b>E2</b> take 5% off Price + GST: <code>=D2*(1-$G$3)</code>, then fill down.','=D2*(1-$G$3)',null,null,'$')],fmt:{C:'inr',D:'inr',E:'inr',B:'inr'}});
+
+lesson(L1,{id:'mixed-refs',title:'Mixed references: build a times table',
+intro:`<p>A <b>mixed reference</b> locks only one part:</p><ul><li><code>$A2</code> locks the column. It always looks at column A, but the row moves.</li><li><code>B$1</code> locks the row. It always looks at row 1, but the column moves.</li></ul><p>With one formula, <code>=$A2*B$1</code>, you can fill a whole multiplication table.</p>`,
+data:[['×',1,2,3,4,5,6,7,8,9],[1],[2],[3],[4],[5],[6],[7],[8],[9]],
+tasks:[tk('B2:J10','In <b>B2</b> type <code>=$A2*B$1</code>. Fill it right to J2, then fill the whole row down to row 10.','=$A2*B$1',null,'Select B2:J2 and press Ctrl+R, then select B2:J10 and press Ctrl+D.','$')]});
+
+lesson(L1,{id:'percent',title:'Percentages & growth',
+intro:`<p>A percentage is a fraction: 25% = 0.25.</p><ul><li><b>Percent of total</b> = part ÷ total</li><li><b>Growth %</b> = (new − old) ÷ old</li><li><b>Add 10%</b> = value × (1 + 10%)</li></ul><p>Columns E and F here are set to show results as %.</p>`,
+data:[['Product','Last year','This year','Change','Growth %','Share of total','Next year (+10%)'],['Tea',1200,1500],['Coffee',800,760],['Juice',450,630],['Water',2000,2300],['Total',4450,5190]],
+fmt:{E:'pct',F:'pct'},
+tasks:[tk('D2:D6','In <b>D2</b> work out the change: This year − Last year. Fill down to D6.','=C2-B2'),
+tk('E2:E6','In <b>E2</b> work out growth %: Change ÷ Last year. Fill down.','=D2/B2'),
+tk('F2:F5','In <b>F2</b> work out the share of this year\'s total: <code>=C2/$C$6</code>. Fill down to F5.','=C2/$C$6',null,null,'$'),
+tk('G2:G5','In <b>G2</b> add 10% to This year: <code>=C2*(1+10%)</code>. Fill down.','=C2*(1+10%)')]});
+
+lesson(L1,{id:'errors',title:'Reading & fixing errors',
+intro:`<p>Errors tell you what went wrong:</p><table class="mini"><tr><td><code>#DIV/0!</code></td><td>dividing by zero or an empty cell</td></tr><tr><td><code>#NAME?</code></td><td>misspelt function, or text without "quotes"</td></tr><tr><td><code>#VALUE!</code></td><td>doing maths on text</td></tr><tr><td><code>#REF!</code></td><td>a reference that no longer exists</td></tr><tr><td><code>#N/A</code></td><td>a lookup found nothing</td></tr></table><p>Click an error cell: the bar under the formula bar explains it.</p>`,
+data:[['Apples','Oranges','Per box'],[12,20,'=A5/C3'],[18,'twenty',0],[30,15],['=A2+A3+A4+Z','=B2+B3+B4']],
+tasks:[tk('A5','<b>A5</b> shows #NAME?. Fix it so it adds A2, A3 and A4.','=A2+A3+A4'),
+tk('B3','<b>B5</b> shows #VALUE! because B3 holds text. Type the number <code>20</code> in B3.','20'),
+tk('B5','Check that <b>B5</b> now shows the total of B2:B4.','=B2+B3+B4'),
+tk('C3','<b>C2</b> divides by C3, which is 0. Change C3 to <code>6</code>.','6'),
+tk('C2','<b>C2</b> should now show apples per box (A5 ÷ C3).','=A5/C3')]});
+
+/* ================= LEVEL 2: MATH & STATS ================= */
+const L2=L('math','Essential maths & statistics','Totals, averages, highest and lowest values, counting, rounding, ranking.');
+topic(L2,{id:'sum',name:'SUM',syn:'SUM(number1, [number2], …)',
+about:'Adds numbers. You can give it single cells, whole ranges like <code>B2:B9</code>, or several of each, separated by commas.',
+args:[['number1','a cell, range or number to add'],['number2…','optional: more cells or ranges']],ex:'=SUM(B2:B9) adds everything from B2 down to B9.',
+pr:{data:add(pk(D.STU,[0,1,2,3],['Total']),0,{A10:'Class total'}),
+tasks:[tk('E2:E9','In <b>E2</b> add Aarav\'s three marks with SUM, then fill down to E9.','=SUM(B2:D2)','SUM'),
+tk('B10','In <b>B10</b> total all the Maths marks.','=SUM(B2:B9)','SUM'),
+tk('C10:D10','Fill B10 right to get the Science and English totals.','=SUM(C2:C9)','SUM'),
+tk('E10','In <b>E10</b> get the grand total of the whole marks block B2:D9 with one SUM.','=SUM(B2:D9)','SUM')]},
+pl:{story:'You are tracking a family\'s household spending for the first quarter (Jan–Mar). Income is ₹30,000 a month.',
+data:[['Expense','Jan','Feb','Mar','Quarter total'],['Rent',15000,15000,15000],['Groceries',6200,5850,6400],['Electricity',1850,2100,2600],['Internet',799,799,799],['Transport',2400,2150,2800],['Eating out',3100,2600,3500],['Monthly total'],[],['Income',30000,30000,30000],['Savings']],fmt:{B:'inr',C:'inr',D:'inr',E:'inr'},
+tasks:[tk('E2:E7','In <b>E2</b> find the quarter total for Rent, then fill down to E7.','=SUM(B2:D2)','SUM'),
+tk('B8:D8','In <b>B8</b> find January\'s total spending, then fill right to D8.','=SUM(B2:B7)','SUM'),
+tk('E8','In <b>E8</b> find the total spent in the whole quarter.','=SUM(B2:D7)','SUM'),
+tk('B11:D11','In <b>B11</b> work out savings: Income − Monthly total. Fill right.','=B10-B8')]}});
+
+topic(L2,{id:'average',name:'AVERAGE',syn:'AVERAGE(number1, [number2], …)',
+about:'Finds the mean: adds the numbers and divides by how many there are. <b>Empty cells are skipped</b>, but cells containing 0 are counted.',
+args:[['number1','cells or ranges to average']],ex:'=AVERAGE(B2:D2) is the average of three marks.',
+pr:{data:add(pk(D.STU,[0,1,2,3],['Average']),0,{A10:'Class average'}),
+tasks:[tk('E2:E9','In <b>E2</b> find Aarav\'s average mark, then fill down to E9.','=AVERAGE(B2:D2)','AVERAGE'),
+tk('B10:D10','In <b>B10</b> find the class average for Maths, then fill right to D10.','=AVERAGE(B2:B9)','AVERAGE'),
+tk('E10','In <b>E10</b> find the average of every mark in B2:D9.','=AVERAGE(B2:D9)','AVERAGE')]},
+pl:{story:'A tea stall records cups sold each day for two weeks. On Sunday of week 2 the stall was closed, so that cell is empty. Watch how AVERAGE treats it.',
+data:[['Day','Week 1','Week 2','Avg per day','','Overall average'],['Mon',142,150],['Tue',128,135],['Wed',136,149],['Thu',151,160],['Fri',170,182],['Sat',205,214],['Sun',188],['Weekly avg']],
+tasks:[tk('D2:D8','In <b>D2</b> average Monday across both weeks, then fill down to D8. Sunday averages just one number.','=AVERAGE(B2:C2)','AVERAGE'),
+tk('B9:C9','In <b>B9</b> find the average cups per day in week 1, then fill right.','=AVERAGE(B2:B8)','AVERAGE'),
+tk('F2','In <b>F2</b> find the average of all days in B2:C8.','=AVERAGE(B2:C8)','AVERAGE')]}});
+
+topic(L2,{id:'minmax',name:'MIN & MAX',syn:'MIN(number1, …)   MAX(number1, …)',
+about:'<code>MAX</code> returns the largest number and <code>MIN</code> the smallest. Text and empty cells are ignored.',
+args:[['number1','cells or ranges to check']],ex:'=MAX(B2:B9) is the top Maths score.',
+pr:{data:add(pk(D.STU,[0,1,2,3],['Best score','Gap']),0,{A10:'Highest',A11:'Lowest'}),
+tasks:[tk('B10:D10','In <b>B10</b> find the highest Maths mark, then fill right to D10.','=MAX(B2:B9)','MAX'),
+tk('B11:D11','In <b>B11</b> find the lowest Maths mark, then fill right.','=MIN(B2:B9)','MIN'),
+tk('E2:E9','In <b>E2</b> find each student\'s best subject score, then fill down.','=MAX(B2:D2)','MAX'),
+tk('F2:F9','In <b>F2</b> find the gap between best and worst: MAX − MIN of B2:D2. Fill down.','=MAX(B2:D2)-MIN(B2:D2)',['MAX','MIN'])]},
+pl:{story:'A weather station logged the temperature (°C) three times a day for a week.',
+data:[['Day','Morning','Afternoon','Night','Daily high','Daily low','','Week summary'],['Mon',24,33,27],['Tue',23,34,26],['Wed',25,35,28],['Thu',22,31,25],['Fri',21,30,24],['Sat',23,32,26],['Sun',24,36,29],[],['','','','','','','Hottest reading'],['','','','','','','Coldest reading'],['','','','','','','Biggest swing']],
+tasks:[tk('E2:E8','In <b>E2</b> find Monday\'s high, then fill down.','=MAX(B2:D2)','MAX'),
+tk('F2:F8','In <b>F2</b> find Monday\'s low, then fill down.','=MIN(B2:D2)','MIN'),
+tk('H10','In <b>H10</b> find the hottest reading of the week (B2:D8).','=MAX(B2:D8)','MAX'),
+tk('H11','In <b>H11</b> find the coldest reading of the week.','=MIN(B2:D8)','MIN'),
+tk('H12','In <b>H12</b> subtract the coldest from the hottest.','=H10-H11')]}});
+
+const TESTS=[['Student','Test 1','Test 2','Test 3'],['Aarav',78,'Absent',81],['Diya',92,88,95],['Kabir','',52,'Absent'],['Meera',66,74,''],['Rohan','Absent',59,72],['Sana',34,'',55]];
+topic(L2,{id:'count',name:'COUNT & COUNTA',syn:'COUNT(value1, …)   COUNTA(value1, …)',
+about:'<code>COUNT</code> counts cells that hold <b>numbers</b>. <code>COUNTA</code> counts cells that are <b>not empty</b>: numbers, text, anything.',
+args:[['value1','cells or ranges to count']],ex:'=COUNT(B2:B7) counts how many students have a numeric mark.',
+pr:{data:add(TESTS,0,{E1:'Tests taken',A9:'Marks recorded (COUNT)',A10:'Entries filled (COUNTA)',A12:'Number of students'}),
+tasks:[tk('B9:D9','In <b>B9</b> count the numeric marks in Test 1, then fill right.','=COUNT(B2:B7)','COUNT'),
+tk('B10:D10','In <b>B10</b> count all filled entries (marks and "Absent") in Test 1, then fill right.','=COUNTA(B2:B7)','COUNTA'),
+tk('E2:E7','In <b>E2</b> count how many tests each student took (numbers only). Fill down.','=COUNT(B2:D2)','COUNT'),
+tk('B12','In <b>B12</b> count the students using their names.','=COUNTA(A2:A7)','COUNTA')]},
+pl:{story:'You are organising a party. The RSVP column fills in as people reply; Guests is filled only when they say how many are coming.',
+data:[['Name','Phone','RSVP','Guests','','Summary'],['Ritu','98200 11223','Yes',2],['Manav','98190 22334','No',0],['Ishita','99870 33445'],['Farhan','98330 44556','Yes',3],['Gauri','97690 55667','Yes',1],['Harsh','98920 66778'],['Lata','99200 77889','No',0],['Nikhil','98670 88990','Yes',4],['Pooja','98210 99001'],['Kunal','99300 10112','Yes',2]],
+tasks:[tk('G2','In <b>F2</b> type <code>Invited</code>, and in <b>G2</b> count everyone on the list.','=COUNTA(A2:A11)','COUNTA'),
+tk('G3','<b>G3</b>: count how many have replied (C2:C11).','=COUNTA(C2:C11)','COUNTA'),
+tk('G4','<b>G4</b>: count how many guest numbers have been given (D2:D11).','=COUNT(D2:D11)','COUNT'),
+tk('G5','<b>G5</b>: how many still need to reply? Invited − Replied.','=G2-G3')]}});
+
+topic(L2,{id:'countblank',name:'COUNTBLANK',syn:'COUNTBLANK(range)',
+about:'Counts the <b>empty</b> cells in a range. Good for spotting missing data.',
+args:[['range','the cells to check']],ex:'=COUNTBLANK(B2:B7) counts missing Test 1 marks.',
+pr:{data:add(TESTS,0,{E1:'Missing',A9:'Blanks per test'}),
+tasks:[tk('B9:D9','In <b>B9</b> count the empty cells in Test 1, then fill right.','=COUNTBLANK(B2:B7)','COUNTBLANK'),
+tk('E2:E7','In <b>E2</b> count how many tests each student has no entry for. Fill down.','=COUNTBLANK(B2:D2)','COUNTBLANK'),
+tk('B11','In <b>B11</b> count every empty cell in B2:D7.','=COUNTBLANK(B2:D7)','COUNTBLANK')]},
+pl:{story:'An online admission form was submitted by 8 applicants, but some skipped fields. Find out what\'s missing before calling them.',
+data:[['Applicant','Email','Phone','City','Age','Missing fields'],['Asha','asha@mail.com','98201 11111','Pune',19],['Bilal','','98202 22222','Delhi',''],['Chitra','chitra@mail.com','','Mumbai',20],['Dev','dev@mail.com','98204 44444','',18],['Esha','','','Kolkata',21],['Faiz','faiz@mail.com','98206 66666','Chennai',19],['Gopal','gopal@mail.com','98207 77777','',''],['Hema','hema@mail.com','98208 88888','Jaipur',22],[],['Blank per column']],
+tasks:[tk('F2:F9','In <b>F2</b> count Asha\'s missing fields (B2:E2), then fill down.','=COUNTBLANK(B2:E2)','COUNTBLANK'),
+tk('B11:E11','In <b>B11</b> count blanks in the Email column, then fill right to E11.','=COUNTBLANK(B2:B9)','COUNTBLANK'),
+tk('F11','In <b>F11</b> count all missing fields on the form.','=COUNTBLANK(B2:E9)','COUNTBLANK')]}});
+
+topic(L2,{id:'round',name:'ROUND, ROUNDUP, ROUNDDOWN',syn:'ROUND(number, num_digits)',
+about:'<code>ROUND</code> rounds normally (5 and up goes up). <code>ROUNDUP</code> always goes away from zero, <code>ROUNDDOWN</code> always cuts digits off. <b>num_digits</b>: 2 = two decimals, 0 = whole number, −2 = nearest hundred.',
+args:[['number','the value to round'],['num_digits','how many decimal places']],ex:'=ROUND(3.14159,2) gives 3.14',
+pr:{data:[['Value','ROUND 2dp','ROUNDUP 0dp','ROUNDDOWN 1dp','ROUND to 100s'],[3.14159],[2.71828],[127.456],[1234.5678],[-8.765],[0.5]],
+tasks:[tk('B2:B7','In <b>B2</b> round A2 to 2 decimals, then fill down.','=ROUND(A2,2)','ROUND'),
+tk('C2:C7','In <b>C2</b> round A2 <i>up</i> to a whole number, then fill down.','=ROUNDUP(A2,0)','ROUNDUP'),
+tk('D2:D7','In <b>D2</b> round A2 <i>down</i> to 1 decimal, then fill down.','=ROUNDDOWN(A2,1)','ROUNDDOWN'),
+tk('E2:E7','In <b>E2</b> round A2 to the nearest hundred (num_digits −2), then fill down.','=ROUND(A2,-2)','ROUND')]},
+pl:{story:'Three friends had dinner. Work out the bill with 5% GST and how much each person pays, rounded up to the next rupee.',
+data:[['Item','Price'],['Paneer tikka',320],['Dal makhani',280],['Butter naan ×4',240],['Biryani',360],['Lassi ×3',255],['Gulab jamun',150],['Subtotal'],['GST 5%'],['Total'],['People',3],['Each pays'],['Total rounded down to ₹10']],
+tasks:[tk('B8','In <b>B8</b> add up the items.','=SUM(B2:B7)','SUM'),
+tk('B9','In <b>B9</b> calculate 5% GST on the subtotal, rounded to 2 decimals.','=ROUND(B8*5%,2)','ROUND'),
+tk('B10','In <b>B10</b> add Subtotal and GST.','=B8+B9'),
+tk('B12','In <b>B12</b> split the total between the people, rounded <i>up</i> to a whole rupee.','=ROUNDUP(B10/B11,0)','ROUNDUP'),
+tk('B13','In <b>B13</b> round the total <i>down</i> to the nearest ₹10 (num_digits −1).','=ROUNDDOWN(B10,-1)','ROUNDDOWN')]}});
+
+topic(L2,{id:'largesmall',name:'LARGE & SMALL',syn:'LARGE(array, k)   SMALL(array, k)',
+about:'<code>LARGE(range,1)</code> is the biggest value, <code>LARGE(range,2)</code> the 2nd biggest, and so on. <code>SMALL</code> works from the bottom.',
+args:[['array','the range of numbers'],['k','which position: 1, 2, 3…']],ex:'=LARGE(B2:B9,2) is the second-highest Maths mark.',
+pr:{data:add(pk(D.STU,[0,1,2,3]),0,{F1:'Position',G1:'Top Maths',H1:'Lowest Science',F2:1,F3:2,F4:3}),
+tasks:[tk('G2:G4','In <b>G2</b> find the 1st largest Maths mark using position F2: <code>=LARGE($B$2:$B$9,F2)</code>. Fill down.','=LARGE($B$2:$B$9,F2)','LARGE',null,'$'),
+tk('H2:H4','In <b>H2</b> find the smallest Science marks the same way with SMALL. Fill down.','=SMALL($C$2:$C$9,F2)','SMALL',null,'$'),
+tk('G6','In <b>G6</b> find the 2nd highest English mark.','=LARGE(D2:D9,2)','LARGE')]},
+pl:{story:'A sales team closed these deals this month. The manager wants the top 3, the 2 smallest, and the average of the top 3.',
+data:[['Rep','Deal value','','Rank','Top deals','Smallest deals'],['Anil',185000,'',1],['Bela',92000,'',2],['Chirag',240000,'',3],['Divya',61000],['Esha',310000],['Farid',128000],['Gita',47000],['Hari',205000],[],['','','','Avg of top 3']],fmt:{B:'inr',E:'inr',F:'inr'},
+tasks:[tk('E2:E4','In <b>E2</b> list the top deals using the rank in D2, then fill down.','=LARGE($B$2:$B$9,D2)','LARGE',null,'$'),
+tk('F2:F3','In <b>F2</b> list the 2 smallest deals, then fill down to F3.','=SMALL($B$2:$B$9,D2)','SMALL',null,'$'),
+tk('E10','In <b>E10</b> average the top 3 deals.','=AVERAGE(E2:E4)','AVERAGE')]}});
+
+topic(L2,{id:'rank',name:'RANK',syn:'RANK(number, ref, [order])',
+about:'Gives a number\'s position in a list. order <code>0</code> (or left out): biggest = 1. order <code>1</code>: smallest = 1. Lock the list with $ so it doesn\'t move when you fill.',
+args:[['number','the value to rank'],['ref','the whole list, e.g. $E$2:$E$9'],['order','0 = high to low, 1 = low to high']],ex:'=RANK(E2,$E$2:$E$9) ranks a total among all totals.',
+pr:{data:[['Name','Maths','Science','English','Total','Rank','Maths rank (low→high)'],['Aarav',78,85,69,232],['Diya',92,88,95,275],['Kabir',45,52,61,158],['Meera',66,74,80,220],['Rohan',88,59,72,219],['Sana',34,48,55,137],['Vikram',71,90,64,225],['Zoya',95,97,91,283]],
+tasks:[tk('F2:F9','In <b>F2</b> rank each total (highest = 1). Lock the list with $, then fill down.','=RANK(E2,$E$2:$E$9)','RANK',null,'$'),
+tk('G2:G9','In <b>G2</b> rank Maths from lowest to highest (order 1), then fill down.','=RANK(B2,$B$2:$B$9,1)','RANK',null,'$')]},
+pl:{story:'Results of a 10 km charity run: finish time in minutes, and money each runner raised.',
+data:[['Runner','Time (min)','Raised (₹)','Race position','Fundraising rank'],['Aditi',52,15000],['Bhavesh',47,8000],['Charu',58,22000],['Dhruv',44,5000],['Elina',61,30000],['Gaurav',49,12000],['Hina',55,9500],['Jai',50,18000]],
+tasks:[tk('D2:D9','In <b>D2</b> give each runner a race position: fastest time = 1. Fill down.','=RANK(B2,$B$2:$B$9,1)','RANK',null,'$'),
+tk('E2:E9','In <b>E2</b> rank fundraising: most money = 1. Fill down.','=RANK(C2,$C$2:$C$9)','RANK',null,'$')]}});
+
+topic(L2,{id:'sumproduct',name:'SUMPRODUCT',syn:'SUMPRODUCT(array1, [array2], …)',
+about:'Multiplies matching items in ranges of the same size, then adds the results. Same as a helper column of <code>=C2*E2</code> plus a SUM, but in one cell. Conditions like <code>(B2:B9="Office")</code> count as 1 or 0, so you can filter too.',
+args:[['array1, array2','ranges of the same size']],ex:'=SUMPRODUCT(C2:C9,E2:E9) gives total stock value.',
+pr:{data:add(pk(D.INV,[0,1,2,3,4],['Value']),0,{H1:'Results',G2:'Total value (SUMPRODUCT)',G3:'Total value (SUM of F)',G4:'Office items value'}),
+tasks:[tk('F2:F9','In <b>F2</b> find each item\'s value: Stock × Cost. Fill down.','=C2*E2'),
+tk('H2','In <b>H2</b> find the total value in one go with SUMPRODUCT of Stock and Cost.','=SUMPRODUCT(C2:C9,E2:E9)','SUMPRODUCT'),
+tk('H3','In <b>H3</b> SUM column F. It should match H2.','=SUM(F2:F9)','SUM'),
+tk('H4','In <b>H4</b> find the value of Office items only: <code>=SUMPRODUCT((B2:B9="Office")*C2:C9*E2:E9)</code>.','=SUMPRODUCT((B2:B9="Office")*C2:C9*E2:E9)','SUMPRODUCT')]},
+pl:{story:'A teacher grades with weights: Assignments 20%, Midterm 30%, Final exam 50%. The weights are in row 2.',
+data:[['Student','Assignments','Midterm','Final','Weighted score'],['Weight',0.2,0.3,0.5],['Aarav',85,72,78],['Diya',92,95,90],['Kabir',60,48,55],['Meera',78,81,70],['Rohan',88,64,73],['Sana',55,42,50]],
+cfmt:{B2:'pct',C2:'pct',D2:'pct',E2:'pct'},
+tasks:[tk('E2','In <b>E2</b> check the weights add up to 100%.','=SUM(B2:D2)','SUM'),
+tk('E3:E8','In <b>E3</b> find the weighted score: <code>=SUMPRODUCT(B3:D3,$B$2:$D$2)</code>. Fill down.','=SUMPRODUCT(B3:D3,$B$2:$D$2)','SUMPRODUCT',null,'$')]}});
+
+/* ================= LEVEL 3: LOGIC ================= */
+const L3=L('logic','Logic & decisions','Make the sheet decide: IF, AND, OR, NOT, IFS and IFERROR.');
+topic(L3,{id:'if',name:'IF',syn:'IF(logical_test, value_if_true, [value_if_false])',
+about:'Checks a condition and returns one result if it is TRUE and another if it is FALSE. Compare with <code>= &lt;&gt; &gt; &lt; &gt;= &lt;=</code>. Text results go inside "quotes".',
+args:[['logical_test','a comparison such as B2>=40'],['value_if_true','result when TRUE'],['value_if_false','result when FALSE']],ex:'=IF(B2>=40,"Pass","Fail")',
+pr:{data:pk(D.STU,[0,1],['Result','Distinction?','Bonus marks']),
+tasks:[tk('C2:C9','In <b>C2</b> show "Pass" if Maths ≥ 40, otherwise "Fail". Fill down.','=IF(B2>=40,"Pass","Fail")','IF'),
+tk('D2:D9','In <b>D2</b> show "Yes" if Maths ≥ 75, otherwise "No". Fill down.','=IF(B2>=75,"Yes","No")','IF'),
+tk('E2:E9','In <b>E2</b> give 5 bonus marks if Maths is below 50, otherwise 0. Fill down.','=IF(B2<50,5,0)','IF')]},
+pl:{story:'An online shop gives free shipping on orders of ₹499 or more. Smaller orders pay ₹49. Orders of ₹1000+ are tagged "Big".',
+data:[['Order','Customer','Amount','Shipping','To pay','Order type'],['#1001','Ravi',350],['#1002','Simran',1299],['#1003','Tara',499],['#1004','Uday',120],['#1005','Vani',780],['#1006','Wasim',2450],['#1007','Yash',498],['#1008','Zara',1000]],fmt:{C:'inr',D:'inr',E:'inr'},
+tasks:[tk('D2:D9','In <b>D2</b> shipping is 0 if Amount ≥ 499, otherwise 49. Fill down.','=IF(C2>=499,0,49)','IF'),
+tk('E2:E9','In <b>E2</b> add Amount and Shipping. Fill down.','=C2+D2'),
+tk('F2:F9','In <b>F2</b> show "Big" if Amount ≥ 1000, otherwise "Regular". Fill down.','=IF(C2>=1000,"Big","Regular")','IF')]}});
+
+topic(L3,{id:'nestedif',name:'Nested IF',syn:'IF(test1, result1, IF(test2, result2, result3))',
+about:'Put an IF inside another IF to choose between more than two results. Excel checks the tests in order and stops at the first TRUE one, so put the <b>strictest test first</b>.',
+args:[['test1','checked first'],['IF(…)','the next check if test1 is FALSE']],ex:'=IF(B2>=90,"A",IF(B2>=75,"B","C"))',
+pr:{data:pk(D.STU,[0,1],['Grade','Level']),
+tasks:[tk('C2:C9','In <b>C2</b> grade Maths: ≥90 "A", ≥75 "B", ≥50 "C", else "D". Fill down.','=IF(B2>=90,"A",IF(B2>=75,"B",IF(B2>=50,"C","D")))','IF','Start with =IF(B2>=90,"A",IF(B2>=75,"B",…'),
+tk('D2:D9','In <b>D2</b> show "High" for ≥80, "Medium" for ≥50, else "Low". Fill down.','=IF(B2>=80,"High",IF(B2>=50,"Medium","Low"))','IF')]},
+pl:{story:'A simplified electricity bill: up to 100 units costs ₹3/unit, up to 200 units costs ₹5/unit, above 200 costs ₹7/unit (the whole bill at that rate).',
+data:[['House','Units','Bill','Usage'],['A-101',85],['A-102',140],['A-103',200],['A-104',265],['B-201',100],['B-202',320],['B-203',55],['B-204',180]],fmt:{C:'inr'},
+tasks:[tk('C2:C9','In <b>C2</b> calculate the bill with a nested IF. Fill down.','=IF(B2<=100,B2*3,IF(B2<=200,B2*5,B2*7))','IF'),
+tk('D2:D9','In <b>D2</b> label usage: over 300 "Heavy", over 150 "Moderate", else "Light". Fill down.','=IF(B2>300,"Heavy",IF(B2>150,"Moderate","Light"))','IF')]}});
+
+topic(L3,{id:'and',name:'AND',syn:'AND(logical1, [logical2], …)',
+about:'TRUE only when <b>every</b> condition is TRUE. Usually used inside IF: <code>=IF(AND(…),"Yes","No")</code>.',
+args:[['logical1, logical2…','conditions to test']],ex:'=AND(B2>=70,C2>=70)',
+pr:{data:pk(D.STU,[0,1,2,3],['Scholarship?','Status']),
+tasks:[tk('E2:E9','In <b>E2</b> return TRUE if Maths ≥ 70 AND Science ≥ 70. Fill down.','=AND(B2>=70,C2>=70)','AND'),
+tk('F2:F9','In <b>F2</b> show "All clear" if all three marks are ≥ 60, otherwise "Needs work". Fill down.','=IF(AND(B2>=60,C2>=60,D2>=60),"All clear","Needs work")',['IF','AND'])]},
+pl:{story:'A bank approves a personal loan only if the applicant is 21–60 years old, earns at least ₹25,000 a month AND has a credit score of 700+.',
+data:[['Applicant','Age','Income','Credit score','Eligible?','Decision'],['Arnav',28,42000,745],['Bhumi',19,30000,720],['Cyrus',45,24000,780],['Damini',33,56000,690],['Eshan',61,90000,810],['Fatima',38,31000,702],['Girish',24,25000,700],['Heena',52,78000,655]],fmt:{C:'inr'},
+tasks:[tk('E2:E9','In <b>E2</b> test all four conditions with AND. Fill down.','=AND(B2>=21,B2<=60,C2>=25000,D2>=700)','AND'),
+tk('F2:F9','In <b>F2</b> show "Approve" if E2 is TRUE, otherwise "Reject". Fill down.','=IF(E2,"Approve","Reject")','IF')]}});
+
+topic(L3,{id:'or',name:'OR',syn:'OR(logical1, [logical2], …)',
+about:'TRUE when <b>at least one</b> condition is TRUE. FALSE only if all of them are FALSE.',
+args:[['logical1, logical2…','conditions to test']],ex:'=OR(B2<50,C2<50)',
+pr:{data:pk(D.STU,[0,1,2,3],['Remedial?','Star']),
+tasks:[tk('E2:E9','In <b>E2</b> return TRUE if any of the three marks is below 50. Fill down.','=OR(B2<50,C2<50,D2<50)','OR'),
+tk('F2:F9','In <b>F2</b> show "Star" if any mark is 90 or more, otherwise "-". Fill down.','=IF(OR(B2>=90,C2>=90,D2>=90),"Star","-")',['IF','OR'])]},
+pl:{story:'A gym gives 20% off the ₹1,500 monthly fee to members who are 60+, OR are students, OR have been members for 3+ years.',
+data:[['Member','Age','Student?','Years','Discount?','Fee','Base fee',1500],['Kiran',64,'No',1],['Laila',21,'Yes',0],['Mohit',35,'No',4],['Nisha',29,'No',2],['Omkar',19,'Yes',1],['Parul',42,'No',3],['Qadir',58,'No',0],['Rekha',67,'No',5]],fmt:{F:'inr'},
+tasks:[tk('E2:E9','In <b>E2</b> return TRUE if Age ≥ 60 OR Student is "Yes" OR Years ≥ 3. Fill down.','=OR(B2>=60,C2="Yes",D2>=3)','OR'),
+tk('F2:F9','In <b>F2</b> if E2 is TRUE charge 80% of the base fee in H1, otherwise the full fee. Fill down.','=IF(E2,$H$1*0.8,$H$1)','IF',null,'$')]}});
+
+topic(L3,{id:'not',name:'NOT',syn:'NOT(logical)',
+about:'Flips a result: <code>NOT(TRUE)</code> is FALSE and <code>NOT(FALSE)</code> is TRUE. Handy for "is not" checks.',
+args:[['logical','a TRUE/FALSE value or a condition']],ex:'=NOT(C2) where C2 is TRUE gives FALSE',
+pr:{data:[['Invoice','Amount','Paid','Pending?','Action','Small (≤ ₹10,000)?'],['INV-101',4500,'TRUE'],['INV-102',12800,'FALSE'],['INV-103',7600,'FALSE'],['INV-104',25000,'TRUE'],['INV-105',9900,'FALSE'],['INV-106',10000,'TRUE']],fmt:{B:'inr'},
+tasks:[tk('D2:D7','In <b>D2</b> show TRUE if the invoice is NOT paid: <code>=NOT(C2)</code>. Fill down.','=NOT(C2)','NOT'),
+tk('E2:E7','In <b>E2</b> show "Remind" if not paid, otherwise "OK". Use NOT inside IF. Fill down.','=IF(NOT(C2),"Remind","OK")',['IF','NOT']),
+tk('F2:F7','In <b>F2</b> use NOT to test that Amount is not greater than 10000. Fill down.','=NOT(B2>10000)','NOT')]},
+pl:{story:'A library charges ₹2 per day after 14 days, but only for books that are still out (not returned).',
+data:[['Book','Member','Returned?','Days out','Still out?','Fine'],['Wings of Fire','Anu','Yes',20],['Malgudi Days','Bobby','No',9],['The Guide','Chinu','No',21],['Godaan','Deepa','No',15],['Gitanjali','Ekta','Yes',30],['Train to Pakistan','Feroz','No',14],['The White Tiger','Gul','No',28]],fmt:{F:'inr'},
+tasks:[tk('E2:E8','In <b>E2</b> return TRUE if the book is NOT returned: <code>=NOT(C2="Yes")</code>. Fill down.','=NOT(C2="Yes")','NOT'),
+tk('F2:F8','In <b>F2</b> if the book is still out AND Days > 14, fine = (Days − 14) × 2, otherwise 0. Fill down.','=IF(AND(NOT(C2="Yes"),D2>14),(D2-14)*2,0)','IF','Use =IF(AND(E2,D2>14),(D2-14)*2,0) or put NOT inside the AND.')]}});
+
+topic(L3,{id:'ifs',name:'IFS',syn:'IFS(test1, value1, [test2, value2], …)',
+about:'A cleaner way to write many IFs. Pairs of test and result are checked in order; the first TRUE test wins. Add <code>TRUE, "default"</code> at the end to catch everything else.',
+args:[['test1, value1','first check and its result'],['TRUE, value','optional catch-all at the end']],ex:'=IFS(B2>=90,"A",B2>=75,"B",TRUE,"C")',
+pr:{data:pk(D.STU,[0,1,2],['Maths grade','Science label']),
+tasks:[tk('D2:D9','In <b>D2</b> grade Maths with IFS: ≥90 "A", ≥75 "B", ≥50 "C", else "D". Fill down.','=IFS(B2>=90,"A",B2>=75,"B",B2>=50,"C",TRUE,"D")','IFS'),
+tk('E2:E9','In <b>E2</b> label Science: ≥80 "Excellent", ≥60 "Good", ≥40 "Average", else "Poor". Fill down.','=IFS(C2>=80,"Excellent",C2>=60,"Good",C2>=40,"Average",TRUE,"Poor")','IFS')]},
+pl:{story:'A practice tax table (for illustration only, not real tax rules): income up to ₹3 lakh 0%, up to ₹7 lakh 5%, up to ₹10 lakh 10%, up to ₹12 lakh 15%, above that 20%, applied to the whole income.',
+data:[['Employee','Annual income','Rate','Tax'],['Aman',280000],['Bina',540000],['Chetan',700000],['Divya',915000],['Ehsan',1150000],['Farah',1600000]],fmt:{B:'inr',C:'pct',D:'inr'},
+tasks:[tk('C2:C7','In <b>C2</b> find the rate with IFS (type rates as 0%, 5%…). Fill down.','=IFS(B2<=300000,0%,B2<=700000,5%,B2<=1000000,10%,B2<=1200000,15%,TRUE,20%)','IFS'),
+tk('D2:D7','In <b>D2</b> calculate Tax = Income × Rate. Fill down.','=B2*C2')]}});
+
+topic(L3,{id:'iferror',name:'IFERROR',syn:'IFERROR(value, value_if_error)',
+about:'Runs a formula. If it gives <i>any</i> error (#DIV/0!, #N/A, #VALUE!…), show your fallback instead. Wrap it around the formula: <code>=IFERROR(B2/C2,0)</code>.',
+args:[['value','the formula to try'],['value_if_error','what to show instead of an error']],ex:'=IFERROR(B2/C2,"Check qty")',
+pr:{data:[['Item','Total cost','Quantity','Cost per unit','Message'],['Rice',1200,20],['Oil',900,0],['Sugar',450,''],['Tea',600,'five'],['Salt',80,4],['Flour',750,15]],
+tasks:[tk('D2:D7','In <b>D2</b> divide cost by quantity, showing 0 if it errors. Fill down.','=IFERROR(B2/C2,0)','IFERROR'),
+tk('E2:E7','In <b>E2</b> do the same division, but show "Check qty" on errors. Fill down.','=IFERROR(B2/C2,"Check qty")','IFERROR')]},
+pl:{story:'Orders come in with product codes. Some codes are wrong, and VLOOKUP shows #N/A for them. Make the sheet tidy.',
+data:[['Code','Qty','Price','Amount','','','Code','Price'],['P01',3,'','','','','P01',250],['P04',1,'','','','','P02',480],['P09',5,'','','','','P03',99],['P02',2,'','','','','P04',1200],['P07',4,'','','','','P05',35],['P05',10]],fmt:{C:'inr',D:'inr',H:'inr'},
+tasks:[tk('C2:C7','In <b>C2</b> look up the price, showing "Not found" for bad codes: <code>=IFERROR(VLOOKUP(A2,$G$2:$H$6,2,FALSE),"Not found")</code>. Fill down.','=IFERROR(VLOOKUP(A2,$G$2:$H$6,2,FALSE),"Not found")',['IFERROR','VLOOKUP'],null,'$'),
+tk('D2:D7','In <b>D2</b> multiply Qty × Price, showing 0 if that errors. Fill down.','=IFERROR(B2*C2,0)','IFERROR')]}});
+
+/* ================= LEVEL 4: CONDITIONAL ================= */
+const L4=L('conditional','Conditional summaries','Count, add and average only the rows that match: COUNTIF, SUMIF, SUMIFS and more.');
+const CRIT='<p class="tip">Criteria examples: <code>"Anil"</code>, <code>"&gt;10"</code>, <code>"&lt;&gt;North"</code>, <code>"M*"</code> (starts with M), a cell like <code>H6</code>, or <code>"&gt;="&amp;DATE(2024,2,1)</code>.</p>';
+topic(L4,{id:'countif',name:'COUNTIF',syn:'COUNTIF(range, criteria)',
+about:'Counts the cells in a range that meet one condition.'+CRIT,
+args:[['range','where to look'],['criteria','what to match']],ex:'=COUNTIF(B2:B13,"Anil")',
+pr:{data:add(D.SALES,0,{H2:'Orders by Anil',H3:'Laptop orders',H4:'Orders with > 10 units',H5:'Orders not in North'}),fmt:{F:'inr'},
+tasks:[tk('I2','In <b>I2</b> count how many orders Anil made.','=COUNTIF(B2:B13,"Anil")','COUNTIF'),
+tk('I3','In <b>I3</b> count Laptop orders.','=COUNTIF(D2:D13,"Laptop")','COUNTIF'),
+tk('I4','In <b>I4</b> count orders with more than 10 units.','=COUNTIF(E2:E13,">10")','COUNTIF'),
+tk('I5','In <b>I5</b> count orders that are not in the North region.','=COUNTIF(C2:C13,"<>North")','COUNTIF')]},
+pl:{story:'A class attendance register for one week. P = present, A = absent.',
+data:[['Student','Mon','Tue','Wed','Thu','Fri','Sat','Present','Absent'],['Aarav','P','P','A','P','P','P'],['Diya','P','P','P','P','P','P'],['Kabir','A','P','A','P','A','P'],['Meera','P','P','P','A','P','P'],['Rohan','P','A','P','P','P','A'],['Sana','P','P','P','P','P','P'],['Vikram','A','A','P','P','P','P'],['Zoya','P','P','P','P','A','P'],[],['Present']],
+tasks:[tk('H2:H9','In <b>H2</b> count Aarav\'s P\'s, then fill down.','=COUNTIF(B2:G2,"P")','COUNTIF'),
+tk('I2:I9','In <b>I2</b> count Aarav\'s A\'s, then fill down.','=COUNTIF(B2:G2,"A")','COUNTIF'),
+tk('B11:G11','In <b>B11</b> count how many were present on Monday, then fill right to G11.','=COUNTIF(B2:B9,"P")','COUNTIF'),
+tk('H11','In <b>H11</b> count students with full attendance (Present = 6).','=COUNTIF(H2:H9,6)','COUNTIF')]}});
+
+topic(L4,{id:'sumif',name:'SUMIF',syn:'SUMIF(range, criteria, [sum_range])',
+about:'Adds the values in <b>sum_range</b> on the rows where <b>range</b> meets the criteria. If you leave sum_range out, the range itself is added.'+CRIT,
+args:[['range','the cells to test'],['criteria','the condition'],['sum_range','the numbers to add']],ex:'=SUMIF(B2:B13,"Bela",E2:E13)',
+pr:{data:add(D.SALES,0,{H2:'Units sold by Bela',H3:'Laptop units',H4:'Units in big orders (≥20)',H6:'Rep',I6:'Chirag',H7:'Units for that rep'}),fmt:{F:'inr'},
+tasks:[tk('I2','In <b>I2</b> total the units Bela sold.','=SUMIF(B2:B13,"Bela",E2:E13)','SUMIF'),
+tk('I3','In <b>I3</b> total the Laptop units.','=SUMIF(D2:D13,"Laptop",E2:E13)','SUMIF'),
+tk('I4','In <b>I4</b> add the units of orders with 20 or more units (no sum_range needed).','=SUMIF(E2:E13,">=20")','SUMIF'),
+tk('I7','In <b>I7</b> total units for the rep typed in I6. Use I6 as the criteria, then try changing I6.','=SUMIF(B2:B13,I6,E2:E13)','SUMIF')]},
+pl:{story:'Your expense tracker for one month. Build a summary by category.',
+data:[['Date','Description','Category','Amount','','Category','Spent'],['2024-04-01','Rent share','Bills',8000,'','Food'],['2024-04-02','Vegetables','Food',650,'','Travel'],['2024-04-04','Metro card','Travel',500,'','Bills'],['2024-04-06','Dinner out','Food',1200,'','Shopping'],['2024-04-08','Phone bill','Bills',399,'','Total'],['2024-04-10','Shoes','Shopping',2200],['2024-04-13','Groceries','Food',1850],['2024-04-15','Cab','Travel',340],['2024-04-18','Electricity','Bills',1450],['2024-04-21','T-shirt','Shopping',699],['2024-04-24','Snacks','Food',260],['2024-04-28','Train ticket','Travel',1100],[],['','','Spent on items above ₹1000']],fmt:{D:'inr',G:'inr'},
+tasks:[tk('G2:G5','In <b>G2</b> total the Food spending: <code>=SUMIF($C$2:$C$13,F2,$D$2:$D$13)</code>. Fill down to G5.','=SUMIF($C$2:$C$13,F2,$D$2:$D$13)','SUMIF',null,'$'),
+tk('G6','In <b>G6</b> add up the category totals.','=SUM(G2:G5)','SUM'),
+tk('D15','In <b>D15</b> total the items that cost more than ₹1000.','=SUMIF(D2:D13,">1000")','SUMIF')]}});
+
+topic(L4,{id:'averageif',name:'AVERAGEIF',syn:'AVERAGEIF(range, criteria, [average_range])',
+about:'Averages only the values on rows that meet a condition.'+CRIT,
+args:[['range','the cells to test'],['criteria','the condition'],['average_range','the numbers to average']],ex:'=AVERAGEIF(C2:C9,"IT",E2:E9)',
+pr:{data:add(D.EMP,0,{H2:'Avg salary, IT',H3:'Avg salary, Finance',H4:'Avg of salaries above 50,000',H5:'Avg salary, Mumbai'}),fmt:{E:'inr',I:'inr'},
+tasks:[tk('I2','In <b>I2</b> find the average IT salary.','=AVERAGEIF(C2:C9,"IT",E2:E9)','AVERAGEIF'),
+tk('I3','In <b>I3</b> find the average Finance salary.','=AVERAGEIF(C2:C9,"Finance",E2:E9)','AVERAGEIF'),
+tk('I4','In <b>I4</b> average only salaries above 50000.','=AVERAGEIF(E2:E9,">50000")','AVERAGEIF'),
+tk('I5','In <b>I5</b> find the average salary of people in Mumbai.','=AVERAGEIF(D2:D9,"Mumbai",E2:E9)','AVERAGEIF')]},
+pl:{story:'You compare three courier companies by how many days their deliveries took.',
+data:[['Order','Courier','Days','','Courier','Avg days'],['O1','SwiftEx',2,'','SwiftEx'],['O2','QuickShip',4,'','QuickShip'],['O3','ParcelPro',3,'','ParcelPro'],['O4','SwiftEx',1],['O5','QuickShip',5],['O6','ParcelPro',2],['O7','SwiftEx',3],['O8','QuickShip',3],['O9','ParcelPro',4],['O10','SwiftEx',2],['O11','QuickShip',6],['O12','ParcelPro',3]],
+tasks:[tk('F2:F4','In <b>F2</b> average the days for the courier in E2. Lock the ranges with $ and fill down.','=AVERAGEIF($B$2:$B$13,E2,$C$2:$C$13)','AVERAGEIF',null,'$'),
+tk('F6','In <b>E6</b> type <code>Fast orders avg</code>; in <b>F6</b> average the days of deliveries that took 3 days or less.','=AVERAGEIF(C2:C13,"<=3")','AVERAGEIF')]}});
+
+topic(L4,{id:'countifs',name:'COUNTIFS',syn:'COUNTIFS(criteria_range1, criteria1, [criteria_range2, criteria2], …)',
+about:'Counts rows that meet <b>all</b> the conditions. Each condition is a pair: a range and its criteria.'+CRIT,
+args:[['criteria_range1, criteria1','first condition'],['criteria_range2, criteria2','more conditions']],ex:'=COUNTIFS(B2:B13,"Anil",C2:C13,"North")',
+pr:{data:add(D.SALES,0,{H2:'Anil in North',H3:'Laptop orders with ≥ 3 units',H4:'South orders with > 8 units',H5:'Orders in February'}),fmt:{F:'inr'},
+tasks:[tk('I2','In <b>I2</b> count orders by Anil in the North region.','=COUNTIFS(B2:B13,"Anil",C2:C13,"North")','COUNTIFS'),
+tk('I3','In <b>I3</b> count Laptop orders with 3 or more units.','=COUNTIFS(D2:D13,"Laptop",E2:E13,">=3")','COUNTIFS'),
+tk('I4','In <b>I4</b> count South orders with more than 8 units.','=COUNTIFS(C2:C13,"South",E2:E13,">8")','COUNTIFS'),
+tk('I5','In <b>I5</b> count orders dated in February 2024: <code>=COUNTIFS(A2:A13,"&gt;="&amp;DATE(2024,2,1),A2:A13,"&lt;"&amp;DATE(2024,3,1))</code>','=COUNTIFS(A2:A13,">="&DATE(2024,2,1),A2:A13,"<"&DATE(2024,3,1))','COUNTIFS')]},
+pl:{story:'HR wants some quick numbers about the staff.',
+data:add(D.EMP,0,{H2:'IT staff earning > 60,000',H3:'Sales staff in Mumbai',H4:'Joined before 2019',H5:'Earning 45,000–55,000'}),fmt:{E:'inr'},
+tasks:[tk('I2','In <b>I2</b> count IT staff earning more than 60000.','=COUNTIFS(C2:C9,"IT",E2:E9,">60000")','COUNTIFS'),
+tk('I3','In <b>I3</b> count Sales staff based in Mumbai.','=COUNTIFS(C2:C9,"Sales",D2:D9,"Mumbai")','COUNTIFS'),
+tk('I4','In <b>I4</b> count staff who joined before 1 Jan 2019.','=COUNTIFS(F2:F9,"<"&DATE(2019,1,1))','COUNTIFS'),
+tk('I5','In <b>I5</b> count salaries from 45000 to 55000 (both included). Use the Salary column twice.','=COUNTIFS(E2:E9,">=45000",E2:E9,"<=55000")','COUNTIFS')]}});
+
+topic(L4,{id:'sumifs',name:'SUMIFS',syn:'SUMIFS(sum_range, criteria_range1, criteria1, …)',
+about:'Adds numbers on rows that meet <b>all</b> conditions. Careful: unlike SUMIF, the <b>sum_range comes first</b>.'+CRIT,
+args:[['sum_range','the numbers to add'],['criteria_range1, criteria1','first condition'],['…','more pairs']],ex:'=SUMIFS(G2:G13,D2:D13,"Laptop",C2:C13,"East")',
+pr:{data:add(pk(D.SALES,[0,1,2,3,4,5],['Revenue']),0,{I2:'Laptop revenue, East',I3:'Keyboard units by Divya',I4:'Revenue in March'}),fmt:{F:'inr',G:'inr',J:'inr'},cfmt:{J3:'gen'},
+tasks:[tk('G2:G13','In <b>G2</b> calculate Revenue = Units × Price. Fill down.','=E2*F2'),
+tk('J2','In <b>J2</b> total Laptop revenue in the East.','=SUMIFS(G2:G13,D2:D13,"Laptop",C2:C13,"East")','SUMIFS'),
+tk('J3','In <b>J3</b> total Keyboard units sold by Divya.','=SUMIFS(E2:E13,B2:B13,"Divya",D2:D13,"Keyboard")','SUMIFS'),
+tk('J4','In <b>J4</b> total revenue for March 2024 (dates from 1-Mar up to, but not including, 1-Apr).','=SUMIFS(G2:G13,A2:A13,">="&DATE(2024,3,1),A2:A13,"<"&DATE(2024,4,1))','SUMIFS')]},
+pl:{story:'Build a Region × Product summary table of units sold, filled from a single formula. Use mixed references: lock column I for the region and row 1 for the product.',
+data:add(D.SALES,0,{I1:'Units',J1:'Laptop',K1:'Mouse',L1:'Keyboard',M1:'Monitor',I2:'North',I3:'South',I4:'East',I5:'West',I6:'Total'}),fmt:{F:'inr'},
+tasks:[tk('J2:M5','In <b>J2</b> type <code>=SUMIFS($E$2:$E$13,$C$2:$C$13,$I2,$D$2:$D$13,J$1)</code>, then fill right and down to M5.','=SUMIFS($E$2:$E$13,$C$2:$C$13,$I2,$D$2:$D$13,J$1)','SUMIFS','$I2 always reads column I; J$1 always reads row 1.','$'),
+tk('J6:M6','In <b>J6</b> total each product column, then fill right.','=SUM(J2:J5)','SUM')]}});
+
+topic(L4,{id:'maxifs',name:'MAXIFS & MINIFS',syn:'MAXIFS(max_range, criteria_range1, criteria1, …)',
+about:'The largest (MAXIFS) or smallest (MINIFS) value among rows that meet the conditions. They work like SUMIFS: the result range comes first.',
+args:[['max_range','the numbers to check'],['criteria_range1, criteria1','condition pairs']],ex:'=MAXIFS(E2:E9,C2:C9,"IT")',
+pr:{data:add(D.EMP,0,{H2:'Highest IT salary',H3:'Lowest Finance salary',H4:'Highest salary in Mumbai',H5:'Lowest Sales salary'}),fmt:{E:'inr',I:'inr'},
+tasks:[tk('I2','In <b>I2</b> find the highest IT salary.','=MAXIFS(E2:E9,C2:C9,"IT")','MAXIFS'),
+tk('I3','In <b>I3</b> find the lowest Finance salary.','=MINIFS(E2:E9,C2:C9,"Finance")','MINIFS'),
+tk('I4','In <b>I4</b> find the highest salary in Mumbai.','=MAXIFS(E2:E9,D2:D9,"Mumbai")','MAXIFS'),
+tk('I5','In <b>I5</b> find the lowest Sales salary.','=MINIFS(E2:E9,C2:C9,"Sales")','MINIFS')]},
+pl:{story:'For each region, find the biggest and smallest order (in units).',
+data:add(D.SALES,0,{H1:'Region',I1:'Biggest order',J1:'Smallest order',H2:'North',H3:'South',H4:'East',H5:'West'}),fmt:{F:'inr'},
+tasks:[tk('I2:I5','In <b>I2</b> find North\'s biggest order. Use H2 as the criteria and lock the ranges. Fill down.','=MAXIFS($E$2:$E$13,$C$2:$C$13,H2)','MAXIFS',null,'$'),
+tk('J2:J5','In <b>J2</b> find the smallest order the same way with MINIFS. Fill down.','=MINIFS($E$2:$E$13,$C$2:$C$13,H2)','MINIFS',null,'$')]}});
+
+/* ================= LEVEL 5: LOOKUP ================= */
+const L5=L('lookup','Lookup & reference','Find information in tables: VLOOKUP, HLOOKUP, INDEX, MATCH and XLOOKUP.');
+topic(L5,{id:'vlookup',name:'VLOOKUP',syn:'VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])',
+about:'Searches the <b>first column</b> of a table for a value and returns the value from another column in the same row. Use <code>FALSE</code> for an exact match. Use <code>TRUE</code> for "closest lower value" in a sorted table, like grade bands.',
+args:[['lookup_value','what to find'],['table_array','the table; the search column must be first'],['col_index_num','which column to return (1, 2, 3…)'],['range_lookup','FALSE = exact, TRUE = approximate']],ex:'=VLOOKUP("E105",A2:F9,2,FALSE)',
+pr:{data:add(D.EMP,0,{H1:'Enter ID',I1:'E105',H2:'Name',H3:'Dept',H4:'Salary'}),fmt:{E:'inr',I:'inr'},cfmt:{I4:'inr'},
+tasks:[tk('I2','In <b>I2</b> look up the name for the ID in I1: <code>=VLOOKUP(I1,A2:F9,2,FALSE)</code>.','=VLOOKUP(I1,A2:F9,2,FALSE)','VLOOKUP'),
+tk('I3','In <b>I3</b> look up the Dept (column 3 of the table).','=VLOOKUP(I1,A2:F9,3,FALSE)','VLOOKUP'),
+tk('I4','In <b>I4</b> look up the Salary (column 5).','=VLOOKUP(I1,A2:F9,5,FALSE)','VLOOKUP'),
+{c:'I1',t:'Change I1 to <code>E108</code>. All three answers update.',s:'E108'}]},
+pl:{story:'Turn marks into grades using a grade table. The table is sorted from lowest to highest, so use TRUE (approximate match).',
+data:add(pk(D.STU,[0,1,2],['Maths grade','Science grade']),0,{G1:'From',H1:'Grade',G2:0,H2:'F',G3:40,H3:'D',G4:50,H4:'C',G5:65,H5:'B',G6:80,H6:'A',G7:90,H7:'A+'}),
+tasks:[tk('D2:D9','In <b>D2</b> look up the Maths grade: <code>=VLOOKUP(B2,$G$2:$H$7,2,TRUE)</code>. Fill down.','=VLOOKUP(B2,$G$2:$H$7,2,TRUE)','VLOOKUP',null,'$'),
+tk('E2:E9','In <b>E2</b> look up the Science grade the same way. Fill down.','=VLOOKUP(C2,$G$2:$H$7,2,TRUE)','VLOOKUP',null,'$')]}});
+
+topic(L5,{id:'hlookup',name:'HLOOKUP',syn:'HLOOKUP(lookup_value, table_array, row_index_num, [range_lookup])',
+about:'Like VLOOKUP, but the table runs <b>across</b>: it searches the first <b>row</b> and returns from a row below.',
+args:[['lookup_value','what to find'],['table_array','the table; the search row must be first'],['row_index_num','which row to return'],['range_lookup','FALSE = exact, TRUE = approximate']],ex:'=HLOOKUP("Mar",B1:G3,2,FALSE)',
+pr:{data:[['Month','Jan','Feb','Mar','Apr','May','Jun'],['Sales',42000,38500,51000,47200,55800,60300],['Expenses',30000,29500,33800,31000,36500,38900],[],[],['Month','Mar'],['Sales'],['Expenses'],['Profit']],fmt:{B:'inr',C:'inr',D:'inr',E:'inr',F:'inr',G:'inr'},
+tasks:[tk('B7','In <b>B7</b> look up the Sales for the month in B6.','=HLOOKUP(B6,B1:G3,2,FALSE)','HLOOKUP'),
+tk('B8','In <b>B8</b> look up the Expenses (row 3).','=HLOOKUP(B6,B1:G3,3,FALSE)','HLOOKUP'),
+tk('B9','In <b>B9</b> work out Profit = Sales − Expenses.','=B7-B8'),
+{c:'B6',t:'Change B6 to <code>Jun</code> and see the results update.',s:'Jun'}]},
+pl:{story:'A courier\'s rate card runs across the top: the price depends on the weight slab (from 0 kg, 1 kg, 5 kg…). Find the charge for each parcel.',
+data:[['Weight from (kg)',0,1,5,10,20],['Rate (₹)',60,110,250,420,700],[],['Parcel','Weight','Charge'],['PX-1',0.5],['PX-2',3],['PX-3',1],['PX-4',12.5],['PX-5',7],['PX-6',25],['PX-7',4.9]],
+tasks:[tk('C5:C11','In <b>C5</b> find the charge with an approximate HLOOKUP: <code>=HLOOKUP(B5,$B$1:$F$2,2,TRUE)</code>. Fill down.','=HLOOKUP(B5,$B$1:$F$2,2,TRUE)','HLOOKUP',null,'$'),
+tk('C12','In <b>C12</b> total all the charges.','=SUM(C5:C11)','SUM')]}});
+
+topic(L5,{id:'index',name:'INDEX',syn:'INDEX(array, row_num, [column_num])',
+about:'Returns the value at a given row and column <b>position</b> inside a range. For a single column, you only need the row number.',
+args:[['array','the range'],['row_num','which row inside the range'],['column_num','which column inside the range']],ex:'=INDEX(B2:D9,3,2) is row 3, column 2 of the block',
+pr:{data:add(pk(D.STU,[0,1,2,3]),0,{F2:'Row 3, col 2 of B2:D9',F3:'5th name in A2:A9',F4:'Zoya\'s English',F6:'Student #',G6:4,F7:'Name'}),
+tasks:[tk('G2','In <b>G2</b> return row 3, column 2 of B2:D9.','=INDEX(B2:D9,3,2)','INDEX'),
+tk('G3','In <b>G3</b> return the 5th name in A2:A9.','=INDEX(A2:A9,5)','INDEX'),
+tk('G4','In <b>G4</b> return Zoya\'s English mark (row 8, column 3 of B2:D9).','=INDEX(B2:D9,8,3)','INDEX'),
+tk('G7','In <b>G7</b> return the name of the student number typed in G6.','=INDEX(A2:A9,G6)','INDEX')]},
+pl:{story:'A cinema\'s ticket prices depend on the show (rows) and seat type (columns). Build a booking calculator.',
+data:[['Show','Silver','Gold','Recliner','','Show # (1–4)',2],['Morning',150,220,450,'','Seat # (1–3)',3],['Afternoon',180,260,500,'','Price'],['Evening',220,320,600,'','Tickets',4],['Night',200,300,550,'','Total'],[],['','','','','','Show name']],fmt:{B:'inr',C:'inr',D:'inr'},cfmt:{G3:'inr',G5:'inr'},
+tasks:[tk('G3','In <b>G3</b> find the price for show G1 and seat G2 from B2:D5.','=INDEX(B2:D5,G1,G2)','INDEX'),
+tk('G5','In <b>G5</b> calculate Price × Tickets.','=G3*G4'),
+tk('G7','In <b>G7</b> show the name of the chosen show from A2:A5.','=INDEX(A2:A5,G1)','INDEX')]}});
+
+topic(L5,{id:'match',name:'MATCH',syn:'MATCH(lookup_value, lookup_array, [match_type])',
+about:'Returns the <b>position</b> of a value in a list, not the value itself. match_type <code>0</code> = exact. <code>1</code> = largest value ≤ lookup, in a sorted list. MATCH is often used inside INDEX.',
+args:[['lookup_value','what to find'],['lookup_array','one row or one column'],['match_type','0 exact, 1 less-than, −1 greater-than']],ex:'=MATCH("Meera",A2:A9,0) gives 4',
+pr:{data:add(pk(D.STU,[0,1,2,3]),0,{F2:'Position of Meera',F3:'Position of "Science" in B1:D1',F4:'Position of top Maths mark'}),
+tasks:[tk('G2','In <b>G2</b> find Meera\'s position in A2:A9.','=MATCH("Meera",A2:A9,0)','MATCH'),
+tk('G3','In <b>G3</b> find where "Science" sits in the headings B1:D1.','=MATCH("Science",B1:D1,0)','MATCH'),
+tk('G4','In <b>G4</b> find the position of the highest Maths mark: <code>=MATCH(MAX(B2:B9),B2:B9,0)</code>.','=MATCH(MAX(B2:B9),B2:B9,0)',['MATCH','MAX'])]},
+pl:{story:'Sales reps earn commission by band. The band table starts at these sales levels. Find each rep\'s band number with MATCH, then use INDEX to show the band name and rate.',
+data:[['Rep','Monthly sales','Band #','Band','Rate','From','Band','Rate'],['Asha',85000,'','','',0,'Bronze',0.02],['Bunty',260000,'','','',100000,'Silver',0.04],['Chaya',100000,'','','',250000,'Gold',0.06],['Dinesh',540000,'','','',500000,'Platinum',0.08],['Elsa',249999],['Firoz',375000]],fmt:{B:'inr',F:'inr',E:'pct',H:'pct'},
+tasks:[tk('C2:C7','In <b>C2</b> find the band number: <code>=MATCH(B2,$F$2:$F$5,1)</code>. Fill down.','=MATCH(B2,$F$2:$F$5,1)','MATCH',null,'$'),
+tk('D2:D7','In <b>D2</b> show the band name with INDEX($G$2:$G$5,C2). Fill down.','=INDEX($G$2:$G$5,C2)','INDEX',null,'$'),
+tk('E2:E7','In <b>E2</b> show the rate with INDEX from column H. Fill down.','=INDEX($H$2:$H$5,C2)','INDEX',null,'$')]}});
+
+topic(L5,{id:'xlookup',name:'XLOOKUP',syn:'XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found])',
+about:'The modern lookup in Excel 365/2021. You give the column to <b>search</b> and the column to <b>return</b> separately, so it can look left. It does exact matches by default and lets you set a "not found" message.',
+args:[['lookup_value','what to find'],['lookup_array','where to search'],['return_array','what to bring back'],['if_not_found','optional message if missing']],ex:'=XLOOKUP("Neha Gupta",B2:B9,A2:A9)',
+pr:{data:add(D.EMP,0,{H1:'Enter name',I1:'Neha Gupta',H2:'ID',H3:'City',H4:'Salary of "Ravi"'}),fmt:{E:'inr'},
+tasks:[tk('I2','In <b>I2</b> find the ID for the name in I1. ID is <i>left</i> of Name, which VLOOKUP can\'t do.','=XLOOKUP(I1,B2:B9,A2:A9)','XLOOKUP'),
+tk('I3','In <b>I3</b> find the City for the name in I1.','=XLOOKUP(I1,B2:B9,D2:D9)','XLOOKUP'),
+tk('I4','In <b>I4</b> look up "Ravi"\'s salary and show "Not found" if he isn\'t listed.','=XLOOKUP("Ravi",B2:B9,E2:E9,"Not found")','XLOOKUP')]},
+pl:{story:'Orders list product codes. Use the price list on the right to fill in product names, prices and amounts. One code doesn\'t exist.',
+data:[['Order','Code','Qty','Product','Price','Amount','','Code','Product','Price'],['A-1','K10',2,'','','','','K10','Keyboard',1200],['A-2','M22',5,'','','','','M22','Mouse',450],['A-3','H05',1,'','','','','H05','Headset',2100],['A-4','X99',3,'','','','','W14','Webcam',2600],['A-5','W14',2,'','','','','S30','Speaker',3200],['A-6','S30',1,'','','','','C08','Cable',199],['A-7','C08',10]],fmt:{E:'inr',F:'inr',J:'inr'},
+tasks:[tk('D2:D8','In <b>D2</b> look up the product name, showing "Unknown" if the code is missing. Fill down.','=XLOOKUP(B2,$H$2:$H$7,$I$2:$I$7,"Unknown")','XLOOKUP',null,'$'),
+tk('E2:E8','In <b>E2</b> look up the price, showing 0 if missing. Fill down.','=XLOOKUP(B2,$H$2:$H$7,$J$2:$J$7,0)','XLOOKUP',null,'$'),
+tk('F2:F8','In <b>F2</b> calculate Qty × Price. Fill down.','=C2*E2')]}});
+
+/* ================= LEVEL 6: TEXT ================= */
+const L6=L('text','Text functions','Cut, join, clean and reshape text.');
+const CODES=[['Product code'],['MUM-2024-0153'],['DEL-2023-0088'],['BLR-2024-1207'],['CHN-2022-0450'],['KOL-2024-0019'],['HYD-2023-0732']];
+const PLATES=[['Plate'],['MH12AB1234'],['KA05MN4521'],['DL03CQ0098'],['MH01ZX7710'],['TN22BK3302'],['GJ18AA1550'],['MH43KL0201']];
+topic(L6,{id:'leftright',name:'LEFT & RIGHT',syn:'LEFT(text, [num_chars])   RIGHT(text, [num_chars])',
+about:'<code>LEFT</code> takes characters from the start of text, <code>RIGHT</code> from the end. Leave num_chars out to get 1 character.',
+args:[['text','the text or cell'],['num_chars','how many characters']],ex:'=LEFT("MUM-2024",3) gives MUM',
+pr:{data:add(CODES,0,{B1:'City code',C1:'Serial',D1:'Masked'}),
+tasks:[tk('B2:B7','In <b>B2</b> take the first 3 characters (the city code). Fill down.','=LEFT(A2,3)','LEFT'),
+tk('C2:C7','In <b>C2</b> take the last 4 characters (the serial). Fill down.','=RIGHT(A2,4)','RIGHT'),
+tk('D2:D7','In <b>D2</b> build a masked code: <code>="XXX-"&amp;RIGHT(A2,4)</code>. Fill down.','="XXX-"&RIGHT(A2,4)','RIGHT')]},
+pl:{story:'A parking lot logs vehicle number plates. The first 2 letters are the state code; the last 4 digits are the number.',
+data:add(PLATES,0,{B1:'State',C1:'Last 4 digits',D1:'Maharashtra?'}),
+tasks:[tk('B2:B8','In <b>B2</b> get the state code (first 2). Fill down.','=LEFT(A2,2)','LEFT'),
+tk('C2:C8','In <b>C2</b> get the last 4 digits. Fill down.','=RIGHT(A2,4)','RIGHT'),
+tk('D2:D8','In <b>D2</b> test whether the state code is "MH": <code>=LEFT(A2,2)="MH"</code>. Fill down.','=LEFT(A2,2)="MH"','LEFT'),
+tk('D10','In <b>D10</b> count Maharashtra plates with COUNTIF on column B.','=COUNTIF(B2:B8,"MH")','COUNTIF')]}});
+
+topic(L6,{id:'mid',name:'MID',syn:'MID(text, start_num, num_chars)',
+about:'Takes characters from the <b>middle</b> of text: you say where to start (1 = first character) and how many to take.',
+args:[['text','the text'],['start_num','position to start from'],['num_chars','how many characters']],ex:'=MID("MUM-2024-0153",5,4) gives 2024',
+pr:{data:add(CODES,0,{B1:'Year (text)',C1:'Year (number)',D1:'Next year'}),
+tasks:[tk('B2:B7','In <b>B2</b> extract the year: start at character 5, take 4. Fill down.','=MID(A2,5,4)','MID'),
+tk('C2:C7','In <b>C2</b> turn it into a real number: <code>=VALUE(MID(A2,5,4))</code>. Fill down.','=VALUE(MID(A2,5,4))',['VALUE','MID']),
+tk('D2:D7','In <b>D2</b> add 1 to the year number. Fill down.','=C2+1')]},
+pl:{story:'Plates are written like MH12AB1234: state (2), district number (2), series letters (2), number (4). Registration dates were imported as text like 20240315 (yyyymmdd).',
+data:[['Plate','Reg. date','District','Series','Reg. month'],['MH12AB1234','20240315'],['KA05MN4521','20231102'],['DL03CQ0098','20220728'],['MH01ZX7710','20240109'],['TN22BK3302','20230520'],['GJ18AA1550','20241230']],
+tasks:[tk('C2:C7','In <b>C2</b> extract the district number (start 3, length 2). Fill down.','=MID(A2,3,2)','MID'),
+tk('D2:D7','In <b>D2</b> extract the series letters (start 5, length 2). Fill down.','=MID(A2,5,2)','MID'),
+tk('E2:E7','In <b>E2</b> extract the month from the date text (start 5, length 2). Fill down.','=MID(B2,5,2)','MID')]}});
+
+topic(L6,{id:'len',name:'LEN',syn:'LEN(text)',
+about:'Counts the characters in text. Spaces and punctuation count too.',
+args:[['text','the text or cell']],ex:'=LEN("Excel") gives 5',
+pr:{data:[['Text','Length','Over 10 chars?','Without spaces'],['Excel'],['Spreadsheet'],['Hello World'],['New Delhi'],['Thiruvananthapuram'],['A B C']],
+tasks:[tk('B2:B7','In <b>B2</b> count the characters. Fill down.','=LEN(A2)','LEN'),
+tk('C2:C7','In <b>C2</b> test whether the length is more than 10. Fill down.','=LEN(A2)>10','LEN'),
+tk('D2:D7','In <b>D2</b> count characters without spaces: <code>=LEN(SUBSTITUTE(A2," ",""))</code>. Fill down.','=LEN(SUBSTITUTE(A2," ",""))',['LEN','SUBSTITUTE'])]},
+pl:{story:'Push notifications must be 60 characters or fewer. Check these drafts before sending.',
+data:[['Message','Length','Check','Characters left'],['Your order has shipped!'],['Flash sale: 50% off all shoes this weekend only, hurry up now!'],['Reminder: class starts at 9 AM tomorrow'],['Your OTP is 482913. Do not share it with anyone.'],['We miss you! Come back and get free delivery on your next three orders.'],['Payment received. Thank you!']],
+tasks:[tk('B2:B7','In <b>B2</b> find the length. Fill down.','=LEN(A2)','LEN'),
+tk('C2:C7','In <b>C2</b> show "OK" if the length is ≤ 60, otherwise "Too long". Fill down.','=IF(LEN(A2)<=60,"OK","Too long")',['IF','LEN']),
+tk('D2:D7','In <b>D2</b> show characters left: 60 − length. Fill down.','=60-LEN(A2)','LEN')]}});
+
+topic(L6,{id:'case',name:'UPPER, LOWER, PROPER',syn:'UPPER(text)   LOWER(text)   PROPER(text)',
+about:'Changes letter case. <code>UPPER</code> → ALL CAPS, <code>LOWER</code> → all small, <code>PROPER</code> → First Letter Capital.',
+args:[['text','the text or cell']],ex:'=PROPER("aARAV mehta") gives Aarav Mehta',
+pr:{data:[['Typed name','UPPER','LOWER','PROPER'],['aARAV mehta'],['DIYA KAPOOR'],['kabir singh'],['meera NAIR'],['RoHaN dAs']],
+tasks:[tk('B2:B6','In <b>B2</b> convert to capitals. Fill down.','=UPPER(A2)','UPPER'),
+tk('C2:C6','In <b>C2</b> convert to small letters. Fill down.','=LOWER(A2)','LOWER'),
+tk('D2:D6','In <b>D2</b> convert to proper case. Fill down.','=PROPER(A2)','PROPER')]},
+pl:{story:'New joiners typed their names carelessly. Build a clean full name, a login username and 2-letter initials.',
+data:[['First','Last','Full name','Username','Initials'],['priya','SHARMA'],['RAHUL','verma'],['aNjAlI','nair'],['suresh','IYER'],['NEHA','gupta']],
+tasks:[tk('C2:C6','In <b>C2</b> make the full name in proper case: <code>=PROPER(A2&amp;" "&amp;B2)</code>. Fill down.','=PROPER(A2&" "&B2)','PROPER'),
+tk('D2:D6','In <b>D2</b> make the username first.last in lower case. Fill down.','=LOWER(A2&"."&B2)','LOWER'),
+tk('E2:E6','In <b>E2</b> make capital initials: <code>=UPPER(LEFT(A2,1)&amp;LEFT(B2,1))</code>. Fill down.','=UPPER(LEFT(A2,1)&LEFT(B2,1))',['UPPER','LEFT'])]}});
+
+topic(L6,{id:'trim',name:'TRIM',syn:'TRIM(text)',
+about:'Removes spaces at the start and end and squeezes repeated spaces between words down to one. Data copied from websites or other systems often has extra spaces that break lookups and counts.',
+args:[['text','the text or cell']],ex:'=TRIM("  Priya   Sharma ") gives "Priya Sharma"',
+pr:{data:[['Messy text','Trimmed','Length before','Length after'],['  Priya   Sharma '],['Rahul  Verma'],['   Anjali Nair'],['Suresh Iyer    '],[' Neha   Gupta  ']],
+tasks:[tk('B2:B6','In <b>B2</b> trim the text. Fill down.','=TRIM(A2)','TRIM'),
+tk('C2:C6','In <b>C2</b> find the original length. Fill down.','=LEN(A2)','LEN'),
+tk('D2:D6','In <b>D2</b> find the length after trimming: <code>=LEN(TRIM(A2))</code>. Fill down.','=LEN(TRIM(A2))',['LEN','TRIM'])]},
+pl:{story:'A customer list imported from an old system has stray spaces and messy case. Counting customers in Mumbai gives the wrong answer until you clean it.',
+data:[['Raw name','Raw city','Clean name','Clean city'],[' ravi  kumar','Mumbai '],['SITA DEVI','  Pune'],['amit   shah ',' Mumbai'],['  lakshmi rao','Chennai'],['JOHN  D\'SOUZA','Mumbai'],['farah khan  ','  Delhi '],[],['','Mumbai (raw)','','Mumbai (clean)']],
+tasks:[tk('C2:C7','In <b>C2</b> clean the name: <code>=PROPER(TRIM(A2))</code>. Fill down.','=PROPER(TRIM(A2))',['PROPER','TRIM']),
+tk('D2:D7','In <b>D2</b> clean the city with TRIM. Fill down.','=TRIM(B2)','TRIM'),
+tk('C9','In <b>C9</b> count "Mumbai" in the raw city column B2:B7. The answer is wrong.','=COUNTIF(B2:B7,"Mumbai")','COUNTIF'),
+tk('E9','In <b>E9</b> count "Mumbai" in the clean column D2:D7. Now it\'s right.','=COUNTIF(D2:D7,"Mumbai")','COUNTIF')]}});
+
+topic(L6,{id:'concat',name:'CONCAT & the & operator',syn:'CONCAT(text1, [text2], …)   or   A2&" "&B2',
+about:'Joins text together. The <code>&amp;</code> sign does the same thing and is quicker to type. Remember to add spaces or commas yourself, in quotes: <code>" "</code>.',
+args:[['text1, text2…','cells or "text" to join']],ex:'=A2&" "&B2 gives "Priya Sharma"',
+pr:{data:[['First','Last','Full name','Last, First','Greeting'],['Priya','Sharma'],['Rahul','Verma'],['Anjali','Nair'],['Suresh','Iyer'],['Neha','Gupta']],
+tasks:[tk('C2:C6','In <b>C2</b> join first and last name with a space using &amp;. Fill down.','=A2&" "&B2',null,null,'&'),
+tk('D2:D6','In <b>D2</b> use CONCAT to make "Sharma, Priya". Fill down.','=CONCAT(B2,", ",A2)','CONCAT'),
+tk('E2:E6','In <b>E2</b> make a greeting: <code>="Hello, "&amp;A2&amp;"!"</code>. Fill down.','="Hello, "&A2&"!"',null,null,'&')]},
+pl:{story:'Print address labels for parcels and short customer IDs.',
+data:[['Name','Street','City','PIN','Label','Customer ID'],['Priya Sharma','12 MG Road','Pune',411001],['Rahul Verma','5 Park Street','Kolkata',700016],['Anjali Nair','88 Marine Drive','Kochi',682031],['Suresh Iyer','3 Anna Salai','Chennai',600002],['Neha Gupta','17 Rajpath','Delhi',110001]],
+tasks:[tk('E2:E6','In <b>E2</b> build "Priya Sharma, 12 MG Road, Pune - 411001" with &amp;. Fill down.','=A2&", "&B2&", "&C2&" - "&D2',null,null,'&'),
+tk('F2:F6','In <b>F2</b> build an ID from the first 3 letters of the city in capitals plus the PIN: <code>=UPPER(LEFT(C2,3))&amp;D2</code>. Fill down.','=UPPER(LEFT(C2,3))&D2',['UPPER','LEFT'])]}});
+
+topic(L6,{id:'textjoin',name:'TEXTJOIN',syn:'TEXTJOIN(delimiter, ignore_empty, text1, …)',
+about:'Joins a whole range with a separator between items, such as ", ". Set ignore_empty to <code>TRUE</code> to skip blank cells.',
+args:[['delimiter','what goes between items, e.g. ", "'],['ignore_empty','TRUE to skip blanks'],['text1…','cells or ranges']],ex:'=TEXTJOIN(", ",TRUE,B2:D2)',
+pr:{data:[['Name','Skill 1','Skill 2','Skill 3','All skills'],['Asha','Excel','Python','SQL'],['Bilal','Design',''],['Chitra','Excel','','Tally'],['Dev','Sales','Excel','Hindi'],['Esha','Python']],
+tasks:[tk('E2:E6','In <b>E2</b> join the skills with ", " skipping blanks. Fill down.','=TEXTJOIN(", ",TRUE,B2:D2)','TEXTJOIN'),
+tk('B8','In <b>B8</b> join all the names in A2:A6 with " | ".','=TEXTJOIN(" | ",TRUE,A2:A6)','TEXTJOIN')]},
+pl:{story:'Build an email "To:" line for everyone, and a list of only the IT team\'s names.',
+data:[['Name','Email','Dept'],['Priya','priya@co.in','Sales'],['Rahul','rahul@co.in','IT'],['Anjali','anjali@co.in','HR'],['Suresh','suresh@co.in','IT'],['Neha','neha@co.in','Finance'],['Imran','imran@co.in','IT'],[],['All emails'],['IT team']],
+tasks:[tk('B9','In <b>B9</b> join all emails with "; ".','=TEXTJOIN("; ",TRUE,B2:B7)','TEXTJOIN'),
+tk('B10','In <b>B10</b> join only the IT names: <code>=TEXTJOIN(", ",TRUE,IF(C2:C7="IT",A2:A7,""))</code>.','=TEXTJOIN(", ",TRUE,IF(C2:C7="IT",A2:A7,""))',['TEXTJOIN','IF'])]}});
+
+topic(L6,{id:'find',name:'FIND & SEARCH',syn:'FIND(find_text, within_text, [start_num])',
+about:'Both return the <b>position</b> where some text appears. <code>FIND</code> is case-sensitive. <code>SEARCH</code> ignores case and allows wildcards. If nothing is found you get #VALUE!, so <code>ISNUMBER(SEARCH(…))</code> works as a "contains?" test.',
+args:[['find_text','what to look for'],['within_text','where to look'],['start_num','optional start position']],ex:'=FIND("@","priya@mail.com") gives 6',
+pr:{data:[['Email','@ position','Username','Domain','Has "sharma"?'],['priya.sharma@mail.com'],['rahul@company.in'],['anjali.nair@college.edu'],['SHARMA.R@shop.com'],['neha99@web.org']],
+tasks:[tk('B2:B6','In <b>B2</b> find the position of "@". Fill down.','=FIND("@",A2)','FIND'),
+tk('C2:C6','In <b>C2</b> take everything before the @: <code>=LEFT(A2,FIND("@",A2)-1)</code>. Fill down.','=LEFT(A2,FIND("@",A2)-1)',['LEFT','FIND']),
+tk('D2:D6','In <b>D2</b> take everything after the @: <code>=MID(A2,FIND("@",A2)+1,100)</code>. Fill down.','=MID(A2,FIND("@",A2)+1,100)',['MID','FIND']),
+tk('E2:E6','In <b>E2</b> test whether the email contains "sharma" in any case: <code>=ISNUMBER(SEARCH("sharma",A2))</code>. Fill down.','=ISNUMBER(SEARCH("sharma",A2))','SEARCH')]},
+pl:{story:'Split full names into first and last names, and flag anyone with "Kumar" in their name.',
+data:[['Full name','First name','Last name','Kumar?'],['Ravi Kumar'],['Sita Devi'],['Amit Shah'],['Lakshmi Rao'],['Anil Kumar'],['Farah Khan']],
+tasks:[tk('B2:B7','In <b>B2</b> take the text before the space: <code>=LEFT(A2,FIND(" ",A2)-1)</code>. Fill down.','=LEFT(A2,FIND(" ",A2)-1)',['LEFT','FIND']),
+tk('C2:C7','In <b>C2</b> take the text after the space with MID and FIND. Fill down.','=MID(A2,FIND(" ",A2)+1,50)',['MID','FIND']),
+tk('D2:D7','In <b>D2</b> test whether the name contains "kumar" with SEARCH. Fill down.','=ISNUMBER(SEARCH("kumar",A2))','SEARCH')]}});
+
+topic(L6,{id:'substitute',name:'SUBSTITUTE',syn:'SUBSTITUTE(text, old_text, new_text, [instance_num])',
+about:'Replaces some text with new text, every time it appears, or only the nth time if you give instance_num. Replace with <code>""</code> to delete it.',
+args:[['text','the original'],['old_text','what to replace'],['new_text','what to put instead'],['instance_num','optional: only this occurrence']],ex:'=SUBSTITUTE("98200-11223","-","") gives 9820011223',
+pr:{data:[['Phone','Date text','Phone (no dash)','Date with /','First dash → space'],['98200-11223','2024.03.15'],['99870-33445','2023.11.02'],['97690-55667','2022.07.28'],['98330-44556','2024.01.09']],
+tasks:[tk('C2:C5','In <b>C2</b> remove the dash from the phone. Fill down.','=SUBSTITUTE(A2,"-","")','SUBSTITUTE'),
+tk('D2:D5','In <b>D2</b> replace the dots in the date with "/". Fill down.','=SUBSTITUTE(B2,".","/")','SUBSTITUTE'),
+tk('E2:E5','In <b>E2</b> replace only the first "." in the date with " ": <code>=SUBSTITUTE(B2,"."," ",1)</code>. Fill down.','=SUBSTITUTE(B2,"."," ",1)','SUBSTITUTE')]},
+pl:{story:'Your company was renamed from "OldCo" to "BrightCo". Update the message templates and count their words.',
+data:[['Template','Updated','Word count'],['Thank you for shopping with OldCo'],['OldCo will be closed on Sunday'],['Visit OldCo stores for the OldCo festival sale'],['Your OldCo order is on its way']],
+tasks:[tk('B2:B5','In <b>B2</b> replace "OldCo" with "BrightCo". Fill down.','=SUBSTITUTE(A2,"OldCo","BrightCo")','SUBSTITUTE'),
+tk('C2:C5','In <b>C2</b> count words: spaces + 1, i.e. <code>=LEN(A2)-LEN(SUBSTITUTE(A2," ",""))+1</code>. Fill down.','=LEN(A2)-LEN(SUBSTITUTE(A2," ",""))+1',['LEN','SUBSTITUTE'])]}});
+
+topic(L6,{id:'text',name:'TEXT',syn:'TEXT(value, format_text)',
+about:'Turns a number or date into <b>text in a format you choose</b>. Useful when joining numbers into sentences. Common formats: <code>"#,##0.00"</code>, <code>"0%"</code>, <code>"dd-mmm-yyyy"</code>, <code>"dddd"</code> (day name), <code>"mmmm"</code> (month name).',
+args:[['value','number or date'],['format_text','the format, in quotes']],ex:'=TEXT(1234.5,"#,##0.00") gives "1,234.50"',
+pr:{data:[['Number','Ratio','Date','Number 1,234.50','Ratio as %','Date dd-mmm-yyyy','Day name'],[1234.5,0.256,'2024-03-15'],[98765.432,0.5,'2023-12-25'],[42,0.075,'2024-08-15']],
+tasks:[tk('D2:D4','In <b>D2</b> format the number with <code>"#,##0.00"</code>. Fill down.','=TEXT(A2,"#,##0.00")','TEXT'),
+tk('E2:E4','In <b>E2</b> format the ratio with <code>"0%"</code>. Fill down.','=TEXT(B2,"0%")','TEXT'),
+tk('F2:F4','In <b>F2</b> format the date with <code>"dd-mmm-yyyy"</code>. Fill down.','=TEXT(C2,"dd-mmm-yyyy")','TEXT'),
+tk('G2:G4','In <b>G2</b> get the day name with <code>"dddd"</code>. Fill down.','=TEXT(C2,"dddd")','TEXT')]},
+pl:{story:'Write a friendly payment reminder sentence for each invoice.',
+data:[['Customer','Amount','Due date','Reminder','Due month'],['Asha Traders',15250,'2024-07-10'],['Bharat Stores',8400.5,'2024-07-31'],['City Mart',122000,'2024-08-05']],fmt:{B:'inr'},
+tasks:[tk('D2:D4','In <b>D2</b> build: <code>="Pay ₹"&amp;TEXT(B2,"#,##0.00")&amp;" by "&amp;TEXT(C2,"dd-mmm-yyyy")</code>. Fill down.','="Pay ₹"&TEXT(B2,"#,##0.00")&" by "&TEXT(C2,"dd-mmm-yyyy")','TEXT'),
+tk('E2:E4','In <b>E2</b> show the full month name of the due date. Fill down.','=TEXT(C2,"mmmm")','TEXT')]}});
+
+/* ================= LEVEL 7: DATES ================= */
+const L7=L('dates','Dates & time','Dates are numbers underneath, so you can add, subtract and pull them apart.');
+const DNOTE='<p class="tip">Behind the scenes a date is a number: days since 1900. So <code>date + 7</code> is a week later, and <code>date2 − date1</code> is the number of days between.</p>';
+topic(L7,{id:'today',name:'TODAY & NOW',syn:'TODAY()   NOW()',
+about:'<code>TODAY()</code> gives today\'s date; <code>NOW()</code> also includes the current time. Both update automatically. Note the empty brackets.'+DNOTE,
+args:[],ex:'=TODAY()+7 is one week from today',
+pr:{data:[['What','Answer'],['Today'],['One week from today'],['30 days ago'],['Days until next 1 January'],['Now (date + time)']],
+tasks:[tk('B2','In <b>B2</b> show today\'s date.','=TODAY()','TODAY'),
+tk('B3','In <b>B3</b> show the date one week from today.','=TODAY()+7','TODAY'),
+tk('B4','In <b>B4</b> show the date 30 days ago.','=TODAY()-30','TODAY'),
+tk('B5','In <b>B5</b> count the days until next New Year: <code>=DATE(YEAR(TODAY())+1,1,1)-TODAY()</code>.','=DATE(YEAR(TODAY())+1,1,1)-TODAY()','TODAY'),
+tk('B6','In <b>B6</b> show the current date and time.','=NOW()','NOW')]},
+pl:{story:'Track assignment deadlines. Some due dates are in the past, some in the future. The answers change every day.',
+data:[['Assignment','Due date','Days left','Status'],['Essay draft','2025-02-14'],['Lab report','2026-06-30'],['Group project','2027-03-15'],['Final exam prep','2027-11-20'],['Book review','2024-09-01']],
+tasks:[tk('C2:C6','In <b>C2</b> work out days left: Due date − TODAY(). Fill down.','=B2-TODAY()','TODAY'),
+tk('D2:D6','In <b>D2</b> show "Overdue" if the due date is before today, otherwise "Upcoming". Fill down.','=IF(B2<TODAY(),"Overdue","Upcoming")',['IF','TODAY'])]}});
+
+topic(L7,{id:'date',name:'DATE',syn:'DATE(year, month, day)',
+about:'Builds a real date from separate year, month and day numbers. It handles overflow too: month 13 becomes January of the next year.'+DNOTE,
+args:[['year','e.g. 2024'],['month','1–12 (more rolls over)'],['day','1–31']],ex:'=DATE(2024,8,15) is 15-Aug-2024',
+pr:{data:[['Year','Month','Day','Date','Same day next year','First of month'],[2024,8,15],[2023,1,26],[2024,2,29],[2025,10,2]],
+tasks:[tk('D2:D5','In <b>D2</b> build the date with DATE(A2,B2,C2). Fill down.','=DATE(A2,B2,C2)','DATE'),
+tk('E2:E5','In <b>E2</b> build the same day next year. Fill down.','=DATE(A2+1,B2,C2)','DATE'),
+tk('F2:F5','In <b>F2</b> build the first day of that month. Fill down.','=DATE(A2,B2,1)','DATE')]},
+pl:{story:'A streaming service stores signup dates as separate year/month/day columns. Each plan lasts 6 months.',
+data:[['Year','Month','Day','Start date','End date','Days in plan'],[2024,1,10],[2024,9,30],[2023,11,5],[2024,4,22]],
+tasks:[tk('D2:D5','In <b>D2</b> build the start date. Fill down.','=DATE(A2,B2,C2)','DATE'),
+tk('E2:E5','In <b>E2</b> build the end date 6 months later: <code>=DATE(A2,B2+6,C2)</code>. Fill down.','=DATE(A2,B2+6,C2)','DATE'),
+tk('F2:F5','In <b>F2</b> count the days in the plan: End − Start. Fill down.','=E2-D2')]}});
+
+topic(L7,{id:'ymd',name:'YEAR, MONTH, DAY',syn:'YEAR(date)   MONTH(date)   DAY(date)',
+about:'Pull one part out of a date: the year (e.g. 2024), the month number (1–12) or the day of the month (1–31).'+DNOTE,
+args:[['date','a cell holding a date']],ex:'=MONTH("2024-08-15") gives 8',
+pr:{data:pk(D.EMP,[0,1,5],['Year','Month','Day']),
+tasks:[tk('D2:D9','In <b>D2</b> get the year each person joined. Fill down.','=YEAR(C2)','YEAR'),
+tk('E2:E9','In <b>E2</b> get the month. Fill down.','=MONTH(C2)','MONTH'),
+tk('F2:F9','In <b>F2</b> get the day. Fill down.','=DAY(C2)','DAY'),
+tk('D11','In <b>D11</b> count people who joined in or after 2020 with COUNTIF on column D.','=COUNTIF(D2:D9,">=2020")','COUNTIF')]},
+pl:{story:'An office birthday calendar. Find each person\'s birth month and their birthday this year.',
+data:[['Name','Date of birth','Birth month','Birthday this year'],['Asha','1998-03-12'],['Bilal','2001-07-04'],['Chitra','1995-03-28'],['Dev','1999-11-19'],['Esha','2000-01-30'],['Faiz','1997-03-05'],['Gopal','1996-09-14'],['Hema','2002-12-25'],[],['Birthdays in March']],
+tasks:[tk('C2:C9','In <b>C2</b> get the birth month. Fill down.','=MONTH(B2)','MONTH'),
+tk('D2:D9','In <b>D2</b> build this year\'s birthday: <code>=DATE(YEAR(TODAY()),MONTH(B2),DAY(B2))</code>. Fill down.','=DATE(YEAR(TODAY()),MONTH(B2),DAY(B2))',['DATE','YEAR','MONTH','DAY']),
+tk('B11','In <b>B11</b> count the birthdays in March (month 3).','=COUNTIF(C2:C9,3)','COUNTIF')]}});
+
+topic(L7,{id:'datedif',name:'DATEDIF',syn:'DATEDIF(start_date, end_date, unit)',
+about:'Counts complete years, months or days between two dates. Units: <code>"Y"</code> years, <code>"M"</code> months, <code>"D"</code> days, <code>"YM"</code> months left over after whole years, <code>"MD"</code> days left over after whole months. Excel doesn\'t suggest this function while you type, but it works.',
+args:[['start_date','earlier date'],['end_date','later date'],['unit','"Y", "M", "D", "YM", "MD"']],ex:'=DATEDIF(B2,TODAY(),"Y") is age in years',
+pr:{data:add(pk(D.EMP,[0,1,5],['Years','Months','Days']),0,{H1:'As of',I1:'2024-12-31'}),
+tasks:[tk('D2:D9','In <b>D2</b> find full years of service up to the date in I1: <code>=DATEDIF(C2,$I$1,"Y")</code>. Fill down.','=DATEDIF(C2,$I$1,"Y")','DATEDIF',null,'$'),
+tk('E2:E9','In <b>E2</b> find total months of service. Fill down.','=DATEDIF(C2,$I$1,"M")','DATEDIF',null,'$'),
+tk('F2:F9','In <b>F2</b> find total days of service. Fill down.','=DATEDIF(C2,$I$1,"D")','DATEDIF',null,'$')]},
+pl:{story:'An age calculator for a sports club. Ages update each day.',
+data:[['Member','Date of birth','Age','Age in words'],['Aryan','2008-05-17'],['Bhavna','1990-12-02'],['Chirag','2012-08-30'],['Deepika','1985-02-14'],['Eklavya','2001-10-09']],
+tasks:[tk('C2:C6','In <b>C2</b> find the age in full years. Fill down.','=DATEDIF(B2,TODAY(),"Y")','DATEDIF'),
+tk('D2:D6','In <b>D2</b> build "16 yrs 7 mths": <code>=DATEDIF(B2,TODAY(),"Y")&amp;" yrs "&amp;DATEDIF(B2,TODAY(),"YM")&amp;" mths"</code>. Fill down.','=DATEDIF(B2,TODAY(),"Y")&" yrs "&DATEDIF(B2,TODAY(),"YM")&" mths"','DATEDIF')]}});
+
+topic(L7,{id:'edate',name:'EDATE & EOMONTH',syn:'EDATE(start_date, months)   EOMONTH(start_date, months)',
+about:'<code>EDATE</code> moves a date forward or back by whole months and keeps the day. <code>EOMONTH</code> gives the <b>last day</b> of the month, months away: 0 = this month, 1 = next month.',
+args:[['start_date','the starting date'],['months','how many months (negative = earlier)']],ex:'=EOMONTH("2024-02-10",0) is 29-Feb-2024',
+pr:{data:[['Invoice date','Due in 1 month','Month end','End of next month','3 months earlier'],['2024-01-31'],['2024-02-10'],['2024-06-15'],['2024-12-05']],
+tasks:[tk('B2:B5','In <b>B2</b> find the date 1 month later with EDATE. Fill down.','=EDATE(A2,1)','EDATE'),
+tk('C2:C5','In <b>C2</b> find the last day of the same month. Fill down.','=EOMONTH(A2,0)','EOMONTH'),
+tk('D2:D5','In <b>D2</b> find the last day of next month. Fill down.','=EOMONTH(A2,1)','EOMONTH'),
+tk('E2:E5','In <b>E2</b> go back 3 months with EDATE. Fill down.','=EDATE(A2,-3)','EDATE')]},
+pl:{story:'Track product warranties. Each warranty lasts a number of months from purchase. Billing for service happens at month end.',
+data:[['Product','Purchased','Warranty (months)','Expires','Covered today?','Billing date'],['Laptop','2024-03-18',24],['Phone','2025-11-02',12],['Fridge','2022-06-10',60],['TV','2023-01-25',36],['Mixer','2025-08-30',18]],
+tasks:[tk('D2:D6','In <b>D2</b> find the expiry date with EDATE. Fill down.','=EDATE(B2,C2)','EDATE'),
+tk('E2:E6','In <b>E2</b> show "Yes" if the expiry date is today or later, otherwise "No". Fill down.','=IF(D2>=TODAY(),"Yes","No")',['IF','TODAY']),
+tk('F2:F6','In <b>F2</b> find the last day of the purchase month. Fill down.','=EOMONTH(B2,0)','EOMONTH')]}});
+
+topic(L7,{id:'weekday',name:'WEEKDAY',syn:'WEEKDAY(date, [return_type])',
+about:'Gives the day of the week as a number. Type 1 (the default): Sunday = 1 … Saturday = 7. Type 2: Monday = 1 … Sunday = 7, which makes weekends 6 and 7.',
+args:[['date','the date'],['return_type','1 or 2']],ex:'=WEEKDAY("2024-03-15",2) gives 5 (Friday)',
+pr:{data:[['Date','WEEKDAY (Sun=1)','WEEKDAY (Mon=1)','Weekend?'],['2024-03-15'],['2024-03-16'],['2024-03-17'],['2024-03-18'],['2024-08-15'],['2024-10-02']],
+tasks:[tk('B2:B7','In <b>B2</b> get the weekday number with the default type. Fill down.','=WEEKDAY(A2)','WEEKDAY'),
+tk('C2:C7','In <b>C2</b> get the weekday number with type 2. Fill down.','=WEEKDAY(A2,2)','WEEKDAY'),
+tk('D2:D7','In <b>D2</b> show "Weekend" if type-2 weekday > 5, otherwise "Weekday". Fill down.','=IF(WEEKDAY(A2,2)>5,"Weekend","Weekday")',['IF','WEEKDAY'])]},
+pl:{story:'A bakery adds a 10% surcharge on weekend orders.',
+data:[['Order date','Amount','Day # (Mon=1)','Surcharge'],['2024-05-03',1200],['2024-05-04',850],['2024-05-05',2300],['2024-05-06',640],['2024-05-10',990],['2024-05-11',1750],['2024-05-12',400],['2024-05-14',1320],[],['Weekend orders']],fmt:{B:'inr',D:'inr'},cfmt:{B11:'gen'},
+tasks:[tk('C2:C9','In <b>C2</b> get the weekday number with Monday = 1. Fill down.','=WEEKDAY(A2,2)','WEEKDAY'),
+tk('D2:D9','In <b>D2</b> charge 10% of Amount if the day number is 6 or more, otherwise 0. Fill down.','=IF(C2>=6,B2*10%,0)','IF'),
+tk('B11','In <b>B11</b> count the weekend orders.','=COUNTIF(C2:C9,">=6")','COUNTIF')]}});
+
+topic(L7,{id:'networkdays',name:'NETWORKDAYS',syn:'NETWORKDAYS(start_date, end_date, [holidays])',
+about:'Counts working days (Monday–Friday) between two dates, counting both ends. Give it a range of holiday dates to skip those too.',
+args:[['start_date','first day'],['end_date','last day'],['holidays','optional range of holiday dates']],ex:'=NETWORKDAYS(A2,B2,$G$2:$G$4)',
+pr:{data:[['Start','End','Working days','Calendar days','Working days minus holidays','','Holidays'],['2024-08-01','2024-08-31','','','','','2024-08-15'],['2024-10-01','2024-10-15','','','','','2024-10-02'],['2024-12-20','2025-01-05','','','','','2024-12-25'],['2024-03-11','2024-03-15']],
+tasks:[tk('C2:C5','In <b>C2</b> count working days. Fill down.','=NETWORKDAYS(A2,B2)','NETWORKDAYS'),
+tk('D2:D5','In <b>D2</b> count calendar days including both ends: End − Start + 1. Fill down.','=B2-A2+1'),
+tk('E2:E5','In <b>E2</b> count working days, skipping the holidays in G2:G4 (lock with $). Fill down.','=NETWORKDAYS(A2,B2,$G$2:$G$4)','NETWORKDAYS',null,'$')]},
+pl:{story:'Plan a project: each task has a start and end date. Contractors are paid ₹4,500 per working day.',
+data:[['Task','Start','End','Working days','Cost','','Day rate',4500],['Design','2024-07-01','2024-07-12'],['Build','2024-07-15','2024-08-09'],['Testing','2024-08-12','2024-08-23'],['Launch','2024-08-26','2024-08-30'],[],['Total']],fmt:{E:'inr',H:'inr'},
+tasks:[tk('D2:D5','In <b>D2</b> count the working days for each task. Fill down.','=NETWORKDAYS(B2,C2)','NETWORKDAYS'),
+tk('E2:E5','In <b>E2</b> calculate cost = working days × the day rate in H1. Fill down.','=D2*$H$1',null,null,'$'),
+tk('E7','In <b>E7</b> total the project cost.','=SUM(E2:E5)','SUM')]}});
+
+/* ================= LEVEL 8: MIXED ================= */
+const L8=L('mixed','Put it all together','Mixed-formula practice sheets and real-world projects.');
+const mix=(o)=>{L8.items.push({type:'mixed',sheet:o});};
+mix({id:'mix-practice-1',kind:'practice',title:'Mixed practice 1: marks summary',
+intro:'<p>Combine SUM, AVERAGE, ROUND, MIN, IF, IFS and COUNTIF on one sheet. You can put one function inside another, like <code>=ROUND(AVERAGE(B2:D2),1)</code>.</p>',
+data:add(pk(D.STU,[0,1,2,3],['Total','Average','Result','Grade']),0,{A11:'Pass count'}),
+tasks:[tk('E2:E9','<b>E2</b>: total of the three marks. Fill down.','=SUM(B2:D2)','SUM'),
+tk('F2:F9','<b>F2</b>: average rounded to 1 decimal. Fill down.','=ROUND(AVERAGE(B2:D2),1)',['ROUND','AVERAGE']),
+tk('G2:G9','<b>G2</b>: "Pass" if the <i>lowest</i> mark is at least 40, otherwise "Fail". Fill down.','=IF(MIN(B2:D2)>=40,"Pass","Fail")',['IF','MIN']),
+tk('H2:H9','<b>H2</b>: grade from the average: ≥85 "A", ≥70 "B", ≥50 "C", else "D". Fill down.','=IFS(F2>=85,"A",F2>=70,"B",F2>=50,"C",TRUE,"D")'),
+tk('B11','<b>B11</b>: count the passes.','=COUNTIF(G2:G9,"Pass")','COUNTIF')]});
+mix({id:'mix-practice-2',kind:'practice',title:'Mixed practice 2: text clean-up',
+intro:'<p>Combine TRIM, PROPER, LEFT, MID, FIND, LOWER and &amp; to turn messy names into clean data.</p>',
+data:[['Raw name','Clean name','First name','Initials','Email'],['  aarav MEHTA '],['DIYA   kapoor'],[' kabir singh'],['meera  NAIR  '],['rohan das']],
+tasks:[tk('B2:B6','<b>B2</b>: clean name: no extra spaces, proper case. Fill down.','=PROPER(TRIM(A2))',['PROPER','TRIM']),
+tk('C2:C6','<b>C2</b>: first name from the clean name (before the space). Fill down.','=LEFT(B2,FIND(" ",B2)-1)',['LEFT','FIND']),
+tk('D2:D6','<b>D2</b>: initials like "AM": first letter & the letter after the space. Fill down.','=LEFT(B2,1)&MID(B2,FIND(" ",B2)+1,1)',['LEFT','MID','FIND']),
+tk('E2:E6','<b>E2</b>: email = lower-case first name & "@school.edu". Fill down.','=LOWER(C2)&"@school.edu"','LOWER')]});
+mix({id:'mix-practice-3',kind:'practice',title:'Mixed practice 3: lookups with a safety net',
+intro:'<p>Combine VLOOKUP, INDEX + MATCH, IF and IFERROR. Some IDs on the request list don\'t exist.</p>',
+data:add(D.EMP,0,{H1:'ID to find',I1:'Name',J1:'Dept',K1:'Band',H2:'E104',H3:'E110',H4:'E101',H5:'E107',H6:'E120'}),fmt:{E:'inr'},
+tasks:[tk('I2:I6','<b>I2</b>: name via VLOOKUP, or "No such ID". Fill down.','=IFERROR(VLOOKUP(H2,$A$2:$F$9,2,FALSE),"No such ID")',['IFERROR','VLOOKUP'],null,'$'),
+tk('J2:J6','<b>J2</b>: dept using INDEX and MATCH, or "-". Fill down.','=IFERROR(INDEX($C$2:$C$9,MATCH(H2,$A$2:$A$9,0)),"-")',['IFERROR','INDEX','MATCH'],null,'$'),
+tk('K2:K6','<b>K2</b>: "Senior" if salary ≥ 60000, otherwise "Junior", or "-" if the ID is missing. Fill down.','=IFERROR(IF(VLOOKUP(H2,$A$2:$F$9,5,FALSE)>=60000,"Senior","Junior"),"-")',['IFERROR','IF'],null,'$')]});
+mix({id:'mix-practice-4',kind:'practice',title:'Mixed practice 4: dates & summaries',
+intro:'<p>Combine MONTH, SUMIF, MAX, INDEX and MATCH to find the best month.</p>',
+data:add(pk(D.SALES,[0,1,2,3,4,5],['Month','Revenue']),0,{J1:'Month #',K1:'Revenue',J2:1,J3:2,J4:3,J6:'Best month #'}),fmt:{F:'inr',H:'inr',K:'inr'},cfmt:{K6:'gen'},
+tasks:[tk('G2:G13','<b>G2</b>: the month number of the date. Fill down.','=MONTH(A2)','MONTH'),
+tk('H2:H13','<b>H2</b>: revenue = Units × Price. Fill down.','=E2*F2'),
+tk('K2:K4','<b>K2</b>: total revenue for the month in J2 with SUMIF. Fill down.','=SUMIF($G$2:$G$13,J2,$H$2:$H$13)','SUMIF',null,'$'),
+tk('K6','<b>K6</b>: which month number had the most revenue? Use INDEX, MATCH and MAX.','=INDEX(J2:J4,MATCH(MAX(K2:K4),K2:K4,0))',['INDEX','MATCH','MAX'])]});
+
+mix({id:'mix-practical-1',kind:'practical',title:'Project 1: monthly payroll',
+story:'You run payroll for 8 employees. HRA is 40% of basic, PF is 12% of basic, and IT staff get a ₹5,000 bonus. The settings are in column K, so they can change later.',
+data:[['ID','Name','Dept','Basic','HRA','Bonus','Gross','PF','Net pay','HRA %',0.4],['E101','Priya Sharma','Sales',42000,'','','','','','PF %',0.12],['E102','Rahul Verma','IT',65000,'','','','','','IT bonus',5000],['E103','Anjali Nair','HR',38000],['E104','Suresh Iyer','IT',72000,'','','','','','Total net payroll'],['E105','Neha Gupta','Finance',55000,'','','','','','Highest net pay'],['E106','Arjun Reddy','Sales',47000,'','','','','','Top earner'],['E107','Kavya Joshi','Finance',51000,'','','','','','IT net payroll'],['E108','Imran Khan','IT',80000]],
+fmt:{D:'inr',E:'inr',F:'inr',G:'inr',H:'inr',I:'inr'},cfmt:{K1:'pct',K2:'pct',K3:'inr',K5:'inr',K6:'inr',K8:'inr'},
+tasks:[tk('E2:E9','<b>E2</b>: HRA = Basic × HRA % (lock K1). Fill down.','=D2*$K$1',null,null,'$'),
+tk('F2:F9','<b>F2</b>: bonus = K3 if Dept is "IT", otherwise 0. Fill down.','=IF(C2="IT",$K$3,0)','IF',null,'$'),
+tk('G2:G9','<b>G2</b>: gross = Basic + HRA + Bonus. Fill down.','=D2+E2+F2'),
+tk('H2:H9','<b>H2</b>: PF = Basic × PF %, rounded to whole rupees. Fill down.','=ROUND(D2*$K$2,0)','ROUND',null,'$'),
+tk('I2:I9','<b>I2</b>: net pay = Gross − PF. Fill down.','=G2-H2'),
+tk('K5','<b>K5</b>: total net payroll.','=SUM(I2:I9)','SUM'),
+tk('K6','<b>K6</b>: highest net pay.','=MAX(I2:I9)','MAX'),
+tk('K7','<b>K7</b>: name of the top earner (INDEX + MATCH on K6).','=INDEX(B2:B9,MATCH(K6,I2:I9,0))',['INDEX','MATCH']),
+tk('K8','<b>K8</b>: total net pay of IT staff.','=SUMIF(C2:C9,"IT",I2:I9)','SUMIF')]});
+mix({id:'mix-practical-2',kind:'practical',title:'Project 2: quarterly sales report',
+story:'Your manager wants a Q1 report: revenue by region with each region\'s share, the best region, Laptop units, and the average order value.',
+data:add(pk(D.SALES,[0,1,2,3,4,5],['Revenue']),0,{I1:'Region',J1:'Revenue',K1:'Share',I2:'North',I3:'South',I4:'East',I5:'West',I7:'Best region',I8:'Laptop units',I9:'Avg order value'}),
+fmt:{F:'inr',G:'inr',J:'inr',K:'pct'},cfmt:{J8:'gen',J9:'inr'},
+tasks:[tk('G2:G13','<b>G2</b>: revenue = Units × Price. Fill down.','=E2*F2'),
+tk('J2:J5','<b>J2</b>: revenue for the region in I2 with SUMIF. Fill down.','=SUMIF($C$2:$C$13,I2,$G$2:$G$13)','SUMIF',null,'$'),
+tk('K2:K5','<b>K2</b>: share = region revenue ÷ total of J2:J5 (lock it). Fill down.','=J2/SUM($J$2:$J$5)','SUM',null,'$'),
+tk('J7','<b>J7</b>: name of the region with the most revenue.','=INDEX(I2:I5,MATCH(MAX(J2:J5),J2:J5,0))',['INDEX','MATCH','MAX']),
+tk('J8','<b>J8</b>: total Laptop units.','=SUMIF(D2:D13,"Laptop",E2:E13)','SUMIF'),
+tk('J9','<b>J9</b>: average revenue per order, rounded to whole rupees.','=ROUND(AVERAGE(G2:G13),0)',['ROUND','AVERAGE'])]});
+mix({id:'mix-practical-3',kind:'practical',title:'Project 3: inventory & reorder',
+story:'You manage an office store room. Flag items to reorder, plan order quantities (top up to twice the reorder level), value the stock, and build a quick item finder.',
+data:add(pk(D.INV,[0,1,2,3,4],['Value','Status','Order qty']),0,{J2:'Items to reorder',J3:'Total stock value',J4:'Office stock value',J6:'Find item',K6:'Chair',J7:'Stock',J8:'Status'}),
+fmt:{E:'inr',F:'inr'},cfmt:{K3:'inr',K4:'inr'},
+tasks:[tk('F2:F9','<b>F2</b>: value = Stock × Cost. Fill down.','=C2*E2'),
+tk('G2:G9','<b>G2</b>: "Reorder" if Stock ≤ Reorder level, otherwise "OK". Fill down.','=IF(C2<=D2,"Reorder","OK")','IF'),
+tk('H2:H9','<b>H2</b>: if Reorder, order (Reorder × 2) − Stock, otherwise 0. Fill down.','=IF(G2="Reorder",D2*2-C2,0)','IF'),
+tk('K2','<b>K2</b>: count items to reorder.','=COUNTIF(G2:G9,"Reorder")','COUNTIF'),
+tk('K3','<b>K3</b>: total stock value.','=SUM(F2:F9)','SUM'),
+tk('K4','<b>K4</b>: value of Office items.','=SUMIF(B2:B9,"Office",F2:F9)','SUMIF'),
+tk('K7','<b>K7</b>: stock of the item in K6 with XLOOKUP ("Not found" if missing).','=XLOOKUP(K6,A2:A9,C2:C9,"Not found")','XLOOKUP'),
+tk('K8','<b>K8</b>: status of that item with XLOOKUP.','=XLOOKUP(K6,A2:A9,G2:G9,"-")','XLOOKUP')]});
+mix({id:'mix-practical-4',kind:'practical',title:'Project 4: class report card',
+story:'Produce the term report card: totals, percentages, grades from the grade table (K:L), ranks, remarks and class statistics.',
+data:add(pk(D.STU,[0,1,2,3],['Total','Percent','Grade','Rank','Remarks']),0,{K1:'From',L1:'Grade',K2:'0%',L2:'F',K3:'40%',L3:'D',K4:'55%',L4:'C',K5:'70%',L5:'B',K6:'85%',L6:'A',A11:'Class topper',A12:'Students passed (not F)',A13:'Class average %'}),
+fmt:{F:'pct',K:'pct'},cfmt:{B13:'pct'},
+tasks:[tk('E2:E9','<b>E2</b>: total marks. Fill down.','=SUM(B2:D2)','SUM'),
+tk('F2:F9','<b>F2</b>: percent = Total ÷ 300. Fill down.','=E2/300'),
+tk('G2:G9','<b>G2</b>: grade with an approximate VLOOKUP on $K$2:$L$6. Fill down.','=VLOOKUP(F2,$K$2:$L$6,2,TRUE)','VLOOKUP',null,'$'),
+tk('H2:H9','<b>H2</b>: rank by total (highest = 1). Fill down.','=RANK(E2,$E$2:$E$9)','RANK',null,'$'),
+tk('I2:I9','<b>I2</b>: "Top 3" if rank ≤ 3; else "Needs support" if grade is "F"; else "Good". Fill down.','=IF(H2<=3,"Top 3",IF(G2="F","Needs support","Good"))','IF'),
+tk('B11','<b>B11</b>: name of the student with the highest total.','=INDEX(A2:A9,MATCH(MAX(E2:E9),E2:E9,0))',['INDEX','MATCH']),
+tk('B12','<b>B12</b>: count grades that are not "F".','=COUNTIF(G2:G9,"<>F")','COUNTIF'),
+tk('B13','<b>B13</b>: class average percent.','=AVERAGE(F2:F9)','AVERAGE')]});
+</script>
+<script>{
+const E=Engine;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LSK='excellab.v1';
+let store={done:{},work:{}};
+try{const s=JSON.parse(localStorage.getItem(LSK)||'null');if(s&&typeof s==='object')store=Object.assign(store,s);}catch(e){}
+const save=()=>{try{localStorage.setItem(LSK,JSON.stringify(store));}catch(e){}};
+const mq=window.matchMedia('(max-width: 900px)');
+
+/* ---------- registry ---------- */
+const SHEETS={},ORDER=[];
+const reg=(s,lv)=>{s.level=lv;s.tasks=s.tasks||[];SHEETS[s.id]=s;ORDER.push(s.id);};
+LEVELS.forEach((lv,i)=>{lv.n=i+1;lv.items.forEach(it=>{if(it.type==='topic'){reg(it.practice,lv);reg(it.practical,lv);}else reg(it.sheet,lv);});});
+const SANDBOX={id:'sandbox',kind:'sandbox',title:'Sandbox',intro:'<p>A blank sheet for trying anything: formulas, copying, the fill handle. Nothing is checked, and your work is saved in this browser.</p>',data:[],rows:40,cols:15,tasks:[]};
+SHEETS.sandbox=SANDBOX;
+const FNAMES=E.INFO.map(f=>f.n);
+const INFO={};E.INFO.forEach(f=>INFO[f.n]=f);
+const KIND={lesson:'Lesson',practice:'Practice',practical:'Practical',sandbox:'Sandbox'};
+const doneCount=()=>ORDER.filter(id=>store.done[id]).length;
+
+/* ---------- helpers ---------- */
+function cellsOf(spec){const[a,b]=spec.split(':');const A=E.parseAddr(a),B=b?E.parseAddr(b):A;const out=[];for(let r=A.r;r<=B.r;r++)for(let c=A.c;c<=B.c;c++)out.push({r,c,k:E.addr(r,c),dr:r-A.r,dc:c-A.c});return out;}
+function buildSheet(def){
+  const data=def.data||[];let rows=Math.max(def.rows||0,data.length+4,14),cols=Math.max(def.cols||0,7,...data.map(r=>r.length+1));
+  for(const t of def.tasks)for(const x of cellsOf(t.c)){rows=Math.max(rows,x.r+3);cols=Math.max(cols,x.c+2);}
+  const sh=new E.Sheet(rows,cols);
+  data.forEach((row,r)=>(row||[]).forEach((v,c)=>{if(v!==''&&v!=null)sh.cells[E.addr(r,c)]=String(v);}));
+  for(const[k,f]of Object.entries(def.fmt||{}))if(f)sh.colFmt[E.colToNum(k)]=f;
+  for(const[k,f]of Object.entries(def.cfmt||{}))if(f)sh.cfmt[k]=f;
+  return sh;
+}
+function solSheet(def){const s=buildSheet(def);for(const t of def.tasks)if(t.s!==undefined)cellsOf(t.c).forEach((x,i)=>{const raw=Array.isArray(t.s)?t.s[i]:t.s;s.cells[x.k]=String(E.shiftFormula(String(raw),x.dr,x.dc));});return s;}
+const show=v=>v==null||v===''?'(empty)':E.isErr(v)?v.err:typeof v==='string'?'"'+v+'"':typeof v==='boolean'?(v?'TRUE':'FALSE'):String(+v.toPrecision(10));
+function same(a,b,loose){
+  if(a===''||a===undefined)a=null;if(b===''||b===undefined)b=null;
+  if(E.isErr(a)||E.isErr(b))return E.isErr(a)&&E.isErr(b)&&a.err===b.err;
+  if(typeof a==='number'&&typeof b==='number')return Math.abs(a-b)<=1e-6*Math.max(1,Math.abs(b));
+  if(loose&&typeof a==='string'&&typeof b==='string')return a.trim().toLowerCase()===b.trim().toLowerCase();
+  return a===b;
+}
+const stripStr=s=>s.replace(/"(?:[^"]|"")*"/g,'""');
+function checkCell(t,x){
+  const raw=cur.sh.raw(x.k);
+  if(raw==='')return{x,ok:false,empty:true,msg:x.k+' is still empty.'};
+  if(t.any)return{x,ok:true};
+  const sol=Array.isArray(t.s)?t.s[cellsOf(t.c).findIndex(y=>y.k===x.k)]:t.s;
+  const isF=typeof sol==='string'&&sol[0]==='=';
+  if(isF){
+    if(raw[0]!=='=')return{x,ok:false,msg:x.k+' needs a formula (start with =), not a typed answer.'};
+    const rs=stripStr(raw);
+    if(/[A-Z]{1,3}\$?\d/.test(stripStr(sol))&&!/(^|[^A-Za-z0-9_.])\$?[A-Za-z]{1,3}\$?\d+(?![A-Za-z0-9_(.])/.test(rs))return{x,ok:false,msg:x.k+': use cell references, not typed numbers.'};
+    for(const f of[].concat(t.f||[]))if(!new RegExp('(^|[^A-Z.])'+f.replace('.','\\.')+'\\s*\\(','i').test(rs))return{x,ok:false,msg:x.k+' should use the '+f+' function.'};
+    for(const m of[].concat(t.m||[]))if(!rs.includes(m))return{x,ok:false,msg:x.k+' should include '+m+(m==='$'?' to lock a reference.':'.')};
+  }
+  const got=cur.sh.get(x.r,x.c),exp=cur.sol.get(x.r,x.c);
+  if(!same(got,exp,!isF))return{x,ok:false,msg:x.k+' shows '+show(got)+', expected '+show(exp)+'.'};
+  return{x,ok:true};
+}
+function checkTask(t){const res=cellsOf(t.c).map(x=>checkCell(t,x));const bad=res.find(r=>!r.ok);return{ok:!bad,res,msg:bad&&bad.msg,empty:res.every(r=>r.empty)};}
+
+/* ---------- shell ---------- */
+const main=$('#main'),side=$('#side');
+function progress(){const n=doneCount(),T=ORDER.length;$('#progTxt').textContent=n+' of '+T+' sheets done';$('#progBar').style.width=(100*n/T)+'%';}
+function itemDone(it){return it.type==='topic'?[it.practice.id,it.practical.id].filter(id=>store.done[id]).length:store.done[it.sheet.id]?1:0;}
+function lvCounts(lv){let d=0,t=0;lv.items.forEach(it=>{const n=it.type==='topic'?2:1;t+=n;d+=itemDone(it);});return[d,t];}
+function renderSide(curId){
+  const ck=id=>store.done[id]?'<i class="ck" aria-label="done">✓</i>':'';
+  let h='<a class="sl home'+(curId===''||curId==='home'?' on':'')+'" href="#home">Home & roadmap</a>';
+  LEVELS.forEach(lv=>{const[d,t]=lvCounts(lv);const open=lv.items.some(it=>(it.sheet&&it.sheet.id===curId)||(it.practice&&(it.practice.id===curId||it.practical.id===curId)));
+    h+=`<details${open?' open':''}><summary><span class="ln">${lv.n}</span><span class="lt">${esc(lv.name)}</span><span class="lc">${d}/${t}</span></summary>`;
+    lv.items.forEach(it=>{
+      if(it.type==='topic')h+=`<div class="tp${curId.startsWith(it.id+'-')?' on':''}"><span class="tn">${esc(it.name)}</span><a href="#${it.practice.id}" class="chip${curId===it.practice.id?' on':''}">${ck(it.practice.id)}Practice</a><a href="#${it.practical.id}" class="chip${curId===it.practical.id?' on':''}">${ck(it.practical.id)}Practical</a></div>`;
+      else h+=`<a class="sl${curId===it.sheet.id?' on':''}" href="#${it.sheet.id}">${ck(it.sheet.id)}<span>${esc(it.sheet.title)}</span></a>`;});
+    h+='</details>';});
+  h+=`<div class="extra"><a class="sl${curId==='sandbox'?' on':''}" href="#sandbox">Sandbox: blank sheet</a><a class="sl${curId==='reference'?' on':''}" href="#reference">Formula reference</a></div>`;
+  h+='<p class="by">Created by <b>Sriyansh Srivastava</b><br><a class="li" href="https://www.linkedin.com/in/sriyanshsri/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> Connect on LinkedIn</a></p>';
+  side.innerHTML=h;progress();
+  const on=side.querySelector('.on');if(on&&!mq.matches)on.scrollIntoView({block:'nearest'});
+}
+function openSide(){document.body.classList.add('nav-open');}
+function closeSide(){document.body.classList.remove('nav-open');}
+$('#menuBtn').addEventListener('click',()=>document.body.classList.toggle('nav-open'));
+$('#scrim').addEventListener('click',closeSide);
+
+/* ---------- home ---------- */
+function renderHome(){
+  cur=null;document.title='ExcelLab: learn Excel by doing';
+  const firstOpen=ORDER.find(id=>!store.done[id])||ORDER[0];
+  const nT=TOPICS.length;
+  main.innerHTML=`<div class="view"><section class="hero"><div class="hero-in"><div class="hero-txt">
+  <h1>Learn Excel by doing it, from A to Z</h1>
+  <p>Every lesson opens a real, working spreadsheet. Type formulas, fill them down, and get instant feedback on each task. You start with clicking a cell and finish with payroll and sales reports.</p>
+  <div class="cta"><a class="btn pri" href="#${firstOpen}">${doneCount()?'Continue where you left off':'Start lesson 1'}</a><a class="btn ghost" href="#sandbox">Open a blank sheet</a></div>
+  <ul class="facts"><li><b>${LEVELS.length}</b> levels</li><li><b>${nT}</b> formula topics</li><li><b>${ORDER.length}</b> checked sheets</li></ul></div>
+  <div class="demo" aria-hidden="true"><div class="dfb"><span>E2</span><i>fx</i><code id="demoF"></code></div>
+  <table><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+  <tr><th>1</th><td>Name</td><td>Maths</td><td>Science</td><td>English</td><td>Total</td></tr>
+  <tr><th>2</th><td>Aarav</td><td class="n hl">78</td><td class="n hl">85</td><td class="n hl">69</td><td class="n res" id="demoR"></td></tr>
+  <tr><th>3</th><td>Diya</td><td class="n">92</td><td class="n">88</td><td class="n">95</td><td class="n"></td></tr>
+  <tr><th>4</th><td>Kabir</td><td class="n">45</td><td class="n">52</td><td class="n">61</td><td class="n"></td></tr></table>
+  <div class="tick" id="demoT">✓ Task complete</div></div></div></section>
+  <section class="band"><h2 class="sh">Your roadmap</h2><p class="sub">Work top to bottom, or jump to any formula. Each formula has a <b>Practice</b> sheet for the basics and a <b>Practical</b> sheet with a real-world problem.</p>
+  <div class="levels">${LEVELS.map(lv=>{const[d,t]=lvCounts(lv);return`<article class="lv"><header><span class="ln">${lv.n}</span><div><h3>${esc(lv.name)}</h3><p>${esc(lv.blurb)}</p></div></header>
+  <div class="meter"><i style="width:${100*d/t}%"></i></div><p class="mc">${d} of ${t} done</p>
+  <ul>${lv.items.map(it=>it.type==='topic'?`<li><span>${esc(it.name)}</span><a href="#${it.practice.id}" class="chip${store.done[it.practice.id]?' dn':''}">Practice</a><a href="#${it.practical.id}" class="chip${store.done[it.practical.id]?' dn':''}">Practical</a></li>`:`<li><a href="#${it.sheet.id}" class="lk${store.done[it.sheet.id]?' dn':''}">${esc(it.sheet.title)}</a></li>`).join('')}</ul></article>`;}).join('')}</div></section>
+  <section class="band alt"><h2 class="sh">How a sheet works</h2><div class="how">
+  <div><b>1. Read</b><p>Each sheet starts with a short lesson: what the formula does, its syntax and an example.</p></div>
+  <div><b>2. Do</b><p>Type in the live grid. Cells you need to fill have a small corner mark. Correct cells turn green as you go.</p></div>
+  <div><b>3. Check</b><p>Press <i>Check my work</i> for hints on anything wrong. Finish all tasks to mark the sheet done. Progress is saved in this browser.</p></div></div>
+  <h3 class="kh">Keyboard shortcuts</h3><div><table class="keys"><tr><td><kbd>Enter</kbd> / <kbd>Tab</kbd></td><td>confirm and move down / right</td></tr><tr><td><kbd>F2</kbd> or double-click</td><td>edit a cell</td></tr><tr><td><kbd>Esc</kbd></td><td>cancel editing</td></tr><tr><td><kbd>Shift</kbd> + arrows / drag</td><td>select a range</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd></td><td>copy / cut / paste (formulas adjust)</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd> / <kbd>R</kbd></td><td>fill down / fill right</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Y</kbd></td><td>undo / redo</td></tr><tr><td><kbd>Delete</kbd></td><td>clear selected cells</td></tr></table></div>
+  <p class="fine">ExcelLab runs a built-in spreadsheet engine with ${FNAMES.length} Excel functions. Formulas you learn here work the same way in Microsoft Excel and Google Sheets. All names and figures in the sheets are made-up sample data.</p></section>
+  <footer class="foot"><div class="foot-in"><span><b>ExcelLab</b> · Learn Excel from A to Z</span><span>Created by <b>Sriyansh Srivastava</b> · <a class="li" href="https://www.linkedin.com/in/sriyanshsri/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a></span></div></footer></div>`;
+  demo();reveal();countUp();
+}
+function reveal(){
+  const els=[...main.querySelectorAll('.lv,.how>div,.keys,.sh,.sub')];
+  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.08});
+  els.forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(el.classList.contains('lv')?(i%3)*0.08:0)+'s');io.observe(el);});
+  main.querySelectorAll('.meter i').forEach(m=>{const w=m.style.width;m.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>m.style.width=w));});
+}
+function countUp(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  main.querySelectorAll('.facts b').forEach(b=>{const end=+b.textContent;const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/1100);b.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);};b.textContent='0';requestAnimationFrame(step);});
+}
+let demoTimer=null;
+function demo(){clearInterval(demoTimer);const f='=SUM(B2:D2)';let i=0;const F=$('#demoF'),R=$('#demoR'),T=$('#demoT');if(!F)return;
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){F.textContent=f;R.textContent='232';T.classList.add('on');return;}
+  demoTimer=setInterval(()=>{if(!document.body.contains(F)){clearInterval(demoTimer);return;}i++;
+    if(i<=f.length){F.textContent=f.slice(0,i);R.textContent='';T.classList.remove('on');}
+    else if(i===f.length+2){R.textContent='232';T.classList.add('on');}
+    else if(i>f.length+16)i=0;},160);}
+
+/* ---------- reference ---------- */
+function renderRef(){
+  cur=null;document.title='Formula reference · ExcelLab';
+  const topicOf=n=>TOPICS.find(t=>t.name.split(/[^A-Z.]+/).includes(n));
+  main.innerHTML=`<section class="band ref view"><h1 class="sh">Formula reference</h1><p class="sub">Every function this site's spreadsheet understands. Tap a practice link to try it.</p>
+  <input id="refQ" class="search" placeholder="Search functions, e.g. lookup or date" aria-label="Search functions">
+  <div id="refL" class="refl"></div></section>`;
+  const draw=()=>{const q=$('#refQ').value.trim().toLowerCase();
+    $('#refL').innerHTML=E.INFO.filter(f=>!q||(f.n+' '+f.d).toLowerCase().includes(q)).map(f=>{const t=topicOf(f.n);return`<div class="rf"><code>${esc(f.sig)}</code><p>${esc(f.d)}</p>${t?`<a href="#${t.practice.id}">Practice</a> <a href="#${t.practical.id}">Practical</a>`:''}</div>`;}).join('')||'<p class="sub">No match.</p>';};
+  $('#refQ').addEventListener('input',draw);draw();
+}
+
+/* ---------- sheet view ---------- */
+let cur=null;
+let tds=[];
+function openSheet(def){
+  const sh=buildSheet(def);const saved=store.work[def.id];
+  if(saved&&typeof saved==='object')sh.cells=Object.assign({},saved);
+  cur={def,sh,sol:solSheet(def),a:{r:0,c:0},b:{r:0,c:0},editing:false,checked:false,open:new Set(),undo:[],redo:[],pick:null,src:'cell'};
+  if(def.tasks.length){const f=cellsOf(def.tasks[0].c)[0];cur.a={r:f.r,c:f.c};cur.b={...cur.a};}
+  document.title=def.title+' · ExcelLab';
+  renderSheetView();
+}
+function renderSheetView(){
+  const d=cur.def,lv=d.level;
+  const idx=ORDER.indexOf(d.id),next=ORDER[idx+1],prev=ORDER[idx-1];
+  const syn=d.syn?`<div class="syn"><code>${esc(d.syn)}</code></div>`:'';
+  const args=d.args&&d.args.length?`<dl class="args">${d.args.map(([n,x])=>`<dt><code>${esc(n)}</code></dt><dd>${esc(x)}</dd>`).join('')}</dl>`:'';
+  const exm=d.ex?/^((?:[^\s"]|"[^"]*")+)\s*(.*)$/.exec(d.ex):null;const ex=exm?`<p class="ex"><span>Example</span> <code>${esc(exm[1])}</code> ${esc(exm[2])}</p>`:'';
+  const story=d.story?`<div class="story"><b>The situation</b><p>${esc(d.story)}</p></div>`:'';
+  const learn=(d.about||d.intro)?`<details class="learn" ${mq.matches&&d.kind!=='lesson'?'':'open'}><summary>${d.kind==='lesson'?'Lesson':'How '+esc(d.topic||'it')+' works'}</summary>${d.about?'<p>'+d.about+'</p>':''}${d.intro||''}${syn}${args}${ex}</details>`:'';
+  main.innerHTML=`<div class="sv view"><aside class="brief">
+  <p class="crumb">${lv?'Level '+lv.n+' · '+esc(lv.name):'Free practice'}</p>
+  <h1>${esc(d.topic||d.title)} <span class="badge ${d.kind}">${KIND[d.kind]||'Sheet'}</span></h1>
+  ${story}${learn}
+  ${d.tasks.length?`<div class="th"><h2>Tasks</h2><span id="score"></span></div><ol id="tasks" class="tasks"></ol>
+  <div class="acts"><button id="checkBtn" class="btn pri">Check my work</button><button id="resetBtn" class="btn">Reset sheet</button></div>
+  <div id="done" class="done" hidden><b>Sheet complete!</b><p>Nice work. Every task is correct.</p>${next?`<a class="btn pri" href="#${next}">Next: ${esc(SHEETS[next].title)} →</a>`:'<a class="btn pri" href="#home">Back to roadmap</a>'}</div>`
+  :`<div class="acts"><button id="resetBtn" class="btn">Clear sheet</button></div>`}
+  <nav class="pn">${prev?`<a href="#${prev}">← ${esc(SHEETS[prev].title)}</a>`:'<span></span>'}${next?`<a href="#${next}">${esc(SHEETS[next].title)} →</a>`:''}</nav>
+  </aside>
+  <section class="wb" aria-label="Spreadsheet">
+  <div class="tools" role="toolbar">
+   <button data-a="undo" title="Undo (Ctrl+Z)">↶ Undo</button><button data-a="redo" title="Redo (Ctrl+Y)">↷ Redo</button><span class="sep"></span>
+   <button data-a="copy" title="Copy (Ctrl+C)">Copy</button><button data-a="cut" title="Cut (Ctrl+X)">Cut</button><button data-a="paste" title="Paste (Ctrl+V)">Paste</button><span class="sep"></span>
+   <button data-a="down" title="Fill down (Ctrl+D)">Fill ↓</button><button data-a="right" title="Fill right (Ctrl+R)">Fill →</button><button data-a="clear" title="Clear (Delete)">Clear</button>
+  </div>
+  <div class="fbar"><div id="nameBox" class="nb">A1</div><span class="fx">fx</span><input id="fb" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Formula bar" enterkeyhint="done"></div>
+  <div id="sig" class="sig" aria-live="polite"></div>
+  <div id="wrap" class="wrap"><table id="g" class="g"></table><input id="ed" class="ed" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Cell editor"><div id="fillH" class="fillh" title="Drag to fill"></div><div id="cbox" class="cbox"></div></div>
+  </section></div>`;
+  renderGrid();renderTasks(false);
+  $('#fb').addEventListener('focus',()=>{if(!cur.editing)startEdit(null,'bar');else if(cur.src!=='bar'){cur.src='bar';}});
+  $('#fb').addEventListener('input',()=>{if(!cur.editing){startEdit(null,'bar');}cur.src='bar';$('#ed').value=$('#fb').value;onEditInput();});
+  $('#fb').addEventListener('keydown',edKey);
+  $('#ed').addEventListener('input',()=>{$('#fb').value=$('#ed').value;onEditInput();});
+  $('#ed').addEventListener('keydown',edKey);
+  ['click','keyup'].forEach(ev=>{$('#ed').addEventListener(ev,onCaret);$('#fb').addEventListener(ev,onCaret);});
+  const W=$('#wrap');
+  W.addEventListener('pointerdown',gridDown);
+  W.addEventListener('mousedown',e=>{if(e.target.closest('td,th')&&e.target.id!=='ed')e.preventDefault();});
+  W.addEventListener('dblclick',e=>{const td=e.target.closest('td');if(!td||cur.editing)return;select(+td.dataset.r,+td.dataset.c,false);startEdit(null,'cell');});
+  W.addEventListener('scroll',()=>{if(cur.editing)placeEditor();hideAC();});
+  $('#fillH').addEventListener('pointerdown',fillDown0);
+  main.querySelector('.tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(cur.editing)commit();const a=b.dataset.a;
+    ({undo,redo,copy:()=>copy(false),cut:()=>copy(true),paste:pasteBtn,down:()=>fillDir('down'),right:()=>fillDir('right'),clear:clearSel})[a]();});
+  const cb=$('#checkBtn');if(cb)cb.addEventListener('click',()=>{if(cur.editing)commit();cur.checked=true;cur.sol.cache={};renderTasks(true);paint();});
+  $('#resetBtn').addEventListener('click',resetSheet);
+  updateBar();
+}
+function resetSheet(){
+  const b=$('#resetBtn');
+  if(b.dataset.arm!=='1'){b.dataset.arm='1';const t=b.textContent;b.textContent='Tap again to reset';setTimeout(()=>{if(b.isConnected){b.dataset.arm='';b.textContent=t;}},2500);return;}
+  delete store.work[cur.def.id];save();openSheet(cur.def);
+}
+function colWidths(){
+  const sh=cur.sh,sol=cur.sol,w=[];
+  for(let c=0;c<sh.cols;c++){let m=3;for(let r=0;r<sh.rows;r++){for(const s of[sh,sol]){const v=s.get(r,c);if(v!=null){const t=E.display(v,s.fmtOf(r,c));m=Math.max(m,t.length);}}}w.push(Math.round(Math.min(260,Math.max(72,m*7.4+22))));}
+  return w;
+}
+function renderGrid(){
+  const sh=cur.sh,ws=colWidths();
+  let h='<colgroup><col style="width:44px">'+ws.map(w=>`<col style="width:${w}px">`).join('')+'</colgroup><thead><tr><th class="corner"></th>';
+  for(let c=0;c<sh.cols;c++)h+=`<th class="ch" data-c="${c}">${E.numToCol(c)}</th>`;
+  h+='</tr></thead><tbody>';
+  for(let r=0;r<sh.rows;r++){h+=`<tr><th class="rh" data-r="${r}">${r+1}</th>`;for(let c=0;c<sh.cols;c++)h+=`<td data-r="${r}" data-c="${c}"></td>`;h+='</tr>';}
+  const g=$('#g');g.innerHTML=h+'</tbody>';g.style.width=(44+ws.reduce((a,b)=>a+b,0))+'px';
+  tds=[];g.querySelectorAll('tbody tr').forEach((tr,r)=>{tds[r]=[...tr.querySelectorAll('td')];});
+  cur.tgt={};cur.def.tasks.forEach((t,i)=>cellsOf(t.c).forEach(x=>cur.tgt[x.k]=i));
+  paint();
+}
+function paint(){
+  const sh=cur.sh;sh.cache={};
+  const prevOk=cur.okSet||null;cur.okSet=new Set();
+  const status={};cur.results=cur.def.tasks.map(t=>{const r=checkTask(t);r.res.forEach(c=>status[c.x.k]=c.ok?'ok':(c.empty?'':'bad'));return r;});
+  for(let r=0;r<sh.rows;r++)for(let c=0;c<sh.cols;c++){
+    const td=tds[r][c],k=E.addr(r,c),v=sh.get(r,c);
+    td.textContent=E.display(v,sh.fmtOf(r,c));
+    let cls='';if(typeof v==='number')cls+=' n';else if(typeof v==='boolean'||E.isErr(v))cls+=' cn';if(E.isErr(v))cls+=' er';
+    if(k in cur.tgt){cls+=' tg';const s=status[k];if(s==='ok'){cls+=' ok';cur.okSet.add(k);if(prevOk&&!prevOk.has(k))cls+=' flash';}else if(s==='bad'&&cur.checked)cls+=' bad';}
+    td.className=cls.trim();
+  }
+  paintSel();
+}
+function rng(){return{r1:Math.min(cur.a.r,cur.b.r),r2:Math.max(cur.a.r,cur.b.r),c1:Math.min(cur.a.c,cur.b.c),c2:Math.max(cur.a.c,cur.b.c)};}
+function paintSel(){
+  const R=rng();const W=$('#wrap');if(!W)return;
+  const A=tds[R.r1][R.c1],B=tds[R.r2][R.c2],box=$('#cbox');
+  box.style.left=A.offsetLeft-1+'px';box.style.top=A.offsetTop-1+'px';box.style.width=B.offsetLeft+B.offsetWidth-A.offsetLeft+1+'px';box.style.height=B.offsetTop+B.offsetHeight-A.offsetTop+1+'px';
+  box.classList.toggle('multi',R.r1!==R.r2||R.c1!==R.c2);
+  const act=tds[cur.a.r][cur.a.c];box.style.setProperty('--ax',act.offsetLeft-A.offsetLeft+'px');box.style.setProperty('--ay',act.offsetTop-A.offsetTop+'px');box.style.setProperty('--aw',act.offsetWidth+'px');box.style.setProperty('--ah',act.offsetHeight+'px');
+  const f=$('#fillH');f.style.left=B.offsetLeft+B.offsetWidth-5+'px';f.style.top=B.offsetTop+B.offsetHeight-5+'px';f.style.display=cur.editing?'none':'block';
+  $('#g').querySelectorAll('th.hi').forEach(t=>t.classList.remove('hi'));
+  const ths=$('#g').querySelectorAll('thead th.ch');for(let c=R.c1;c<=R.c2;c++)ths[c].classList.add('hi');
+  for(let r=R.r1;r<=R.r2;r++)tds[r][0].parentNode.firstChild.classList.add('hi');
+  if(!cur.editing)updateBar();
+}
+function updateBar(){
+  const k=E.addr(cur.a.r,cur.a.c),R=rng();
+  $('#nameBox').textContent=R.r1===R.r2&&R.c1===R.c2?k:E.addr(R.r1,R.c1)+':'+E.addr(R.r2,R.c2);
+  if(!cur.editing)$('#fb').value=cur.sh.raw(k);
+  const v=cur.sh.get(cur.a.r,cur.a.c),sig=$('#sig');
+  if(E.isErr(v)){const why={'#DIV/0!':'Dividing by zero or by an empty cell.','#VALUE!':'Maths on text, or a wrong kind of value in a function.','#NAME?':'Excel doesn\'t recognise a name. Check spelling, or put text in "quotes".','#N/A':'A lookup didn\'t find the value.','#REF!':'A reference points outside the sheet or the table.','#NUM!':'An impossible number.','#CIRC!':'Circular reference: the formula depends on its own cell.','#SPILL!':'The formula returns many values; this sheet shows one per cell.','#ERROR!':'The formula can\'t be read.'}[v.err]||'';sig.innerHTML=`<span class="e">${esc(v.err)}</span> ${esc(v.msg||why)}`;}
+  else sig.innerHTML='';
+}
+function scrollIntoCell(r,c){const td=tds[r][c],W=$('#wrap');const L=td.offsetLeft,T=td.offsetTop;
+  if(L-44<W.scrollLeft)W.scrollLeft=L-44;else if(L+td.offsetWidth>W.scrollLeft+W.clientWidth)W.scrollLeft=L+td.offsetWidth-W.clientWidth+4;
+  if(T-30<W.scrollTop)W.scrollTop=T-30;else if(T+td.offsetHeight>W.scrollTop+W.clientHeight)W.scrollTop=T+td.offsetHeight-W.clientHeight+4;}
+function select(r,c,extend){r=Math.max(0,Math.min(cur.sh.rows-1,r));c=Math.max(0,Math.min(cur.sh.cols-1,c));if(extend)cur.b={r,c};else{cur.a={r,c};cur.b={r,c};}paintSel();scrollIntoCell(r,c);}
+
+/* ---------- tasks ---------- */
+function renderTasks(showMsgs){
+  const ol=$('#tasks');if(!ol)return;
+  const res=cur.results;const n=res.filter(r=>r.ok).length;const prevT=cur.okTasks;cur.okTasks=res.map(r=>r.ok);
+  ol.innerHTML=cur.def.tasks.map((t,i)=>{const r=res[i];const st=r.ok?'ok':(cur.checked&&!r.ok?'bad':'');
+    const ans=t.any?'Anything you like.':Array.isArray(t.s)?t.s.map(x=>esc(x)).join(', '):esc(t.s);
+    const fill=cellsOf(t.c).length>1&&typeof t.s==='string'&&t.s[0]==='='?' <span class="mut">in '+t.c.split(':')[0]+', then fill to '+t.c.split(':')[1]+'</span>':'';
+    return`<li class="${st}${r.ok&&prevT&&!prevT[i]?' just':''}" style="${prevT?'animation:none':''}"><span class="st" aria-hidden="true">${r.ok?'✓':st==='bad'?'!':i+1}</span><div class="tx"><p>${t.t}</p>
+    <div class="tb"><button class="cellchip" data-c="${t.c}">${t.c}</button>${t.h?`<button class="lnk" data-h="${i}">Hint</button>`:''}${t.s!==undefined||t.any?`<button class="lnk" data-s="${i}">${cur.open.has('s'+i)?'Hide':'Show'} answer</button>`:''}</div>
+    ${t.h?`<p class="hint" id="h${i}" ${cur.open.has('h'+i)?'':'hidden'}>${esc(t.h)}</p>`:''}<p class="ans" id="s${i}" ${cur.open.has('s'+i)?'':'hidden'}><code>${ans}</code>${fill}</p>
+    ${st==='bad'&&r.msg?`<p class="why">${esc(r.msg)}</p>`:''}</div></li>`;}).join('');
+  $('#score').textContent=n+' / '+res.length;
+  ol.querySelectorAll('.cellchip').forEach(b=>b.addEventListener('click',()=>{const cs=cellsOf(b.dataset.c);select(cs[0].r,cs[0].c,false);if(cs.length>1)select(cs[cs.length-1].r,cs[cs.length-1].c,true);cur.a={r:cs[0].r,c:cs[0].c};paintSel();if(mq.matches)$('.wb').scrollIntoView({behavior:'smooth',block:'start'});}));
+  ol.querySelectorAll('[data-h]').forEach(b=>b.addEventListener('click',()=>{const p=$('#h'+b.dataset.h);p.hidden=!p.hidden;cur.open[p.hidden?'delete':'add']('h'+b.dataset.h);}));
+  ol.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{const p=$('#s'+b.dataset.s);p.hidden=!p.hidden;b.textContent=p.hidden?'Show answer':'Hide answer';cur.open[p.hidden?'delete':'add']('s'+b.dataset.s);}));
+  const all=n===res.length&&res.length>0;
+  $('#done').hidden=!all;
+  if(all&&!store.done[cur.def.id]){store.done[cur.def.id]=Date.now();save();renderSide(cur.def.id);celebrate();}
+}
+function celebrate(){const d=$('#done');if(!d)return;d.classList.remove('pop');void d.offsetWidth;d.classList.add('pop');if(!mq.matches)return;d.scrollIntoView({behavior:'smooth',block:'center'});}
+
+/* ---------- changes & undo ---------- */
+function setCells(ch,skipUndo){
+  const rec=[];for(const{k,raw}of ch){const before=cur.sh.raw(k);const after=raw==null?'':String(raw);if(before===after)continue;rec.push({k,before,after});cur.sh.set(k,after);}
+  if(!rec.length)return;
+  if(!skipUndo){cur.undo.push(rec);if(cur.undo.length>200)cur.undo.shift();cur.redo=[];}
+  if(cur.def.id){store.work[cur.def.id]=Object.assign({},cur.sh.cells);save();}
+  paint();renderTasks(cur.checked);
+}
+function undo(){const rec=cur.undo.pop();if(!rec)return;rec.slice().reverse().forEach(x=>cur.sh.set(x.k,x.before));cur.redo.push(rec);store.work[cur.def.id]=Object.assign({},cur.sh.cells);save();paint();renderTasks(cur.checked);}
+function redo(){const rec=cur.redo.pop();if(!rec)return;rec.forEach(x=>cur.sh.set(x.k,x.after));cur.undo.push(rec);store.work[cur.def.id]=Object.assign({},cur.sh.cells);save();paint();renderTasks(cur.checked);}
+function clearSel(){const R=rng(),ch=[];for(let r=R.r1;r<=R.r2;r++)for(let c=R.c1;c<=R.c2;c++)ch.push({k:E.addr(r,c),raw:''});setCells(ch);}
+
+/* ---------- editing ---------- */
+const act=()=>cur.src==='bar'?$('#fb'):$('#ed');
+function startEdit(initial,src){
+  if(!cur)return;cur.editing=true;cur.src=src||'cell';cur.pick=null;cur.b={...cur.a};
+  const raw=initial==null?cur.sh.raw(E.addr(cur.a.r,cur.a.c)):initial;
+  const ed=$('#ed'),fb=$('#fb');ed.value=raw;fb.value=raw;
+  ed.style.display='block';placeEditor();paintSel();
+  const inp=act();if(document.activeElement!==inp)inp.focus({preventScroll:true});
+  if(cur.src==='cell'){const n=inp.value.length;try{inp.setSelectionRange(n,n);}catch(e){}}
+  onEditInput();
+}
+function placeEditor(){const td=tds[cur.a.r][cur.a.c],ed=$('#ed');ed.style.left=td.offsetLeft+'px';ed.style.top=td.offsetTop+'px';ed.style.height=td.offsetHeight+'px';ed.style.minWidth=td.offsetWidth+'px';ed.style.width=Math.max(td.offsetWidth,(ed.value.length+2)*8.2)+'px';}
+function endEdit(){cur.editing=false;cur.pick=null;$('#ed').style.display='none';hideAC();clearHL();$('#sig').innerHTML='';}
+function commit(move){
+  if(!cur||!cur.editing)return;const v=act().value;const k=E.addr(cur.a.r,cur.a.c);
+  const wasBar=cur.src==='bar';endEdit();
+  if(wasBar)$('#fb').blur();
+  setCells([{k,raw:E.normalize(v)}]);
+  if(move)select(cur.a.r+move[0],cur.a.c+move[1],false);else paintSel();
+}
+function cancelEdit(){endEdit();$('#fb').blur();updateBar();paintSel();}
+function edKey(e){
+  if(ac){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();ac.i=(ac.i+(e.key==='ArrowDown'?1:-1)+ac.list.length)%ac.list.length;drawAC();return;}
+    if(e.key==='Tab'||(e.key==='Enter'&&ac.nav)){e.preventDefault();pickAC(ac.list[ac.i]);return;}
+    if(e.key==='Escape'){e.preventDefault();hideAC();return;}}
+  if(e.key==='Enter'){e.preventDefault();commit(e.shiftKey?[-1,0]:[1,0]);}
+  else if(e.key==='Tab'){e.preventDefault();commit(e.shiftKey?[0,-1]:[0,1]);}
+  else if(e.key==='Escape'){e.preventDefault();cancelEdit();}
+  else if(ac&&(e.key==='ArrowDown'||e.key==='ArrowUp'))ac.nav=true;
+}
+function onCaret(){if(!cur||!cur.editing)return;const inp=act();if(cur.pick&&inp.selectionStart!==cur.pick.end)cur.pick=null;sigHint();updateAC();}
+function onEditInput(){if(!cur.editing)return;placeEditor();const inp=act();if(cur.pick&&inp.selectionStart!==cur.pick.end)cur.pick=null;highlightRefs();sigHint();updateAC();}
+function canPick(){const inp=act(),v=inp.value;if(v[0]!=='=')return false;const pos=inp.selectionStart??v.length;if(cur.pick&&pos===cur.pick.end)return true;return/[=(,+\-*/^&<>:]$/.test(v.slice(0,pos).trimEnd());}
+function pickAt(r,c,fresh){const inp=act(),v=inp.value;const pos=inp.selectionStart??v.length;
+  if(fresh){if(!(cur.pick&&pos===cur.pick.end))cur.pick={start:pos,end:pos};cur.pick.r0=r;cur.pick.c0=c;}
+  const p=cur.pick;const r1=Math.min(p.r0,r),r2=Math.max(p.r0,r),c1=Math.min(p.c0,c),c2=Math.max(p.c0,c);
+  const t=r1===r2&&c1===c2?E.addr(r1,c1):E.addr(r1,c1)+':'+E.addr(r2,c2);
+  inp.value=v.slice(0,p.start)+t+v.slice(p.end);p.end=p.start+t.length;inp.setSelectionRange(p.end,p.end);
+  (cur.src==='bar'?$('#ed'):$('#fb')).value=inp.value;placeEditor();highlightRefs();sigHint();
+}
+const HLC=6;
+function clearHL(){for(const row of tds)for(const td of row)for(let i=0;i<HLC;i++)td.classList.remove('h'+i);}
+function highlightRefs(){
+  clearHL();const v=act().value;if(v[0]!=='=')return;let i=0;
+  stripStr(v).replace(/(^|[^A-Za-z0-9_.$])(\$?[A-Za-z]{1,3}\$?\d+)(:(\$?[A-Za-z]{1,3}\$?\d+))?(?![A-Za-z0-9_(.])/g,(m,p,a,_,b)=>{
+    const A=E.parseAddr(a),B=b?E.parseAddr(b):A;if(!A||!B)return m;const cls='h'+(i++%HLC);
+    for(let r=Math.min(A.r,B.r);r<=Math.max(A.r,B.r)&&r<cur.sh.rows;r++)for(let c=Math.min(A.c,B.c);c<=Math.max(A.c,B.c)&&c<cur.sh.cols;c++)tds[r][c].classList.add(cls);return m;});
+}
+function sigHint(){
+  const inp=act(),v=inp.value,pos=inp.selectionStart??v.length,sig=$('#sig');
+  if(v[0]!=='='){sig.innerHTML='';return;}
+  const s=v.slice(0,pos);const stack=[];let inS=false,name='';
+  for(let i=0;i<s.length;i++){const ch=s[i];if(ch==='"'){inS=!inS;continue;}if(inS)continue;
+    if(ch==='('){const m=/([A-Za-z][A-Za-z0-9.]*)\s*$/.exec(s.slice(0,i));stack.push({n:m?m[1].toUpperCase():'',a:0});}
+    else if(ch===')')stack.pop();else if(ch===','&&stack.length)stack[stack.length-1].a++;}
+  for(let j=stack.length-1;j>=0;j--){const f=INFO[stack[j].n];if(f){const ai=stack[j].a;
+    let parts=f.args.map((a,k)=>k===Math.min(ai,f.args.length-1)&&!(ai>=f.args.length&&!/…/.test(a))?`<b>${esc(a)}</b>`:esc(a));
+    sig.innerHTML=`<code>${f.n}(${parts.join(', ')})</code> <span>${esc(f.d)}</span>`;return;}}
+  sig.innerHTML='<span class="mut">Tip: click a cell to insert its address. Drag to insert a range.</span>';
+}
+/* autocomplete */
+let ac=null;
+function updateAC(){
+  const inp=act(),v=inp.value,pos=inp.selectionStart??v.length;
+  if(v[0]!=='='){hideAC();return;}
+  const before=v.slice(0,pos);if((stripStr(before).match(/"/g)||[]).length%2){hideAC();return;}
+  const m=/(^=|[=(,+\-*/^&<>:\s])([A-Za-z][A-Za-z0-9.]*)$/.exec(before);if(!m){hideAC();return;}
+  const w=m[2].toUpperCase();const list=FNAMES.filter(n=>n.startsWith(w)&&n!==w).concat(FNAMES.includes(w)?[w]:[]).slice(0,7);
+  if(!list.length||/^[A-Z]{1,3}\d+$/.test(w)&&!list.length){hideAC();return;}
+  ac={list,i:0,start:pos-m[2].length,end:pos,nav:false};drawAC();
+}
+function drawAC(){const box=$('#ac'),inp=act(),R=inp.getBoundingClientRect();
+  box.innerHTML=ac.list.map((n,i)=>`<div class="ai${i===ac.i?' on':''}" data-n="${n}"><b>${n}</b><span>${esc(INFO[n].d)}</span></div>`).join('')+'<p class="ah">Tab to insert</p>';
+  box.hidden=false;const top=R.bottom+4,left=Math.min(R.left,window.innerWidth-box.offsetWidth-8);box.style.top=top+'px';box.style.left=Math.max(8,left)+'px';}
+function hideAC(){ac=null;const b=$('#ac');if(b)b.hidden=true;}
+function pickAC(n){const inp=act(),v=inp.value;const t=n+'(';inp.value=v.slice(0,ac.start)+t+v.slice(ac.end);const p=ac.start+t.length;inp.setSelectionRange(p,p);(cur.src==='bar'?$('#ed'):$('#fb')).value=inp.value;hideAC();onEditInput();}
+$('#ac').addEventListener('pointerdown',e=>{const it=e.target.closest('.ai');if(!it||!ac)return;e.preventDefault();pickAC(it.dataset.n);});
+
+/* ---------- pointer ---------- */
+let drag=null;
+function gridDown(e){
+  if(e.target.id==='fillH'||e.target.id==='ed')return;
+  const td=e.target.closest('td');const th=e.target.closest('th');
+  if(th&&!cur.editing){if(th.dataset.c!==undefined){const c=+th.dataset.c;cur.a={r:0,c};cur.b={r:cur.sh.rows-1,c};paintSel();}else if(th.dataset.r!==undefined){const r=+th.dataset.r;cur.a={r,c:0};cur.b={r,c:cur.sh.cols-1};paintSel();}return;}
+  if(!td)return;const r=+td.dataset.r,c=+td.dataset.c;
+  if(cur.editing){if(canPick()){e.preventDefault();pickAt(r,c,true);drag={m:'pick'};return;}commit();}
+  if(e.pointerType==='touch'){if(cur.a.r===r&&cur.a.c===c&&cur.b.r===r&&cur.b.c===c){startEdit(null,'cell');}else select(r,c,false);return;}
+  select(r,c,e.shiftKey);drag={m:'sel'};
+}
+function fillDown0(e){e.preventDefault();e.stopPropagation();drag={m:'fill',src:rng(),to:null};}
+document.addEventListener('pointermove',e=>{
+  if(!drag||!cur)return;const el=document.elementFromPoint(e.clientX,e.clientY);const td=el&&el.closest?el.closest('#wrap td'):null;if(!td)return;
+  const r=+td.dataset.r,c=+td.dataset.c;
+  if(drag.m==='sel'){if(cur.b.r!==r||cur.b.c!==c){cur.b={r,c};paintSel();}}
+  else if(drag.m==='pick')pickAt(r,c,false);
+  else if(drag.m==='fill'){drag.to={r,c};fillPreview();}
+});
+document.addEventListener('pointerup',()=>{if(!drag)return;if(drag.m==='fill'){doFill();}drag=null;});
+function fillTarget(){const S=drag.src,T=drag.to;if(!T)return null;
+  const dn=T.r-S.r2,up=S.r1-T.r,rt=T.c-S.c2,lf=S.c1-T.c;const mx=Math.max(dn,up,rt,lf);if(mx<=0)return null;
+  if(mx===dn)return{r1:S.r2+1,r2:T.r,c1:S.c1,c2:S.c2,dir:'v'};if(mx===up)return{r1:T.r,r2:S.r1-1,c1:S.c1,c2:S.c2,dir:'v'};
+  if(mx===rt)return{r1:S.r1,r2:S.r2,c1:S.c2+1,c2:T.c,dir:'h'};return{r1:S.r1,r2:S.r2,c1:T.c,c2:S.c1-1,dir:'h'};}
+function fillPreview(){for(const row of tds)for(const td of row)td.classList.remove('fp');const F=fillTarget();if(!F)return;for(let r=F.r1;r<=F.r2;r++)for(let c=F.c1;c<=F.c2;c++)tds[r][c].classList.add('fp');}
+const mod=(a,n)=>((a%n)+n)%n;
+function doFill(){
+  const F=fillTarget();for(const row of tds)for(const td of row)td.classList.remove('fp');if(!F)return;
+  const S=drag.src;fillRange(S,F);
+  cur.a={r:Math.min(S.r1,F.r1),c:Math.min(S.c1,F.c1)};cur.b={r:Math.max(S.r2,F.r2),c:Math.max(S.c2,F.c2)};paintSel();
+}
+function fillRange(S,F){
+  const h=S.r2-S.r1+1,w=S.c2-S.c1+1,ch=[];
+  const series=(vals)=>{if(vals.length<2)return null;const n=vals.map(v=>{const p=E.parseLiteral(v);return v!==''&&v[0]!=='='&&typeof p.v==='number'?p.v:null;});if(n.some(x=>x===null))return null;const st=n[1]-n[0];for(let i=2;i<n.length;i++)if(Math.abs(n[i]-n[i-1]-st)>1e-9)return null;return{last:n[n.length-1],st};};
+  for(let r=F.r1;r<=F.r2;r++)for(let c=F.c1;c<=F.c2;c++){
+    const sr=S.r1+mod(r-S.r1,h),sc=S.c1+mod(c-S.c1,w);let raw=cur.sh.raw(E.addr(sr,sc));
+    let ser=null;if(F.dir==='v'&&h>1){const vals=[];for(let i=S.r1;i<=S.r2;i++)vals.push(cur.sh.raw(E.addr(i,c)));ser=series(vals);if(ser)raw=String(+(ser.last+ser.st*(r-S.r2)).toPrecision(12));}
+    if(F.dir==='h'&&w>1){const vals=[];for(let i=S.c1;i<=S.c2;i++)vals.push(cur.sh.raw(E.addr(r,i)));ser=series(vals);if(ser)raw=String(+(ser.last+ser.st*(c-S.c2)).toPrecision(12));}
+    if(!ser)raw=E.shiftFormula(raw,r-sr,c-sc);
+    ch.push({k:E.addr(r,c),raw});}
+  setCells(ch);
+}
+function fillDir(dir){
+  const R=rng();
+  if(dir==='down'){if(R.r1===R.r2){if(R.r1===0)return;fillRange({r1:R.r1-1,r2:R.r1-1,c1:R.c1,c2:R.c2},{r1:R.r1,r2:R.r1,c1:R.c1,c2:R.c2});}else fillRange({r1:R.r1,r2:R.r1,c1:R.c1,c2:R.c2},{r1:R.r1+1,r2:R.r2,c1:R.c1,c2:R.c2});}
+  else{if(R.c1===R.c2){if(R.c1===0)return;fillRange({r1:R.r1,r2:R.r2,c1:R.c1-1,c2:R.c1-1},{r1:R.r1,r2:R.r2,c1:R.c1,c2:R.c1});}else fillRange({r1:R.r1,r2:R.r2,c1:R.c1,c2:R.c1},{r1:R.r1,r2:R.r2,c1:R.c1+1,c2:R.c2});}
+}
+
+/* ---------- clipboard ---------- */
+let clip=null;
+function copy(cut){const R=rng(),rows=[];for(let r=R.r1;r<=R.r2;r++){const row=[];for(let c=R.c1;c<=R.c2;c++)row.push(cur.sh.raw(E.addr(r,c)));rows.push(row);}
+  const text=rows.map((row,i)=>row.map((x,j)=>E.display(cur.sh.get(R.r1+i,R.c1+j),cur.sh.fmtOf(R.r1+i,R.c1+j))).join('\t')).join('\n');
+  clip={r:R.r1,c:R.c1,rows,cut,text,sheet:cur.def.id};
+  try{navigator.clipboard&&navigator.clipboard.writeText(text).catch(()=>{});}catch(e){}
+  flash(cut?'Cut. Select a cell and paste.':'Copied. Select a cell and paste.');}
+function pasteInternal(){if(!clip)return;const R=rng(),ch=[];const single=clip.rows.length===1&&clip.rows[0].length===1;
+  if(single&&(R.r1!==R.r2||R.c1!==R.c2)){for(let r=R.r1;r<=R.r2;r++)for(let c=R.c1;c<=R.c2;c++)ch.push({k:E.addr(r,c),raw:clip.cut?clip.rows[0][0]:E.shiftFormula(clip.rows[0][0],r-clip.r,c-clip.c)});}
+  else{const keys=new Set();clip.rows.forEach((row,i)=>row.forEach((raw,j)=>{const r=R.r1+i,c=R.c1+j;if(r<cur.sh.rows&&c<cur.sh.cols){const k=E.addr(r,c);keys.add(k);ch.push({k,raw:clip.cut?raw:E.shiftFormula(raw,r-(clip.r+i),c-(clip.c+j))});}}));
+    if(clip.cut&&clip.sheet===cur.def.id)clip.rows.forEach((row,i)=>row.forEach((_,j)=>{const k=E.addr(clip.r+i,clip.c+j);if(!keys.has(k))ch.unshift({k,raw:''});}));
+    cur.b={r:Math.min(cur.sh.rows-1,R.r1+clip.rows.length-1),c:Math.min(cur.sh.cols-1,R.c1+clip.rows[0].length-1)};}
+  if(clip.cut)clip=null;setCells(ch);paintSel();}
+function pasteText(t){const rows=t.replace(/\r/g,'').replace(/\n$/,'').split('\n').map(l=>l.split('\t'));const R=rng(),ch=[];rows.forEach((row,i)=>row.forEach((raw,j)=>{const r=R.r1+i,c=R.c1+j;if(r<cur.sh.rows&&c<cur.sh.cols)ch.push({k:E.addr(r,c),raw});}));setCells(ch);}
+function pasteBtn(){if(clip)pasteInternal();else flash('Copy some cells first.');}
+let flashT;function flash(m){const s=$('#sig');if(!s)return;s.innerHTML='<span class="mut">'+esc(m)+'</span>';clearTimeout(flashT);flashT=setTimeout(()=>{if(cur&&!cur.editing)updateBar();},1800);}
+const inField=()=>{const a=document.activeElement;return!!a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA');};
+document.addEventListener('paste',e=>{if(!cur||cur.editing||inField())return;const t=e.clipboardData&&e.clipboardData.getData('text/plain');if(!t)return;e.preventDefault();if(clip&&t===clip.text)pasteInternal();else pasteText(t);});
+
+/* ---------- keyboard ---------- */
+document.addEventListener('keydown',e=>{
+  if(!cur||cur.editing)return;const ae=document.activeElement;if(ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'||ae.tagName==='SELECT'))return;
+  if(ae&&ae.tagName==='BUTTON'&&(e.key==='Enter'||e.key===' '))return;
+  const k=e.key,m=e.ctrlKey||e.metaKey;
+  if(m){const l=k.toLowerCase();
+    if(l==='c'){e.preventDefault();copy(false);}else if(l==='x'){e.preventDefault();copy(true);}
+    else if(l==='v'){if(clip){e.preventDefault();pasteInternal();}}
+    else if(l==='z'){e.preventDefault();e.shiftKey?redo():undo();}else if(l==='y'){e.preventDefault();redo();}
+    else if(l==='d'){e.preventDefault();fillDir('down');}else if(l==='r'){e.preventDefault();fillDir('right');}
+    else if(l==='a'){e.preventDefault();cur.a={r:0,c:0};cur.b={r:cur.sh.rows-1,c:cur.sh.cols-1};paintSel();}
+    return;}
+  const mv={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[k];
+  if(mv){e.preventDefault();if(e.shiftKey){cur.b={r:Math.max(0,Math.min(cur.sh.rows-1,cur.b.r+mv[0])),c:Math.max(0,Math.min(cur.sh.cols-1,cur.b.c+mv[1]))};paintSel();scrollIntoCell(cur.b.r,cur.b.c);}else select(cur.a.r+mv[0],cur.a.c+mv[1],false);return;}
+  if(k==='Enter'){e.preventDefault();select(cur.a.r+(e.shiftKey?-1:1),cur.a.c,false);return;}
+  if(k==='Tab'){e.preventDefault();select(cur.a.r,cur.a.c+(e.shiftKey?-1:1),false);return;}
+  if(k==='F2'){e.preventDefault();startEdit(null,'cell');return;}
+  if(k==='Delete'||k==='Backspace'){e.preventDefault();clearSel();return;}
+  if(k.length===1&&!e.altKey){e.preventDefault();startEdit(k,'cell');}
+});
+document.addEventListener('pointerdown',e=>{if(!cur||!cur.editing)return;if(e.target.closest('#wrap,#fb,#ac,.fbar'))return;commit();},true);
+window.addEventListener('resize',()=>{if(cur&&$('#wrap')){paintSel();if(cur.editing)placeEditor();}});
+
+/* ---------- router ---------- */
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(cur&&cur.editing)commit();closeSide();hideAC();
+  if(SHEETS[h])openSheet(SHEETS[h]);else if(h==='reference')renderRef();else renderHome();
+  renderSide(h);window.scrollTo(0,0);main.scrollTop=0;
+}
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
